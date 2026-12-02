@@ -64,13 +64,64 @@ The initial direct cross-repository blob-SHA reuse failed because GitHub require
 
 Corrective path: a pinned GitHub Actions workflow cloned each public upstream commit server-side, copied the complete working tree including binary files, then generated and checked SHA-256 manifests before committing. This avoided text decoding and cross-repository blob reuse entirely.
 
+
+## Offline Ioniq 6 integration test result
+
+Workflow: https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/46993412623
+Result: `success`
+Official SDK: HMG-API 1.1.0 mod SDK
+SDK SHA-256: `2e4eba9f370b5536d1e38bdf12cba5436fdb2c784505842e1ccd6660e9d5ef8f`
+Assertions: 78 passed, 0 failed.
+
+Verified by the synthetic suite:
+- Exact CEEV CAN 260206 and CEEV USA 260206 selectors accepted; CEEV CAN 260903 V016.010 selector accepted.
+- Unsupported product/firmware combinations rejected before system writes.
+- Patch planning, apply, disable and restore behavior exercised against a disposable fake head unit.
+- File restoration checked byte-for-byte.
+- Wireless projection feature flags and HMG-API hotspot request checked.
+- Default firewall behavior creates no rule.
+- Opt-in Android Auto and CarPlay firewall rules constrained to expected hotspot interfaces/subnets/ports; no route or forwarding changes.
+- Cleanup removes owned rules while preserving another mod's rule.
+- Bad feature configuration fails the result hash without writing the fake /system.
+
+Scope limitation: this is an upstream-provided synthetic integration suite, not a real-car test. It does not load Android hooks or prove actual wireless projection, Bluetooth, audio, HUD, or vehicle controls on a physical Ioniq 6. The optional private-stock mode was not run because the user's exact Korean head-unit stock tree was not supplied.
+
+## Community extension triage
+
+Additional GitHub discovery found community HMG-API mods beyond the official Open-HMG repositories. They were not copied into the verified vendor set because their current public evidence is for other models or generic Gen5W compatibility without Ioniq 6-specific validation:
+
+| Repository | Public compatibility evidence | Decision |
+|---|---|---|
+| https://github.com/lemoyneiv/hmgapi-comfort | Tested table names Ioniq 5 US 260507/260903, not Ioniq 6 | Excluded from verified Ioniq 6 imports |
+| https://github.com/lemoyneiv/hmgapi-tile-manager | Generic Gen5W HMG-API mod; no Ioniq 6-specific test found | Candidate only |
+| https://github.com/lemoyneiv/hmgapi-bounce | Generic Gen5W HMG-API 1.1.0+; no Ioniq 6-specific test found | Candidate only |
+| https://github.com/AwsomeFox/hmgapi-car-sound | Tuned/tested on 2024 Ioniq 5 Limited Bose | Excluded from verified Ioniq 6 imports |
+| https://github.com/amc2002/hmgapi-qipad-star | Kia EV6 test vehicle | Excluded |
+| https://github.com/AMDHome/hmgapi-per-source-volume | Kia Niro EV DE22EV test vehicle | Excluded |
+| https://github.com/jay-park-lab/hmgapi-nx4-kor | Hyundai Tucson NX4 Korean-specific project | Excluded |
+| https://github.com/loredous/hkg-community-catalog | Catalog examples identify Ioniq 5 and EV6 packages, no Ioniq 6-specific entry found | Catalog only |
+
+This is a compatibility-evidence filter, not a claim that generic mods cannot work. Candidate mods should be separately reviewed for license, source commit, hook points, rollback behavior and exact vehicle support before importing or testing.
+
+## Updated verification status
+
+- [x] Full pinned source snapshots copied, including binary assets.
+- [x] Original LICENSE files retained in all six imported projects.
+- [x] SHA-256 checks for all 1,258 imported files passed.
+- [x] Git tree inventories and source commit IDs recorded.
+- [x] Second import run completed successfully with no changes (idempotence check).
+- [x] Ioniq 6 offline synthetic integration suite: 78 passed, 0 failed.
+- [ ] Project-specific full builds/tests for all six repositories.
+- [ ] Exact Korean Ioniq 6 head-unit product/firmware compatibility verified.
+- [ ] Physical-car testing.
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
 - [x] Original LICENSE files retained.
 - [x] SHA-256 file-level verification completed.
 - [x] Git tree inventories and source commit IDs recorded.
-- [ ] Run the imported Ioniq 6 offline integration suite with the official HMG-API 1.1.0 SDK.
+- [x] Run the imported Ioniq 6 offline integration suite with the official HMG-API 1.1.0 SDK (78 passed, 0 failed).
 - [ ] Run project-specific builds/tests where reproducible toolchains are available.
 - [ ] Validate against the user's exact Korean Ioniq 6 head-unit product and firmware.
 - [ ] Perform any physical-car testing only with a recoverable backup and explicit user authorization.
