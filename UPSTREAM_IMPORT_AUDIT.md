@@ -220,6 +220,60 @@ Evidence links:
 - [ ] Check the installer’s stock app_process gate on this exact build before any install; official 1.1.0 release notes say newer Hyundai builds including Ioniq 6 were not yet checked. If refused, it should make no changes; preserve the exact install.log line for maintainers.
 - [ ] Only then plan isolated parked-car testing with rollback. No driving-time testing or blind system-file changes.
 
+
+## Latest upstream safety and exact-firmware adjudication (2026-12-03)
+
+This section supersedes earlier installation guidance where it conflicts.
+
+### Published release versions and compatibility boundary
+- HMG-API 1.1.0 is the current published release (2026-11-28); its source is rc.10. Its release page says this is the last HMG-API release checked with NEMESIS, tested with NEMESIS 1.17.1 on a car. Later HMG-API releases and NEMESIS releases after 1.17.1 have not been checked together.
+- NEMESIS 1.17.2 is the latest published release found (2026-11-28). Its release notes require HMG-API 1.1.0-rc.10 or later when HMG-API is installed. It also contains a critical 1.17.1 install safety fix.
+- Do not use NEMESIS 1.17.1 or older as a workaround. Do not assume NEMESIS 1.17.2 + HMG-API 1.1.0 is jointly car-validated; published HMG-API says its last checked pairing is NEMESIS 1.17.1.
+
+### Exact Korean Ioniq 6 app_process blocker
+The current HMG-API `install/common/stock.txt` was inspected directly:
+- Known stock MD5: `33f798115689d1859e8d2159dc88e7dc`.
+- This known 9,492-byte binary is explicitly listed as checked for HMC/ECOHMC/KMC/ECOKMC US/Canada builds and KMC/ECOHMC Korea 260902.
+- It explicitly says **HMC KOR 260902 is not checked**, along with newer Hyundai HMC images.
+- The owner's exact vehicle is Hyundai Ioniq 6, CEEV.KOR, software `CEEV.KOR.S5W_M.V039.001.260902`; it is not established that its head-unit image uses the KMC/ECOHMC binary. The Ioniq 6 is a newer Hyundai model, and the stock list explicitly excludes HMC KOR 260902.
+- Therefore HMG-API's installer may refuse this exact unit with "app_process isn't a known stock build". If it does, the refusal is the intended safety gate; do not bypass it. Capture the exact refusal line and Car Report and submit them upstream for stock-file verification.
+
+### Current hook map and feature gaps
+- Current upstream `docs/hook-points.md`: Hyundai Ioniq 6 KOR 260902 is mapper-generated, 335/393, not marked "checked on a car".
+- The current catalogue explicitly lists several Wi-Fi access-point / network-management points as absent for this map, including `framework.network_management_service`, `framework.network_management_service.start_access_point`, `framework.wifi_configuration`, and projection AP configuration fields.
+- Phone Projection service points `framework.pp_service.*` are absent on this map. These are needed by Wireless for projection-session identification/management.
+- Wireless 2.2.0 manifest/confirmed-cars table lists Ioniq 6 CEEV only for USA 260507/260903 and Canada 260206/260903; it does not list CEEV.KOR 260902.
+- Hence Wireless CarPlay/Android Auto is not supported/validated for this exact Korean build by the published package. Do not force the model, edit the manifest, or install it as an experiment.
+
+### NEMESIS install route for Ioniq 6
+The NEMESIS maintainer's service guide says its OTA update route is known not to work on Ioniq 6. It describes a USB update route, but that is not permission or a recommendation to install on this unit. The current head-unit app_process stock identity and compatibility gate must be resolved first. No install, flash, or system-file change was performed.
+
+### Updated status
+- Vehicle firmware identity: confirmed from owner screenshot.
+- HMG-API map: exists; 335/393 mapped; not car-verified.
+- Wi-Fi AP hooks: several missing for this map.
+- Phone Projection session hooks: missing.
+- Wireless package support: exact Korean firmware absent from manifest and confirmed-car list.
+- HMG-API install safety gate: HMC KOR 260902 is explicitly not in checked stock list; exact Ioniq 6 app_process MD5 remains unknown.
+- NEMESIS: latest published 1.17.2; Ioniq 6 OTA route known not to work; USB route not tested on this unit.
+- Physical-car changes: none.
+
+### Evidence links
+- HMG-API 1.1.0 release and compatibility: https://github.com/Open-HMG/HMG-API/releases
+- HMG-API current stock binary allowlist: https://github.com/Open-HMG/HMG-API/blob/main/install/common/stock.txt
+- HMG-API current hook catalogue: https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
+- NEMESIS 1.17.2 release: https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.2
+- NEMESIS Ioniq 6 OTA limitation and USB guide: https://xwtk.cloud/services/nemesis/
+- Wireless confirmed cars: https://github.com/Open-HMG/hmgapi-wireless-cp-aa#confirmed-cars
+
+## Next safe resolution steps
+1. Export a fresh HMG-API Car Report from the exact Korean Ioniq 6; retain the report JSON and exact app_process refusal line if present.
+2. Do not publish a full Car Report publicly without reviewing its contents; although HMG-API scrubs several network identifiers, review for remaining personal identifiers before sharing.
+3. Open/update the HMG-API issue with exact vehicle, head-unit software, HMG-API version, NEMESIS version (if installed), Car Report and refusal line. Ask maintainers to verify the HMC KOR 260902 stock app_process MD5 and map.
+4. Wait for a maintainer-published stock allowlist update and a map status change to "checked on a car".
+5. Only after the stock gate and map verification pass, separately reassess NEMESIS/HMG-API coexistence and wireless feature support. Wireless additionally requires its manifest and missing Wi-Fi/Phone Projection hooks to be addressed upstream.
+6. Until then, keep all vehicle software unchanged. Do not use FORCE, edited manifests, old installers, or forced sideloads.
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
