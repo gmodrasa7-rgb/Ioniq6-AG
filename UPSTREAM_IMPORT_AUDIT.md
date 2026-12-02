@@ -214,9 +214,10 @@ Evidence links:
 - [x] Confirm exact product `CEEV.KOR.0000.V039.001.260902` from owner screenshot.
 - [x] Inspect current hook catalogue rather than relying only on old rc.5 changelog count.
 - [x] Inspect the actual Wireless manifest for model/region/firmware gating.
-- [ ] Obtain the actual JSON from a current HMG-API 1.1.0-or-later Car Report on this exact unit; inspect every hook point and code signature.
-- [ ] Have the maintainer validate the map with "Check the map on this car" and publish the exact result.
+- [ ] Obtain the actual JSON from a current HMG-API 1.1.0-or-later Car Report on this exact unit; inspect every hook point and code signature. Issue #310 already has a 1.0.2 report (338 found, 5 not found); a later 1.1.0-rc.8 report summary says 393 found, 0 not found, but its JSON is not attached.
+- [ ] Have the maintainer validate the map with "Check the map on this car" and publish the exact result. A map-probe summary is not the same as a completed, maintainer-verified map status.
 - [ ] Do not enable Wireless until the manifest and required Phone Projection/session hooks support CEEV.KOR 260902.
+- [ ] Check the installer’s stock app_process gate on this exact build before any install; official 1.1.0 release notes say newer Hyundai builds including Ioniq 6 were not yet checked. If refused, it should make no changes; preserve the exact install.log line for maintainers.
 - [ ] Only then plan isolated parked-car testing with rollback. No driving-time testing or blind system-file changes.
 
 ## Remaining work
