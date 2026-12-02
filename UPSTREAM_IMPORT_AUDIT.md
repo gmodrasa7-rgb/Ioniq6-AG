@@ -288,6 +288,46 @@ The import workflow completed successfully and regenerated the vendor trees, SHA
 Import workflow run: https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/46998165551
 The offline integration workflow for the new release-pinned snapshot was still running at the time this note was written; do not treat the earlier 78/78 synthetic test as a test of these refreshed release pins.
 
+
+## Final verification and corrected test interpretation (2026-12-03)
+
+### Automated import and offline test results
+- Release-pinned upstream import workflow: SUCCESS, run 46998283616.
+- Offline integration workflow against imported release-pinned sources: SUCCESS, run 46998283637.
+- The test log includes checks that known supported CEEV.USA 260507 remains accepted, unsupported CEEV USA/CAN products are rejected before writes, CarPlay firewall opt-in is scoped to hotspot ingress, original firewall rules are restored, and no route/forwarding changes remain.
+- The same log explicitly reports: `skip Ioniq 6: private stock hashes (use --stock or IONIQ6_STOCK)`.
+- Therefore the green workflow is a successful synthetic/offline integration test, NOT a test on the owner's Korean CEEV.KOR 260902 unit, and NOT proof of its private `app_process` hash or on-car compatibility.
+
+### Exact evidence reconciliation
+- Owner's screenshot identifies infotainment build `CEEV.KOR.S5W_M.V039.001.260902`.
+- Imported HMG-API 1.1.0 `install/common/stock.txt` explicitly marks `HMC KOR 260902` as not checked. It does include known MD5 `33f798115689d1859e8d2159dc88e7dc` for several other named build families, including KMC/ECOHMC Korea; this is not proof that the owner's HMC/CEEV image has that MD5.
+- Imported HMG-API `docs/hook-points.md` lists the Korean Ioniq 6 as mapper-generated, 335/393. It is not marked checked on a car. This supersedes the old 333/351 historical rc.5 note only as the current catalogue count; it does not establish a completed car check.
+- Issue #310's later rc.8 report summary says 393 found / 0 not found, but its report JSON is not attached. This is evidence of a report summary, not independently auditable code-signature verification.
+- Current HMG-API hook catalogue marks multiple Wi-Fi AP/network-management and Phone Projection hooks missing for this Korean map.
+- Imported Wireless 2.2.0 manifest includes CEEV US/Canada combinations, but no CEEV.KOR 260902 entry. The Korea 260902 entry covers a list of Kia models, not CEEV. The package's own confirmed-cars page does not list Korean Ioniq 6.
+- NEMESIS README says S5W_M Gen5W and firmware 250818+ meet its broad baseline requirements, but this is generic eligibility, not proof that this particular vehicle's exact binaries, install route, or add-on combinations are safe. The NEMESIS 1.17.2 changelog includes a safer app_process replacement; this does not override HMG-API's separate stock-binary refusal.
+
+### What has actually been resolved
+1. Six upstream source repositories are mirrored under separate vendor directories at pinned commits (see IMPORT_AUDIT/UPSTREAM_COMMITS.tsv); original licenses and source paths are retained.
+2. Import workflow verified source checksums and symlink parity and completed successfully.
+3. Release-pinned offline integration suite passed; private stock hash test was skipped as documented above.
+4. Vehicle-specific support boundaries and blockers are recorded. No vehicle installation, flashing, or file modification has been performed.
+
+### Remaining blockers that cannot be resolved from public sources alone
+- Obtain a fresh Car Report from this exact vehicle and its actual stock `app_process` MD5. Do not infer the value from another Hyundai/Kia build.
+- Have HMG-API maintainers verify and explicitly add the exact HMC/CEEV Korean stock binary to the allowlist, or explain the mismatch.
+- Have maintainers complete the on-car map check and resolve the Wi-Fi AP / Phone Projection hooks before Wireless support can be considered.
+- Do not add CEEV.KOR 260902 to Wireless `mod.json` locally as a purported fix: doing so would bypass the compatibility gate without supplying the missing hooks.
+- No safe public-source-only action can produce the vehicle's private binary hash or validate live car behavior. The next meaningful evidence must originate from the unit itself.
+
+### Test records
+- Import: https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/46998283616
+- Offline integration: https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/46998283637
+- HMG-API issue #310: https://github.com/Open-HMG/HMG-API/issues/310
+- HMG-API current stock list: https://github.com/Open-HMG/HMG-API/blob/main/install/common/stock.txt
+- HMG-API hook catalogue: https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
+- Wireless confirmed cars: https://github.com/Open-HMG/hmgapi-wireless-cp-aa#confirmed-cars
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
