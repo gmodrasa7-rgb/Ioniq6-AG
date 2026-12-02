@@ -115,6 +115,23 @@ This is a compatibility-evidence filter, not a claim that generic mods cannot wo
 - [ ] Exact Korean Ioniq 6 head-unit product/firmware compatibility verified.
 - [ ] Physical-car testing.
 
+## Ioniq 6 compatibility findings from upstream documentation
+
+The Wireless CarPlay + Android Auto project explicitly lists these documented Ioniq 6 combinations:
+- USA: 260507 and 260903
+- Canada: 260206 and 260903
+
+Its confirmed-cars page says the listed combinations have documented on-car results. Korea 260902 is not listed for Ioniq 6. The HMG-API supported-cars list likewise does not establish Korean Ioniq 6 hook-map support. Do not infer Korean support from US/Canadian CEEV profiles.
+
+The upstream HMG-API maintainers announced separation from NEMESIS after real head-unit boot failures involving NEMESIS 1.17 and HMG-API. The projects' different ownership of `app_process` and recovery scripts is a safety-critical compatibility boundary. The repository therefore keeps both projects and their extension packages in separate directories; no combined installer was created.
+
+Published release notes observed:
+- NEMESIS v1.17.2 is the latest published release. Its notes describe safer `app_process` replacement and USB recovery. The imported main-branch snapshot has its own commit ID and may contain unreleased development changes; do not label the imported branch snapshot as v1.17.2.
+- HMG-API v1.1.0 is the latest published release and is the last release checked with NEMESIS 1.17.1.
+- Wireless CarPlay + Android Auto v2.2.0 is the latest published release and is the last release checked with NEMESIS 1.17.1.
+
+Sources: [HMG-API separation announcement](https://github.com/Open-HMG/HMG-API/discussions/444), [Wireless confirmed cars](https://github.com/Open-HMG/hmgapi-wireless-cp-aa), [NEMESIS v1.17.2](https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.2), [HMG-API v1.1.0](https://github.com/Open-HMG/HMG-API/releases/tag/v1.1.0), [Wireless v2.2.0](https://github.com/Open-HMG/hmgapi-wireless-cp-aa/releases/tag/v2.2.0).
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
