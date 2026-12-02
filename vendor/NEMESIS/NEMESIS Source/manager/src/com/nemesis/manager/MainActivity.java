@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
             R.drawable.ic_home_dealer, R.drawable.ic_home_adb, R.drawable.ic_home_wifi,
     };
     private static final String FLAG_PREFS = "flags";
+    private static final String KEY_OTA_ASKED = "ota_asked_version";
     private static final String KEY_WIFI_WARNED = "wifi_warned_boot";
     private static final int TILE_CHARS = 26;
     private static final int COLS = 4;
@@ -85,14 +86,6 @@ public class MainActivity extends Activity {
         ButtonOpen.cancel();
     }
 
-    /** Our own popup or screen covering us is not Setup: without this, refront hid the
-     *  first-start OTA popup a moment after a button open showed it. */
-    @Override
-    public void startActivity(Intent intent) {
-        ButtonOpen.cancel();
-        super.startActivity(intent);
-    }
-
     /** Setup or Navigation covered us right after a button open: come back once. */
     @Override
     protected void onPause() {
@@ -133,7 +126,7 @@ public class MainActivity extends Activity {
             Ui.showCredit(this);
             bindPackages();
             bindIcons();
-            FirstRun.next(this);
+            maybeFirstBootOtaPrompt();
         } catch (Throwable t) {
             CrashLog.record(t);
             try {
@@ -208,8 +201,7 @@ public class MainActivity extends Activity {
     private void reloadPackages() {
         new Thread(new Runnable() {
             public void run() {
-                String out = Cli.run("pkg-list");
-                final ArrayList<TwoLineAdapter.Row> next = PackageActivity.parseList(out);
+                final ArrayList<TwoLineAdapter.Row> next = PackageActivity.parseList(Cli.run("pkg-list"));
                 runOnUiThread(new Runnable() {
                     public void run() {
                         ListView lv = (ListView) findViewById(R.id.list);
@@ -219,8 +211,6 @@ public class MainActivity extends Activity {
                         lv.setAdapter(new TwoLineAdapter(MainActivity.this, packages, true));
                     }
                 });
-                // After the list shows: new packages get a launcher stub unless hidden, removed ones lose it.
-                Stubs.sync(getApplicationContext(), out);
             }
         }).start();
     }
@@ -410,6 +400,23 @@ public class MainActivity extends Activity {
         } catch (Throwable t) {
             return false;
         }
+    }
+
+    /** Offer the OTA blocker once per installed NEMESIS version. */
+    private void maybeFirstBootOtaPrompt() {
+        android.content.SharedPreferences prefs =
+                getSharedPreferences(FLAG_PREFS, MODE_PRIVATE);
+        String version = Ui.versionName(this);
+        if (version.length() == 0 || version.equals(prefs.getString(KEY_OTA_ASKED, ""))) return;
+        prefs.edit().putString(KEY_OTA_ASKED, version).commit();
+        handler.post(new Runnable() {
+            public void run() {
+                if (isFinishing()) return;
+                Intent i = new Intent(MainActivity.this, DialogActivity.class);
+                i.putExtra("nemesis_mode", "confirm_ota_block");
+                startActivity(i);
+            }
+        });
     }
 
     /** The module's feature file (not on units without one) or its network interface. */

@@ -36,7 +36,6 @@ Same `id` already installed → **update** (Yes/No in Manager when Android is up
 | `package-version` | recommended | The package's own version. Dotted numbers only; anything else is refused. Used for updates and for `depends`. |
 | `short-desc` | recommended | One line for lists. Over 64 characters is refused. |
 | `detailed-desc` | no | Text for the details screen. Over 256 characters is refused. |
-| `changelog` | no | One line on what this version changed, shown as "What's new" under the update in Package Manager and on the details screens. Over 64 characters is refused. Older NEMESIS ignores it, so it needs no `version` bump. |
 | `depends` | no | Comma list of `id` or `id@spec`, and `!id` or `!id@spec` for packages this one cannot live with. See below. |
 | `os` | no | Comma list of OS version globs, or `any`. Missing means `any`. Over 1024 characters is refused. |
 | `models` | no | Comma list of model globs, or `any`. Missing means `any`. Over 1024 characters is refused. |
@@ -189,14 +188,6 @@ Scripts must be `#!/system/bin/sh` and toolbox-only. Prefer `nemesis remount rw`
 Worked examples in the source tree: `examples/package-hello/`, `examples/package-hello-v2/` (`mode=background` on v2), `packages/usb-handler/`, `packages/adb-tcp/`, `packages/wireless-projection/`.
 
 Packages that change files or properties already on the head unit (`adb.tcp`, `wireless.projection`, `voicehandler.vr-gates`, `carplay.session`, `enhanced.projection`) do it with LivePatch: `[patch.N]`, `[file.N]` and `[prop.N]` sections in `NEMESIS.data`. `/system` is not written, and no hook backs up or restores live files. See [09 - LivePatch](09-LivePatch.md). Their 1.x releases edited `/system` in place and kept a copy in `/data/nemesis/backup/<id>/`. The 2.x `preinstall` refuses to install while that backup exists, so uninstall the 1.x copy first. `carplay.session` is built for firmware 260507. `projection.tbt` is deprecated and removed; `enhanced.projection` covers it.
-
-`enhanced.projection` 3.x is being split into packages that stack:
-
-- `projection.carplay-aa` (Wireless CarPlay and Improved Android Auto) is the base.
-- `projection.turn-by-turn` (Turn-by-Turn Navigation Projection) needs the base.
-- `projection.wifi-recovery` (Phone Projection after Wi-Fi Use) needs only the base.
-
-Each one ports on the output of the one below it. None of them installs next to `enhanced.projection` 3.x, so uninstall that first.
 
 ### 5.2 Zip
 

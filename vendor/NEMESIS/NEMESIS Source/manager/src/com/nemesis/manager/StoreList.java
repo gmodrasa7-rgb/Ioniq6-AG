@@ -27,8 +27,6 @@ final class StoreList {
         boolean locked;
         boolean legacy;
         String detailedDesc = "";
-        /** What this version changed: one line, "" when the package has none. */
-        String changelog = "";
         int compat = UNKNOWN;
         String url = "";
         String sha256 = "";

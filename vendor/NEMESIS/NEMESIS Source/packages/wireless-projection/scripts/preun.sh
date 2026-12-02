@@ -1,4 +1,8 @@
 #!/system/bin/sh
-# The service is stopped by now (SIGKILL can beat its trap): take its hotspot firewall rules out.
-sh ./svc/fw.sh down
+v=null
+[ -f state/wifi_on ] && read v < state/wifi_on
+case "$v" in
+    ""|null) settings delete global wifi_on 2>/dev/null ;;
+    *) settings put global wifi_on "$v" 2>/dev/null ;;
+esac
 exit 0

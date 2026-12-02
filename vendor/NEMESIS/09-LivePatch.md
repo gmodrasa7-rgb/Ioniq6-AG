@@ -2,7 +2,7 @@
 
 LivePatch is how the NEMESIS Debugging Execution Interface changes files and properties that ship with the head unit. Nothing under `/system` is rewritten. The patched copy lives on `/data` and is mounted over the stock file. Uninstalling a package unmounts it, and the stock file is in view again.
 
-LivePatch is part of NEMESIS 1.17 and later. The packages `adb.tcp`, `wireless.projection`, `voicehandler.vr-gates`, `carplay.session`, `enhanced.projection`, `projection.carplay-aa`, `projection.turn-by-turn` and `projection.wifi-recovery` use it.
+LivePatch is part of NEMESIS 1.17 and later. The packages `adb.tcp`, `wireless.projection`, `voicehandler.vr-gates`, `carplay.session` and `enhanced.projection` use it.
 
 ---
 
@@ -194,22 +194,6 @@ A package that carries a fingerprint pack must declare `version=1.3`. NEMESIS ol
 
 The edited methods are still shipped as smali, so anything the patch itself adds or changes can be read from the pack. A method only gets the edit when its body in that build has the same shape as stock, which is the same rule smali packs use. Other bodies need an override, as before.
 
-#### Builds the pack was not made on (1.17.3)
-
-A pack is written against one build. On another build, the port can stop for these reasons, and the report says what to fix:
-
-| Report line | Meaning | What to add |
-|-------------|---------|-------------|
-| `<method>: target body differs from stock (no override <hash>.smali)` | The method the patch edits has another body on this build. | `<hash>.smali`: the whole method as the patch should leave it on this build, written in the pack's names. |
-| `<member> differs` | A member the patch's own lines reference has another body on this build. | An override of the method that references it. |
-| `<member> missing (an override references it)` | An override refers to a member this build does not have. | Fix the override. |
-
-From 1.17.3:
-
-- A method that is overridden is no longer checked against the references of the patch's own lines for it, since those lines are not used. The override's references are checked instead, for existence only: it was written for that build.
-- Constants' notes no longer make a body or a reference differ. The unit's baksmali writes a note after some numeric constants (`const v0, 0x3f2b851f    # 0.67f`) where a PC's may not, because the two use different number formatting. A body that only matches without those notes is treated as matching, and an override is found by either hash. Packs keep the hashes they were built with, so nothing has to be rebuilt.
-- An override's constructor calls and `invoke-direct` calls must exist even when the pack's build does not have that member. This covers a class only the target build has, or a name that means a different class there. The override is written in the pack's names, so a name the pack's build also uses is translated to its class on the target. A call that ends up on a member the target class does not declare stops the port with `missing (an override references it)`, instead of building an app that fails when that line runs. An override cannot yet name a class that only the target build has when the pack's build uses that name for another class (#142).
-
 ### 3.6 Example
 
 ```ini
@@ -253,7 +237,6 @@ Build and install it the same way as any other package (see [05 - Packages](05-P
 - Targets must be under `/system/`. Paths with `..` are refused.
 - Do not also write the target from a hook. LivePatch owns what is mounted there.
 - A folder where a package adds a new file is served through a read-only overlay. Hooks cannot write into it, and neither can a plain `nemesis remount rw`. Put files there with `[file.N]`; a tool that manages files itself uses 3.8. A script outside NEMESIS that must write the real folder runs `nemesis remount rw --bypass-livepatch`, which takes the overlays down until the next `nemesis remount ro` or boot. Prefer LivePatch (`[file.N]`, or 3.8 for a tool) over `--bypass-livepatch` whenever it can do the job: LivePatch doesn't know about a file written to `/system` directly, so safe mode can't boot stock past it, uninstall can't restore it, and no conflict with another package is caught.
-- Packages with descriptor `version` below `1.2` (or none) were written before LivePatch and write `/system` from their hooks. For their hooks a plain `nemesis remount rw` (or `nemesis root -c "mount -o remount,rw /system"`) also takes the overlays down, as `--bypass-livepatch` does, and NEMESIS rebuilds them from the real folders when the hook ends. Packages at `1.2` or newer keep the rule above.
 - A new class or member that collides with one from a package below it is renamed `<name>$nms<pos>`, and renamed back when that package is uninstalled. Do not depend on reflection by the name you added.
 - Test the package on the unit with another package that patches the same target, installed in both orders. Each uninstall must leave the other package working.
 
