@@ -1,0 +1,88 @@
+name: Import pinned upstream sources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - IMPORT_REQUEST.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-import-main
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+
+      - name: Import exact upstream snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p vendor IMPORT_AUDIT/checksums IMPORT_AUDIT/symlinks IMPORT_AUDIT/git-trees
+          import_repo() {
+            local repo="$1" sha="$2" name="$3"
+            local tmp dest actual
+            tmp="$(mktemp -d)"
+            git init -q "$tmp"
+            git -C "$tmp" remote add origin "https://github.com/${repo}.git"
+            git -C "$tmp" fetch --quiet --depth=1 origin "$sha"
+            git -C "$tmp" checkout --quiet --detach FETCH_HEAD
+            actual="$(git -C "$tmp" rev-parse HEAD)"
+            test "$actual" = "$sha"
+            dest="$GITHUB_WORKSPACE/vendor/$name"
+            mkdir -p "$dest"
+            rsync -a --delete --exclude='/.git' "$tmp/" "$dest/"
+            test -s "$dest/LICENSE"
+            (cd "$tmp" && find . -type f ! -path './.git/*' -print0 | sort -z | xargs -0 sha256sum) > "$GITHUB_WORKSPACE/IMPORT_AUDIT/checksums/$name.sha256"
+            (cd "$dest" && sha256sum -c "$GITHUB_WORKSPACE/IMPORT_AUDIT/checksums/$name.sha256")
+            (cd "$tmp" && find . -type l -printf '%P\t%l\n' | sort) > "$GITHUB_WORKSPACE/IMPORT_AUDIT/symlinks/$name.txt"
+            (cd "$dest" && find . -type l -printf '%P\t%l\n' | sort) > "$GITHUB_WORKSPACE/IMPORT_AUDIT/symlinks/$name.imported.txt"
+            diff -u "$GITHUB_WORKSPACE/IMPORT_AUDIT/symlinks/$name.txt" "$GITHUB_WORKSPACE/IMPORT_AUDIT/symlinks/$name.imported.txt"
+            git -C "$tmp" ls-tree -r --full-tree HEAD > "$GITHUB_WORKSPACE/IMPORT_AUDIT/git-trees/$name.txt"
+            printf '%s\t%s\t%s\n' "$name" "$repo" "$actual" >> "$GITHUB_WORKSPACE/IMPORT_AUDIT/UPSTREAM_COMMITS.tsv"
+            rm -rf "$tmp"
+          }
+
+          : > IMPORT_AUDIT/UPSTREAM_COMMITS.tsv
+          import_repo "xwtk/hmg_nemesis" "d154988cb430e53ad7f713bb0de0f5ab56348a24" "NEMESIS"
+          import_repo "Open-HMG/HMG-API" "430c18cce8484a8bc0c3e6cf201fe85139dbfa90" "HMG-API"
+          import_repo "Open-HMG/hmgapi-wireless-cp-aa" "bc849a222b5a585bcd47968e1442f6a68b49c29f" "hmgapi-wireless-cp-aa"
+          import_repo "Open-HMG/hmgapi-adb" "f09f277579ba4bbd11c5a0a0d4da04ec42c86bbf" "hmgapi-adb"
+          import_repo "Open-HMG/hmgapi-adbd" "731b13c89abed225efb695b491ee37a52db617c2" "hmgapi-adbd"
+          import_repo "Open-HMG/hmgapi-nemesis-shortcut" "cfd1a1e2afbe6357feea69b5da9105dad8859be4" "hmgapi-nemesis-shortcut"
+
+          cat > IMPORT_AUDIT/IMPORT_RESULT.md <<'EOF'
+          # Upstream import result
+
+          This directory contains pinned upstream source snapshots copied without their nested .git directories.
+          Original LICENSE files, source paths, file contents, executable bits, and symlink targets are retained.
+          SHA-256 checksums are in checksums/; original Git tree listings are in git-trees/.
+          Exact upstream commit IDs are in UPSTREAM_COMMITS.tsv.
+
+          NEMESIS and HMG-API are stored separately. Their presence in this repository does not imply that they
+          are compatible or should be installed together on a vehicle.
+          EOF
+
+      - name: Commit imported snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor IMPORT_AUDIT
+          if git diff --cached --quiet; then
+            echo "No import changes."
+            exit 0
+          fi
+          git commit -m "Import pinned NEMESIS and HMG-API source snapshots"
+          git push origin HEAD:main
