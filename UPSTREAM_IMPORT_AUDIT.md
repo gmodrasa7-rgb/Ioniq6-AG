@@ -167,6 +167,58 @@ Sources:
 - [ ] Confirm hotspot/Wi-Fi capability and feature files on the exact unit.
 - [ ] Only after those checks, assess NEMESIS/HMG-API install sequencing and rollback. No vehicle changes without explicit owner approval.
 
+
+## Reconciliation update: Korean Ioniq 6 map evidence (2026-12-03)
+
+The earlier 333/351 statement is the historical map creation note in HMG-API 1.1.0-rc.5 CHANGELOG (map created from a HMG-API 1.0.2 report). It is not the latest hook catalogue status.
+
+The same pinned HMG-API source snapshot also contains `docs/hook-points.md`, which lists:
+- Hyundai Ioniq 6 KOR 260902: `mapped on cars by HMG-API's own mapper`, 335 of 393 points.
+- The map is not listed as "checked on a car" in the supported-cars table.
+
+Issue #310, "Car tracker: Hyundai Ioniq 6 — Korea 260902 (CEEV)", provides further evidence:
+- Original report: `CEEV.KOR.0000.V039.001.260902`, HMG-API 1.0.2, 338 found, 5 not found.
+- Maintainer comment: 1.1.0-rc.5 added the map; the report's 18 stock files match the map; the 1.0.2 report knew fewer points.
+- Later GitHub Actions bot comment: a 1.1.0-rc.8 report for the same product reports 393 points, 0 not found, but the JSON report was not attached to the issue. This is a report-summary signal, not independent verification of all hook signatures or a completed "checked on a car" status.
+
+Critical feature gap:
+- HMG-API CHANGELOG says nine `framework.pp_service.*` Phone Projection service points were added for wireless projection session tracking.
+- The changelog explicitly says these points are missing on maps made from Car Reports until a newer report maps them.
+- `docs/hook-points.md` lists `framework.pp_service` as not present on CEEV.KOR 260902.
+- Wireless mod uses projection-manager hooks to identify which phone is projecting and coordinate connection/disconnection. This is a material gap for the wireless feature.
+
+Wireless manifest check:
+- The imported Wireless 2.2.0-rc.9 manifest includes CEEV on USA 260507, USA 260903, Canada 260206, and Canada 260903.
+- It does not include CEEV + KOR + 260902.
+- The official confirmed-car table likewise has no Korean Ioniq 6 result.
+- Therefore, do not sideload the Wireless package by editing its manifest or forcing model selection. That would bypass the project's compatibility gate, not solve the missing hooks.
+
+Current adjudication for this exact unit:
+1. Head-unit identity: confirmed from owner screenshot and Hyundai's official software table.
+2. HMG-API Gen5W base support: project states HMG-API runs on Gen5W units; its map for this exact product exists.
+3. HMG-API hook-map status: partial map documented (335/393); a later rc.8 report summary says 393/393 points found, but its JSON is not attached and official "checked on a car" status remains absent.
+4. Wireless CarPlay/Android Auto: unsupported by the published manifest for this product/region/firmware; not confirmed.
+5. Phone Projection manager integration: key `framework.pp_service.*` points are listed missing for this map; this is a concrete blocker for the Wireless mod's phone-session manager.
+6. NEMESIS/HMG-API coexistence: do not combine based only on co-location; HMG-API 1.1.0 is the last release checked with NEMESIS 1.17.1. Use the upstream separation guidance and do not create a combined installer.
+
+Evidence links:
+- HMG-API CHANGELOG: https://github.com/Open-HMG/HMG-API/blob/main/CHANGELOG.md
+- HMG-API hook catalogue: https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
+- HMG-API issue #310: https://github.com/Open-HMG/HMG-API/issues/310
+- Phone Projection hook issue #331: https://github.com/Open-HMG/HMG-API/issues/331
+- Wireless manifest: https://github.com/Open-HMG/hmgapi-wireless-cp-aa/blob/main/wireless-carplay-aa/mod.json
+- Wireless confirmed cars: https://github.com/Open-HMG/hmgapi-wireless-cp-aa#confirmed-cars
+
+## Corrective next steps
+
+- [x] Confirm exact product `CEEV.KOR.0000.V039.001.260902` from owner screenshot.
+- [x] Inspect current hook catalogue rather than relying only on old rc.5 changelog count.
+- [x] Inspect the actual Wireless manifest for model/region/firmware gating.
+- [ ] Obtain the actual JSON from a current HMG-API 1.1.0-or-later Car Report on this exact unit; inspect every hook point and code signature.
+- [ ] Have the maintainer validate the map with "Check the map on this car" and publish the exact result.
+- [ ] Do not enable Wireless until the manifest and required Phone Projection/session hooks support CEEV.KOR 260902.
+- [ ] Only then plan isolated parked-car testing with rollback. No driving-time testing or blind system-file changes.
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
