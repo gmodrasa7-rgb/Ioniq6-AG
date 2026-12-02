@@ -132,6 +132,41 @@ Published release notes observed:
 
 Sources: [HMG-API separation announcement](https://github.com/Open-HMG/HMG-API/discussions/444), [Wireless confirmed cars](https://github.com/Open-HMG/hmgapi-wireless-cp-aa), [NEMESIS v1.17.2](https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.2), [HMG-API v1.1.0](https://github.com/Open-HMG/HMG-API/releases/tag/v1.1.0), [Wireless v2.2.0](https://github.com/Open-HMG/hmgapi-wireless-cp-aa/releases/tag/v2.2.0).
 
+
+## Owner-provided vehicle software identity (2026-12-03)
+
+The owner supplied a vehicle software screenshot showing:
+- Head unit family: Standard Gen5W BlueLink
+- Model/product code: `CEEV.KOR`
+- Infotainment build: `CEEV.KOR.S5W_M.V039.001.260902`
+- Vehicle-system version shown separately: `23.7.2`
+
+Hyundai's official Korea software-version page identifies this exact infotainment build as the Ioniq 6 Standard Gen5W BlueLink software, paired with software version `KOR.19.47.63.000.511.0` and product code `CE1AE.S5BMC.KR`. This confirms the model/family identity; the separate vehicle-system version `23.7.2` is not the infotainment build suffix and should not be used as a firmware selector.
+
+## Corrected HMG-API support adjudication for CEEV.KOR 260902
+
+Important correction to the earlier compatibility summary: HMG-API's current CHANGELOG does contain a Korean Ioniq 6 map. The 1.1.0-rc.5 changelog says `CEEV.KOR` 260902 has 333 of 351 hook points, sourced from a 1.0.2 Car Report, and is still **waiting for an on-car check**. Thus it is not accurate to say that HMG-API has no Korean Ioniq 6 map. It is also not accurate to call the map fully validated: 18 of 351 points are not mapped, and the map awaits a real-car check.
+
+This map status does not establish Wireless CarPlay/Android Auto support. The Wireless project's documented confirmed-car table lists Ioniq 6 USA 260507/260903 and Canada 260206/260903, but does not list Korea 260902. HMG-API's changelog further states that Phone Projection service hook points are missing on maps made only from Car Reports until a newer report maps them; these points are used by Wireless to manage which phone is projecting. Therefore, for this exact Korean firmware:
+- HMG-API: partial hook map exists (333/351), awaiting real-car validation.
+- Wireless CarPlay/Android Auto: not confirmed; do not install or claim support.
+- HUD/cluster navigation: not confirmed for this firmware.
+- NEMESIS: Gen5W family match alone does not prove safe compatibility with HMG-API or a given package.
+
+Sources:
+- Hyundai Korea official version table: https://update.hyundai.com/KR/KO/updateNoticeView/software-version
+- HMG-API CHANGELOG: https://github.com/Open-HMG/HMG-API/blob/main/CHANGELOG.md
+- Wireless confirmed cars: https://github.com/Open-HMG/hmgapi-wireless-cp-aa
+
+## Updated vehicle-specific remaining work
+
+- [x] Exact head-unit product and infotainment build identified from owner screenshot.
+- [x] HMG-API map existence and 333/351 completeness checked against upstream changelog.
+- [ ] Obtain an owner-generated HMG-API Car Report from this exact unit, then compare every mapped/missing point and verify-map output.
+- [ ] Validate the missing 18 hook points and Phone Projection service hooks from the exact Korean stock files.
+- [ ] Confirm hotspot/Wi-Fi capability and feature files on the exact unit.
+- [ ] Only after those checks, assess NEMESIS/HMG-API install sequencing and rollback. No vehicle changes without explicit owner approval.
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
