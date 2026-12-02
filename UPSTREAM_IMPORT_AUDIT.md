@@ -274,6 +274,20 @@ The NEMESIS maintainer's service guide says its OTA update route is known not to
 5. Only after the stock gate and map verification pass, separately reassess NEMESIS/HMG-API coexistence and wireless feature support. Wireless additionally requires its manifest and missing Wi-Fi/Phone Projection hooks to be addressed upstream.
 6. Until then, keep all vehicle software unchanged. Do not use FORCE, edited manifests, old installers, or forced sideloads.
 
+
+### Release-pinned vendor refresh completed (2026-12-03)
+
+The import workflow was changed from older development-branch snapshots to exact published release commits:
+- NEMESIS v1.17.2: `96fb4fd8d65a7fa3fd25c4a3ce8b670da5450456`
+- HMG-API v1.1.0: `03e6f251f9abb61b140ee46b4a29876ebd1de541`
+- Wireless CarPlay + Android Auto v2.2.0: `41aff814374730c46cec52ab49c953d0f6368eb9`
+- Other three extensions remain at their previously recorded exact commits pending separate release/compatibility review.
+
+The import workflow completed successfully and regenerated the vendor trees, SHA-256 manifests, symlink inventories and Git tree inventories. Verified imported HMG-API files show the same current evidence: HMC KOR 260902 is not in the checked stock list; the Korean Ioniq 6 map is 335/393 and mapper-generated; Wireless confirms CEEV in US/Canada builds but not Korea 260902.
+
+Import workflow run: https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/46998165551
+The offline integration workflow for the new release-pinned snapshot was still running at the time this note was written; do not treat the earlier 78/78 synthetic test as a test of these refreshed release pins.
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
