@@ -1,0 +1,166 @@
+# Off-car tests for what a change touches (tools/test-select.py: a change to the app
+# runs the app's tests, a mod its own, the build or an unknown path everything), several
+# at once (tools/test-all.sh); a change to documentation only (docs/, wiki/, *.md, issue
+# forms) runs nothing. Every test, weekly and on demand (Actions > CI > Run workflow),
+# with ImageMagick for tools/mkicon-test.sh and the downloads built. The fast tier
+# (tools/test-all.sh --fast, what contributors run) on macOS too, so it keeps working there:
+# on a PR only when it changes something a Mac runs differently (scripts, tools, installers).
+# No private files: the loader links against stand-ins (core/loader/syslib-stubs.sh),
+# the app is signed with a throwaway key, tests that need stock car files skip.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "wiki/**", "**.md", ".github/ISSUE_TEMPLATE/**", ".github/release-notes/**", "LICENSE"]
+  pull_request:
+    paths-ignore: ["docs/**", "wiki/**", "**.md", ".github/ISSUE_TEMPLATE/**", ".github/release-notes/**", "LICENSE"]
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays: every test
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same PR cancels its older runs: no queue of stale runs waiting for
+# runners (macOS ones are scarce). Pushes to main and the weekly run are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    outputs:
+      macos: ${{ steps.pick.outputs.macos }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: What changed, which tests
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            pull_request) range="$BASE...HEAD" ;;
+            push) case "$BEFORE" in ""|0000000000000000000000000000000000000000) range="" ;; *) range="$BEFORE..HEAD" ;; esac ;;
+            *) range="" ;;
+          esac
+          if [ -n "$range" ]; then
+            git diff --name-only $range | tee changed.txt
+            tests=$(python3 tools/test-select.py < changed.txt | tr '\n' ' ')
+          else
+            tests="all"   # schedule, manual run, first push: everything
+          fi
+          echo "tests=$tests" >> "$GITHUB_OUTPUT"
+          # what can behave differently on a Mac: shell scripts, Python and other tools,
+          # the installers and the build (BSD sed/grep/find, bash 3.2); maps, the catalogue
+          # and Java alone can't. A PR runs fast-macos only for those (main and the weekly run: always)
+          if [ -z "$range" ] || grep -Eq '\.(sh|py)$|^tools/|^install/|^build\.sh$|^\.github/workflows/ci\.yml$' changed.txt; then
+            echo "macos=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "macos=false" >> "$GITHUB_OUTPUT"
+            echo "fast-macos: skipped, nothing a Mac runs differently changed" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "### Tests: ${tests:-none (nothing they cover changed)}" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        if: steps.pick.outputs.tests != ''
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.pick.outputs.tests != ''
+        with:
+          python-version: "3.12"
+
+      - name: Tools (clang, lld, qemu for the ARM tests)
+        if: steps.pick.outputs.tests != ''
+        env:
+          TESTS: ${{ steps.pick.outputs.tests }}
+        run: |
+          case " $TESTS " in *" all "*|*tools/mkicon*) im=imagemagick ;; *) im= ;; esac   # mkicon-test only
+          sudo apt-get update -q
+          sudo apt-get install -yq clang lld qemu-user-static binfmt-support zip unzip mksh $im
+          pip install --require-hashes -r tools/requirements.txt
+
+      - name: Build
+        if: steps.pick.outputs.tests != ''
+        run: ./build.sh
+
+      - name: Tests
+        if: steps.pick.outputs.tests != ''
+        env:
+          TESTS: ${{ steps.pick.outputs.tests }}
+        shell: bash   # -o pipefail: a failed test fails the step through tee
+        run: |
+          if [ "$TESTS" = all ]; then tools/test-all.sh; else tools/test-all.sh $TESTS; fi | tee "$RUNNER_TEMP/tests.txt"
+
+      - name: Test results in the summary
+        if: always() && steps.pick.outputs.tests != ''
+        run: |
+          [ -f "$RUNNER_TEMP/tests.txt" ] || exit 0
+          { echo '```'; grep -E '^(ok|skip|FAIL) |^[0-9]+ ok' "$RUNNER_TEMP/tests.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test downloads
+        if: steps.pick.outputs.tests == 'all'
+        run: tools/mkinstallers.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.pick.outputs.tests == 'all'
+        with:
+          name: hmgapi-test-build
+          path: out/dist/*.zip
+          retention-days: 14
+
+  # tools/test-all.sh --fast where most contributors are: no ARM toolchain, no build
+  fast-macos:
+    needs: test
+    if: github.event_name != 'pull_request' || needs.test.outputs.macos == 'true'
+    runs-on: macos-15
+    timeout-minutes: 30   # the fast tier takes ~2 min; a hung run ends (a queued job is ended by GitHub)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Fast tier
+        shell: bash   # -o pipefail, as above
+        run: |
+          pip install --require-hashes -r tools/requirements.txt
+          tools/test-all.sh --fast | tee "$RUNNER_TEMP/tests.txt"
+          { echo '### Fast tier (macOS)'; echo '```'; grep -E '^(ok|skip|FAIL) |^[0-9]+ ok' "$RUNNER_TEMP/tests.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  # The reusable mod workflow (mod.yml), as a mod repo calls it, on mods/examples/hello,
+  # with the SDK built from this commit (the {"ref": ...} form of a mod repo's pin; the other form is a release's SDK zip)
+  mod-workflow:
+    uses: ./.github/workflows/mod.yml
+    with:
+      mods: mods/examples/hello
+      sdk: '{"ref": "${{ github.sha }}"}'
+      hmgapi-repo: ${{ github.repository }}
+
+  # The same with an NDK (mod.yml's ndk, hmgapi-adbd's r21e): weekly and on demand, as the
+  # install is about 1 GB
+  mod-workflow-ndk:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/mod.yml
+    with:
+      mods: mods/examples/hello
+      sdk: '{"ref": "${{ github.sha }}"}'
+      hmgapi-repo: ${{ github.repository }}
+      ndk: "21.4.7075529"

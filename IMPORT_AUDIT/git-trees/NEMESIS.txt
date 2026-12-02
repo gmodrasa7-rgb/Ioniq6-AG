@@ -1,0 +1,565 @@
+100644 blob 2805e7463812d1e0aaa06d7084440a9f6e9d87cf	.github/CODEOWNERS
+100644 blob cb604ec1e7f07b2575bcf8b28051635a817b83da	.github/FUNDING.yml
+100644 blob 50fe5027de0af8b387ce0165473be0e0543f959c	.gitignore
+100644 blob 0d09aa53598e3972534a59a14bc2437157632e2f	01-DSP-OTA-troubleShooter.md
+100644 blob 68e3a47893cd2d4a1983bef58a49ff8f4def797a	02-USB-Update-Package.md
+100644 blob 3f1dbd35fdf29f454ab1aead71eeec0b4bd61f5b	03-Debugging-Execution-Interface.md
+100644 blob 2e1d520667e8c5f9dd18161f0a99aa236c74c765	04-Install-and-Uninstall.md
+100644 blob 18e215f6de6c9f5d1905dbe62073d2bf2086a046	05-Packages.md
+100644 blob 4d29b2e8c8f37037d1d30f3558463222f0b6787f	06-Run-Scripts.md
+100755 blob 791b164d86eb515ea0f7143062c56079ec8348a5	07-Cloud-Store-API.md
+100644 blob 6cf9588c254c41efb6e90edf77c53efc7fcb1c0f	08-Submit-a-Package.md
+100644 blob 4d4cc2fe4050f4de2b44096276df27aea70b60ec	09-LivePatch.md
+100644 blob 0ad25db4bd1d86c452db3f9602ccdbe172438f52	LICENSE
+100644 blob 9a591ef81c72af56f2bc40766bb6c51dff47820c	NEMESIS Source/Makefile
+100644 blob f5eb9a0a8e137502fdedc51aabff8a76cf7077f8	NEMESIS Source/boot/cacerts/01419da9.0
+100644 blob 525020ab5761f20c4b792d55b6c36ec080683af2	NEMESIS Source/boot/cacerts/04f60c28.0
+100644 blob baa2340b4dc0370a028e50d3ae6fe97c02fbffc1	NEMESIS Source/boot/cacerts/1e8e7201.0
+100644 blob 196d6086d643a20917da3f1555500c3d574aeefd	NEMESIS Source/boot/cacerts/252252d2.0
+100644 blob 32390ff3be89d036ec5e16fc4f07e6ef073ad13a	NEMESIS Source/boot/cacerts/2add47b6.0
+100644 blob 72accfd690e409fb8e1c24ca769a56b5bb779528	NEMESIS Source/boot/cacerts/35105088.0
+100644 blob 744b4d85e0be7d664e455cea5c311bcc47d7a9dc	NEMESIS Source/boot/cacerts/3afde786.0
+100644 blob 29ef02ca539fa0982264a90503360d1e76eb2f53	NEMESIS Source/boot/cacerts/5acf816d.0
+100644 blob 00e47d95569b5c7575892f2aa5d9dad94f8fc22b	NEMESIS Source/boot/cacerts/6187b673.0
+100644 blob 9bf468750b1435696c12413b86228debdaf8274c	NEMESIS Source/boot/cacerts/6b03dec0.0
+100644 blob 8f207bdc1350db10b731837d531803809ffad212	NEMESIS Source/boot/cacerts/7a7c655d.0
+100644 blob 07e63a5f527e4ed23793aa63584ca1cc3e4f9379	NEMESIS Source/boot/cacerts/8794b4e3.0
+100644 blob fe3f91fb30cb3cdc1b4e6111338127d07649ec65	NEMESIS Source/boot/cacerts/9591a472.0
+100644 blob d548e4ab68147b872ee0d5de315e0d3f1cb9ce54	NEMESIS Source/boot/cacerts/985c1f52.0
+100644 blob bfd7f48367ac90482630c303a50dab1b6ddc7884	NEMESIS Source/boot/cacerts/README
+100644 blob 66fbaeda9702d1f6e4fd4353913ee2714db929e0	NEMESIS Source/boot/cacerts/c44cc0c0.0
+100644 blob 23d6e0a765c5be5f52bd79107a65539d0c2d5520	NEMESIS Source/boot/cacerts/c90bc37d.0
+100644 blob 21a3ba281000de407bae768abb52fa673c6d9098	NEMESIS Source/boot/cacerts/cb1c3204.0
+100644 blob e55652e66897c7d907b0ff4088ff64ed8d0f82e1	NEMESIS Source/boot/cacerts/d41b5e2a.0
+100644 blob 478aaae3f73789138140859bf3de681bd71d06b6	NEMESIS Source/boot/cacerts/e071171e.0
+100644 blob 827f51a762c4cafb35888439d1e7cf303686936b	NEMESIS Source/boot/cacerts/ed39abd0.0
+100644 blob 02a20aef8a936bb71e2ee959a6819105c4186bc4	NEMESIS Source/boot/cacerts/f013ecaf.0
+100644 blob 8b06f5e097e48b9603b196dda23b0eae03a5dfdc	NEMESIS Source/boot/cacerts/fb5fa911.0
+100644 blob 455764a86a10b7a3592c0ea9884ee58d74baaf09	NEMESIS Source/boot/cacerts/fd08c599.0
+100644 blob 461cae94897fe37728a7b81bea1cc5aba4dae516	NEMESIS Source/boot/compat.sh
+100644 blob 441411327b0f58545fccc6d0830c167d078e860d	NEMESIS Source/boot/install-recovery.sh
+100644 blob 8b8b4ca1917a530a9256e7c145379976bc6d2993	NEMESIS Source/boot/migrate.sh
+100644 blob 6c17232af5b89c47e185e284f2de8213f2f0bb7c	NEMESIS Source/boot/qb_hook.sh
+100755 blob b84684544b44cd4032a7211bf73070ea7a087f31	NEMESIS Source/engine_sound/AndroidManifest.xml
+100755 blob 8fb7d4839a23ffe5af1667092be44927cc1063b0	NEMESIS Source/engine_sound/Makefile
+100755 blob fc5bac91f5675c64b6c4605b32ec09ee04dfcae1	NEMESIS Source/engine_sound/allow-sha1.security
+100755 blob c9a998abcac6a768b7acefeb53bc6e547fc0b524	NEMESIS Source/engine_sound/assets/bac_lim_8000.pcm
+100755 blob 466d8f033a7cb74f222caa82f7b724fe8d906353	NEMESIS Source/engine_sound/assets/bac_off_3000.pcm
+100755 blob 14e942b1b3cbb978176df62a3e175ad6a4e9ef22	NEMESIS Source/engine_sound/assets/bac_off_6500.pcm
+100755 blob a99019afacaed6802477f379f57973fc648285d7	NEMESIS Source/engine_sound/assets/bac_on_3000.pcm
+100755 blob 801c1140519fd46aab4447a78a97f23e4cd7935d	NEMESIS Source/engine_sound/assets/bac_on_6500.pcm
+100755 blob f9e62f0e309550717e5276a6aec9dd170ffa9975	NEMESIS Source/engine_sound/assets/ferrari_lim_8800.pcm
+100755 blob 33136927264d9afb24df3aaf5f575afb796bed42	NEMESIS Source/engine_sound/assets/ferrari_off_6900.pcm
+100755 blob 46c24e95215145a37a818dc45773736c4b61ebed	NEMESIS Source/engine_sound/assets/ferrari_off_7900.pcm
+100755 blob 10a6abf6d29cd18e7575538ebe69b4cfb40204d6	NEMESIS Source/engine_sound/assets/ferrari_on_5300.pcm
+100755 blob a7b4d3e73abc84f4a94305795049ec4cf268d407	NEMESIS Source/engine_sound/assets/ferrari_on_7700.pcm
+100755 blob c58a92d6ec28c04af3f516b854d23d58ee48c583	NEMESIS Source/engine_sound/assets/gt_lim_8100.pcm
+100755 blob 74bad4d192d47e132f870db26f2613f910a824b2	NEMESIS Source/engine_sound/assets/gt_off_2100.pcm
+100755 blob 267d203b8ae43a50082efd977416d0c084d421d9	NEMESIS Source/engine_sound/assets/gt_off_4800.pcm
+100755 blob 7d7c07e571c38f995477e0a745f762c3d9ee2e2c	NEMESIS Source/engine_sound/assets/gt_off_7200.pcm
+100755 blob 921ad8a4acf36265d96c62cb855fb6b50b490650	NEMESIS Source/engine_sound/assets/gt_off_880.pcm
+100755 blob 74073a92cbba6ec3930bb485e35fd6ca7f93866f	NEMESIS Source/engine_sound/assets/gt_on_1900.pcm
+100755 blob 0802aac39f59085cd7d9630c77b6aa471ee5a2d4	NEMESIS Source/engine_sound/assets/gt_on_4100.pcm
+100755 blob aceed061320e27b308f2e3b49c1b98f1db1fcc83	NEMESIS Source/engine_sound/assets/gt_on_7200.pcm
+100755 blob f3bbdb258b10d46dfa97c1ea818f6dc963f2a421	NEMESIS Source/engine_sound/assets/honda_2300.pcm
+100755 blob 9b3d2ae763b4556a948f1e65b81b052ee4b0084d	NEMESIS Source/engine_sound/assets/honda_3200.pcm
+100755 blob 54cbee6d614744bdf5942e1a01f8617d14bb96e8	NEMESIS Source/engine_sound/assets/honda_680.pcm
+100755 blob c9a998abcac6a768b7acefeb53bc6e547fc0b524	NEMESIS Source/engine_sound/assets/procar_lim_8000.pcm
+100755 blob 0df42a797b39470b1a770b9956125bf2af04dc49	NEMESIS Source/engine_sound/assets/procar_off_3400.pcm
+100755 blob ea9e316187392e497249e08ff9c0796b93268127	NEMESIS Source/engine_sound/assets/procar_off_8430.pcm
+100755 blob 24ea38103ce3664e075ed89ec44438b2617c7391	NEMESIS Source/engine_sound/assets/procar_on_3200.pcm
+100755 blob 0bcd48c30890aa932e8d81c8510eeceec20e96b1	NEMESIS Source/engine_sound/assets/procar_on_8000.pcm
+100755 blob 42043de7409b97d87e6680588aefffbbe361f784	NEMESIS Source/engine_sound/assets/v8_2000.pcm
+100755 blob 0bd78ba2c49bfc5f98a2372866c8ad3e8abe04a4	NEMESIS Source/engine_sound/assets/v8_2250.pcm
+100755 blob a6cbd4bba45c8daa2fd8bd72fb8e97f18ec34315	NEMESIS Source/engine_sound/assets/v8_2600.pcm
+100755 blob 4d67ed11c444b2bb1faa1e1609ca2f31369e3195	NEMESIS Source/engine_sound/assets/v8_2950.pcm
+100755 blob b33caadb1c25c34b315c9783b63b2f18a64e21df	NEMESIS Source/engine_sound/assets/v8_3300.pcm
+100755 blob ed7b1bdf532505546dd8a7f81657c922f979ce2d	NEMESIS Source/engine_sound/assets/v8_3650.pcm
+100755 blob ae82a7c5cb8df446415a80dd409861e4a9c1942c	NEMESIS Source/engine_sound/assets/v8_4000.pcm
+100755 blob aca7aae427080da4164ea2db4c8c858908754ffc	NEMESIS Source/engine_sound/assets/v8_4300.pcm
+100755 blob 4590bc6ce086b70ea6e39f2acb2d0beea0ccba1e	NEMESIS Source/engine_sound/demo/EngineSoundDemo.bat
+100755 blob 7e75dbeffd0191e62e9b01a853ec7dde43f2ee9d	NEMESIS Source/engine_sound/demo/EngineSoundDemo.py
+100755 blob 0e626282f2db8c6cf35c7ef8fc36a7217048a79e	NEMESIS Source/engine_sound/demo/loops/bac_lim_8000.wav
+100755 blob 4d6b352618b1ac33db2daca95156a47edcad32cd	NEMESIS Source/engine_sound/demo/loops/bac_off_3000.wav
+100755 blob 01c1e4fc16535c09cdab671ffa00af35baa43c1a	NEMESIS Source/engine_sound/demo/loops/bac_off_6500.wav
+100755 blob 9f912607afdc0e10e5ee749fe38ffaa446165377	NEMESIS Source/engine_sound/demo/loops/bac_on_3000.wav
+100755 blob d8a3eeeff797f5dbda8cda1b6655e1d0993204bd	NEMESIS Source/engine_sound/demo/loops/bac_on_6500.wav
+100755 blob 0b1632d5f84271e8c4934fc988fda19ea0e4c598	NEMESIS Source/engine_sound/demo/loops/bank.txt
+100755 blob beaaaf9603a6c65801ea6c1ffd9c1708920ef7f5	NEMESIS Source/engine_sound/demo/loops/ferrari_lim_8800.wav
+100755 blob a63327b29cd25b624b362dd84ac8745cf3b1c35e	NEMESIS Source/engine_sound/demo/loops/ferrari_off_6900.wav
+100755 blob 5685942040b40f58497ce8151b9c698cae4bcbae	NEMESIS Source/engine_sound/demo/loops/ferrari_off_7900.wav
+100755 blob bf6fd3f7ae1cf9762a622561adcfb376b477358d	NEMESIS Source/engine_sound/demo/loops/ferrari_on_5300.wav
+100755 blob c87b7583ac1a27d539349f475de1118c2a5f1c11	NEMESIS Source/engine_sound/demo/loops/ferrari_on_7700.wav
+100755 blob b1d76fe9485019ac3b307d94ba1ca9dfffb338da	NEMESIS Source/engine_sound/demo/loops/gt_lim_8100.wav
+100755 blob ea47ce0dde35653ae5022937b706e76cffc8ae0f	NEMESIS Source/engine_sound/demo/loops/gt_off_2100.wav
+100755 blob 040f38fe3a265ea0c798b1abe342f245961c7209	NEMESIS Source/engine_sound/demo/loops/gt_off_4800.wav
+100755 blob f1e7bd2693b134f0cba91e800c7efeacff73b56c	NEMESIS Source/engine_sound/demo/loops/gt_off_7200.wav
+100755 blob 2541a7d7869dde4bd3dea9c2bbcc9ca08cb98d3f	NEMESIS Source/engine_sound/demo/loops/gt_off_880.wav
+100755 blob ec5554f2fcb7e2a5a96a581cef0841e4ff3e878f	NEMESIS Source/engine_sound/demo/loops/gt_on_1900.wav
+100755 blob 7b688f232c6e0e66276910105953df07476c6ad7	NEMESIS Source/engine_sound/demo/loops/gt_on_4100.wav
+100755 blob b312bb9f6c09c6b915987e382c0625d8ae87b003	NEMESIS Source/engine_sound/demo/loops/gt_on_7200.wav
+100755 blob a2737f97ff0cbc2a5e003b5e3a56d6c58ec206d5	NEMESIS Source/engine_sound/demo/loops/honda_2300.wav
+100755 blob cdb930dd89948d192df19eee0908884cf1517ca8	NEMESIS Source/engine_sound/demo/loops/honda_3200.wav
+100755 blob 09ce2a491b85157ef570f6f977b57fb396126aaa	NEMESIS Source/engine_sound/demo/loops/honda_680.wav
+100755 blob 0e626282f2db8c6cf35c7ef8fc36a7217048a79e	NEMESIS Source/engine_sound/demo/loops/procar_lim_8000.wav
+100755 blob cf6ffe27e39d8e1c3d930109e1f8e8e084a4c9e6	NEMESIS Source/engine_sound/demo/loops/procar_off_3400.wav
+100755 blob a624d3eace367bf473e43d87ec337c3764814874	NEMESIS Source/engine_sound/demo/loops/procar_off_8430.wav
+100755 blob 2486c9fa194da57f7bdbe4bff378bbef044690d4	NEMESIS Source/engine_sound/demo/loops/procar_on_3200.wav
+100755 blob f9a0ff7eb970f55c22edd142e5a78b16bf5ed945	NEMESIS Source/engine_sound/demo/loops/procar_on_8000.wav
+100755 blob 5097b15d834284ee9ea0a8d813d28a1f10594754	NEMESIS Source/engine_sound/demo/loops/v8_2000.wav
+100755 blob ee59cf74e9b004f61b278e7ef884955165e2c075	NEMESIS Source/engine_sound/demo/loops/v8_2250.wav
+100755 blob 070fc5548565e8648e207e7fd9f37be4b24643f8	NEMESIS Source/engine_sound/demo/loops/v8_2600.wav
+100755 blob 1eebdb1c4370675319d698eda9661a523deda7e7	NEMESIS Source/engine_sound/demo/loops/v8_2950.wav
+100755 blob 17bd36e21ce59a63e97951bde2dfd48fc0b5af8d	NEMESIS Source/engine_sound/demo/loops/v8_3300.wav
+100755 blob 02266af986ebfd0151af0fca1a4710d83d862311	NEMESIS Source/engine_sound/demo/loops/v8_3650.wav
+100755 blob 2a44a0516b65eba6be58bdf504e9eb64d5f8150c	NEMESIS Source/engine_sound/demo/loops/v8_4000.wav
+100755 blob 040d334bd768d4ec1f384987b90b291e814cc274	NEMESIS Source/engine_sound/demo/loops/v8_4300.wav
+100755 blob 8151108029ffad27b4f8bae148007a02178bbd01	NEMESIS Source/engine_sound/host/com/nemesis/enginesound/model/GearboxHostTest.java
+100755 blob a124652b4abdf1cbfef13db9ca69cacc2b688b4f	NEMESIS Source/engine_sound/host/com/nemesis/enginesound/model/GearboxTrace.java
+100755 blob e143e421ae77fc8bdacd89cd86c40fd71e78f1ad	NEMESIS Source/engine_sound/host/com/nemesis/enginesound/synth/SampleVoiceHostTest.java
+100755 blob e93c4527f9d0ed83caee887a2543a9b2540b5ba3	NEMESIS Source/engine_sound/host/com/nemesis/enginesound/synth/ThrottleVoiceHostTest.java
+100755 blob c8b7ec7cc61139135286ad81b5287a06e7a68f8f	NEMESIS Source/engine_sound/pkg/NEMESIS.data
+100755 blob 206af8665969649bce2372590c1b32f0d77fcc0d	NEMESIS Source/engine_sound/pkg/scripts/post.sh
+100755 blob ebb6a554b0a36dfa0305d513620a2d5d5304b636	NEMESIS Source/engine_sound/pkg/scripts/preun.sh
+100755 blob 4002617ce2a4d485574199b6151f6e66d11abfb9	NEMESIS Source/engine_sound/res/drawable/ic_engine.png
+100755 blob 2baec76582795d0f98b91c6234ae438628e64c9a	NEMESIS Source/engine_sound/res/layout/main.xml
+100755 blob 759b26977c73e1279c68bf00e2a3e845a135d5df	NEMESIS Source/engine_sound/res/values/strings.xml
+100755 blob f86fa36ce2e0081bb3c0d03a338ee0790ed20530	NEMESIS Source/engine_sound/smali/com/nemesis/enginesound/vehicle/GearHook.smali
+100755 blob b67a0096287bb3ae217078eb5b49db695d28ebc1	NEMESIS Source/engine_sound/sources/avatr07/V8.wav
+100755 blob 6728ed11a3fbcadd79356ef9163a43c13892c35d	NEMESIS Source/engine_sound/sources/ev-engine/bac_mono/limiter.wav
+100755 blob dc0dfa37e0200052e0f400afd1209bd263769252	NEMESIS Source/engine_sound/sources/ev-engine/bac_mono/off_high.wav
+100755 blob 0c25f0bde7827335cb08a0c0cc33f91d7030e55c	NEMESIS Source/engine_sound/sources/ev-engine/bac_mono/off_low.wav
+100755 blob 9578b2f7ff4c16f1e2594b5b45475b894995e6ac	NEMESIS Source/engine_sound/sources/ev-engine/bac_mono/on_high.wav
+100755 blob bd82f198cd451bb4b2940542d8a06edab873ddd4	NEMESIS Source/engine_sound/sources/ev-engine/bac_mono/on_low.wav
+100755 blob 0f53afa571a0e9e88c668ffc09449c37135266e0	NEMESIS Source/engine_sound/sources/ev-engine/ferrari_458/limiter.wav
+100755 blob c498ea6ed8c3d87f4a45444f4249a1dd956be8fa	NEMESIS Source/engine_sound/sources/ev-engine/ferrari_458/off_high.wav
+100755 blob 9a6be890f51d20f8f9ec4834107134f7c1204f12	NEMESIS Source/engine_sound/sources/ev-engine/ferrari_458/off_low.wav
+100755 blob 52d75a79daa3a1dda218a45496acb139a7aee03f	NEMESIS Source/engine_sound/sources/ev-engine/ferrari_458/on_high.wav
+100755 blob 952d36dee5685c998a3a29831516015fbf9d66bb	NEMESIS Source/engine_sound/sources/ev-engine/ferrari_458/on_low.wav
+100755 blob 6728ed11a3fbcadd79356ef9163a43c13892c35d	NEMESIS Source/engine_sound/sources/ev-engine/procar/limiter.wav
+100755 blob 8e353262b14befe8f39e899943e02fc038d39493	NEMESIS Source/engine_sound/sources/ev-engine/procar/off_high.wav
+100755 blob 26fbba9f94e0c8f7dbc6a613e58db7ac5810b0f4	NEMESIS Source/engine_sound/sources/ev-engine/procar/off_low.wav
+100755 blob 2d02da5203440e0e2b70cb36ec50b0b7330b36f4	NEMESIS Source/engine_sound/sources/ev-engine/procar/on_high.wav
+100755 blob 2b1cf1547975024601bc9a224acf319e1ba3a3c4	NEMESIS Source/engine_sound/sources/ev-engine/procar/on_low.wav
+100755 blob 91e47f956d0f8126f9c4e9b9e6c1be30ed08226c	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/Prefs.java
+100755 blob a6f2355256fd4e5fa189d64e6ba5e88a4c86fcfa	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/audio/CabinTrack.java
+100755 blob 76524e4513a02d0b2fba23bc17a2c63f5c6de609	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/audio/LoopBank.java
+100755 blob abef271293164ee5fc75d4a6bab8d930c7efae3e	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/audio/NaviBus.java
+100755 blob 1dad5513a8c9af41c2c324582471cae6b1fce954	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/model/Gearbox.java
+100755 blob 9e88cd51ca685a090a38a06379baeeb47b068dd9	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/model/Inputs.java
+100755 blob 0f0ef760e8da9e79a9c8daeef5d29be1668b4ac4	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/model/PedalFilter.java
+100755 blob 43eec1016f674e9d9bd0019f3eebee86fadeb23b	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/model/PedalScale.java
+100755 blob a4df01b64abbe6ec73e9bd131d0504230c3e1292	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/model/Shifter.java
+100755 blob 24a5ab783a2b48812fe0a03945765e6baa6cca11	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/service/BootReceiver.java
+100755 blob 7a7424b213fa74c1dd7aabb4e51fff7dc7cb6470	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/service/EngineSoundService.java
+100755 blob edc6bac7e172afe074c4bdc6ec5fa41fb39830cf	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/synth/EngineVoice.java
+100755 blob 4e8133b5cc58a744c86dfe7bbaaf7c6b37a9288b	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/synth/SampleVoice.java
+100755 blob 3a41351adbee51db3005d7f6d46f564b9c550023	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/synth/ThrottleVoice.java
+100755 blob 3df4b2145d9902ba138af642e6d968fa47482754	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/ui/MainActivity.java
+100755 blob 7977e3e8ceb4c542f5a4eef2ceed9d8b9d2ab94a	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/vehicle/GearSink.java
+100755 blob 96bccc07350d787b55f22c5c939b96cb7acc0186	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/vehicle/VehicleProbe.java
+100755 blob 80d44f03c77788ee3ef2e3d7b859056be5ad5c29	NEMESIS Source/engine_sound/src/com/nemesis/enginesound/vehicle/VehicleSnapshot.java
+100755 blob 218be5becb92dcaa6426f67ca50ca4f78b9c39c9	NEMESIS Source/engine_sound/tools/build_loops.py
+100755 blob ce248dd5a0ac648ae38f4e33297cfd16c5a74f64	NEMESIS Source/engine_sound/tools/import_evengine.py
+100755 blob bfdb596064bb0367ed4a4df9e1113e8ab41bae84	NEMESIS Source/engine_sound/tools/trace_compare.py
+100755 blob 939cb7301f9fceb628ff6a57a29cfe9d57d8c835	NEMESIS Source/engine_sound/usb/NEMESIS.data
+100644 blob 59c0197efab3555325a44255aed3e6d29197277d	NEMESIS Source/examples/execute-hello/NEMESIS.data
+100644 blob 3241f7364520ab567d0e985489a968050b793c43	NEMESIS Source/examples/execute-hello/NEMESIS.sh
+100644 blob 3f077d0d621c2b1e8a84feac86648d5c85e04dbc	NEMESIS Source/examples/open-manager/NEMESIS.data
+100644 blob 1eae27084e8b27686a13ae0ad3f124c80c0a99fa	NEMESIS Source/examples/package-hello-v2/NEMESIS.data
+100644 blob b57980e2a80638afcada00149edb88021f88cc8c	NEMESIS Source/examples/package-hello-v2/bin/tool.sh
+100644 blob 90e756930227844e12d1f7da33626bdf6c8d13ed	NEMESIS Source/examples/package-hello-v2/scripts/post.sh
+100644 blob ea651031d200d020ad19e817b2a0a209726e47aa	NEMESIS Source/examples/package-hello-v2/scripts/postun.sh
+100644 blob f7b8b23538cbec1e413ab9c6f6aa492be728798e	NEMESIS Source/examples/package-hello-v2/scripts/pre.sh
+100644 blob 5e1e1d0659c4d8f1cd0f4cb207e980162bb9d855	NEMESIS Source/examples/package-hello-v2/scripts/preun.sh
+100644 blob fc448dea1314d8b7c0ba7037a3d607b762ba5b3f	NEMESIS Source/examples/package-hello-v2/svc/daemon.sh
+100644 blob b26655dcc6c6051bd1500f18e07dda7e55b4168c	NEMESIS Source/examples/package-hello/NEMESIS.data
+100644 blob 1d2566f6abdb1b333c017fb39bccd7549ff5604a	NEMESIS Source/examples/package-hello/bin/tool.sh
+100644 blob eb16e4bfd43bd9dbbd65be13561ebc65b0f1bdca	NEMESIS Source/examples/package-hello/scripts/post.sh
+100644 blob 787802090b2cb516e7c661568a2431f7c99453e8	NEMESIS Source/examples/package-hello/scripts/postun.sh
+100644 blob f7e082e282750bc1ff1db97f1718f349bdf2364c	NEMESIS Source/examples/package-hello/scripts/pre.sh
+100644 blob 27b5cb0a2aa2e70b2bd7353bf0828529e8cbe5a0	NEMESIS Source/examples/package-hello/scripts/preun.sh
+100644 blob ecd76b4755b0e25b043b7ffccdc1dfa13e54fe83	NEMESIS Source/examples/package-hello/svc/daemon.sh
+100644 blob 246f21788fdd3d6dacd78e94fb9781e8785ae8aa	NEMESIS Source/examples/usb-stick-adb/NEMESIS.data
+100644 blob b0d95241cc326909bb7499530e12e033cd3a75d0	NEMESIS Source/examples/usb-stick-carplay/NEMESIS.data
+100644 blob 59c0197efab3555325a44255aed3e6d29197277d	NEMESIS Source/examples/usb-stick-execute/NEMESIS.data
+100644 blob 3241f7364520ab567d0e985489a968050b793c43	NEMESIS Source/examples/usb-stick-execute/NEMESIS.sh
+100644 blob 8d85afe7fae539a6baccaa952a75b6ac60822b52	NEMESIS Source/examples/usb-stick-install/NEMESIS.data
+100644 blob 3f077d0d621c2b1e8a84feac86648d5c85e04dbc	NEMESIS Source/examples/usb-stick-open/NEMESIS.data
+100644 blob 59c0197efab3555325a44255aed3e6d29197277d	NEMESIS Source/examples/usb-stick-recover-buildprop/NEMESIS.data
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	NEMESIS Source/examples/usb-stick-recover-buildprop/NEMESIS.emergency
+100755 blob abd0ee739e53bfce71c5131080d90c80db8d811b	NEMESIS Source/examples/usb-stick-recover-buildprop/NEMESIS.sh
+100644 blob 8b137891791fe96927ad78e64b0aad7bded08bdc	NEMESIS Source/examples/usb-stick-recover-buildprop/reboot_recovery
+100644 blob 0a5ad8417b3b0c893ceaaebe96ac0d7075810a58	NEMESIS Source/examples/usb-stick-voicehandler-vr-gates/NEMESIS.data
+100644 blob eaf96a7a4221700fe8d667d4c70bbbff4c999007	NEMESIS Source/examples/usb-stick-wireless/NEMESIS.data
+100644 blob 9e178604921882f433856e3eaee051dc7289848a	NEMESIS Source/manager/AndroidManifest.xml
+100644 blob b9a63a1e5629ba833aec0e74ebab44891d15cb3d	NEMESIS Source/manager/Makefile
+100644 blob fc5bac91f5675c64b6c4605b32ec09ee04dfcae1	NEMESIS Source/manager/allow-sha1.security
+100644 blob e7a43fb6112bc20208b3c427014a8898d2e699ed	NEMESIS Source/manager/res/color/co_bt_bottom_text.xml
+100644 blob e6222e3468f019191b8d7a28e158b02cf59c595e	NEMESIS Source/manager/res/color/list_summary.xml
+100644 blob 9e4de3eaa82c036271ae5d00bc4d203240f27c86	NEMESIS Source/manager/res/color/list_title.xml
+100644 blob a65a05527bb5a7e62e79d686aaf3cf92814eda42	NEMESIS Source/manager/res/color/title_btn_text.xml
+100644 blob 7456de094d42eebe92dd0ded2dc3140020b2f491	NEMESIS Source/manager/res/drawable/badge_bg.xml
+100644 blob 29fbb36fe4468cce44e542bd199bc5880e8c7080	NEMESIS Source/manager/res/drawable/co_bg.png
+100644 blob 5b6561870d167517c834740772daaae9c3c3b493	NEMESIS Source/manager/res/drawable/co_bg_bottom.png
+100644 blob 2d36dae7bfcb28986bd2c5a42a1dd3f4030a55a9	NEMESIS Source/manager/res/drawable/co_bg_list_line.png
+100644 blob b47444133475c8f9bf11614d7635f1cadd139e82	NEMESIS Source/manager/res/drawable/co_bg_status_shadow.png
+100644 blob 7607cc468c5e7af4fa5c0d19334dffab1638d2bc	NEMESIS Source/manager/res/drawable/co_bg_title_bar.png
+100644 blob 8941adc729f3142579910bbd4e2755966020b629	NEMESIS Source/manager/res/drawable/co_bt_bottom.xml
+100644 blob 0b6b62fed22e4e0de3c2f660abb85a2a571415c1	NEMESIS Source/manager/res/drawable/co_bt_title.xml
+100644 blob 41519c18a8683b8ba34e99706426e9da3179a28b	NEMESIS Source/manager/res/drawable/co_btn_bg_bottom_disable.png
+100644 blob 94d1fdc5f38ec67cab29a9e39a69f1ceaa0355e5	NEMESIS Source/manager/res/drawable/co_btn_bg_bottom_focus.png
+100644 blob d7910a25f205faf50799197d1721e126d98fe610	NEMESIS Source/manager/res/drawable/co_btn_bg_bottom_nor.png
+100644 blob 7019bb3ab0e888146b37e70bfbc8edd702c8692e	NEMESIS Source/manager/res/drawable/co_btn_bg_bottom_push.png
+100644 blob fe19b348c3aebd1271fbc11d3218a3d300d97c8c	NEMESIS Source/manager/res/drawable/co_btn_bg_bottom_sel.png
+100644 blob adffc1c227f468b86d9db14fca48c03a54b7850a	NEMESIS Source/manager/res/drawable/co_btn_bg_list_focus.png
+100644 blob 5272bccdc563e4966a42cffe08821c71c9ebbcb1	NEMESIS Source/manager/res/drawable/co_btn_bg_list_push.png
+100644 blob d76c7be8727ecaf283df658de04a151e11d71236	NEMESIS Source/manager/res/drawable/co_btn_bg_list_sel.png
+100644 blob 6436c2a2e8c006e60b5f66d2d49f32362e55cc63	NEMESIS Source/manager/res/drawable/co_btn_close_nor.png
+100644 blob 77ebd8f404facdd2ba01b8f0fd3a3beeb4b1878b	NEMESIS Source/manager/res/drawable/co_btn_close_push.png
+100644 blob 12eda877fccba2a8b3ce8e93d0210650c3f3c94e	NEMESIS Source/manager/res/drawable/co_btn_title_bg_disable.png
+100644 blob 28d6c4db94a738da6c6ff1b8f51e2163e0dbba4f	NEMESIS Source/manager/res/drawable/co_btn_title_bg_focus.png
+100644 blob 12eda877fccba2a8b3ce8e93d0210650c3f3c94e	NEMESIS Source/manager/res/drawable/co_btn_title_bg_nor.png
+100644 blob 902dccc342e49806e3c4cc8ba9dd2a7771ffe47a	NEMESIS Source/manager/res/drawable/co_btn_title_bg_push.png
+100644 blob 85af53bb7e6ee474e13a2aa5f7fd680ad36f0f52	NEMESIS Source/manager/res/drawable/co_list_selector.xml
+100644 blob 307827344edfbacb982141dd6b95608e1d3b8889	NEMESIS Source/manager/res/drawable/home_tile.xml
+100644 blob b9cff7b6227b4d9729243c0a607b96d4bb12a5f1	NEMESIS Source/manager/res/drawable/home_tile_nor.png
+100644 blob 2472f8cf6aeee40807b2d2d35d91cc48b1d8b397	NEMESIS Source/manager/res/drawable/home_tile_push.png
+100644 blob 604cc60188196e56d0f35caaedad8545755a2666	NEMESIS Source/manager/res/drawable/ic_app_default.png
+100644 blob 529db16e5317d7cbf65480797f4aea38333b5620	NEMESIS Source/manager/res/drawable/ic_check.png
+100644 blob b006d2703625235b46834ffeb4e8c22dd240390e	NEMESIS Source/manager/res/drawable/ic_checkbox_off.png
+100644 blob f3ddaa90e6e82e162a5c4f6cf6866e0c5b7f3361	NEMESIS Source/manager/res/drawable/ic_checkbox_on.png
+100644 blob 2f9dae4f98d2a53a7796372ce7f71bafa2f02417	NEMESIS Source/manager/res/drawable/ic_close.xml
+100644 blob ef25e6358a12eaa5bfb6ec73a02484483af6a34f	NEMESIS Source/manager/res/drawable/ic_home_adb.png
+100644 blob fcfe97745cb1e74b9a81423283621a77b77d1799	NEMESIS Source/manager/res/drawable/ic_home_dealer.png
+100644 blob 176627ca4038de9aabd1f3d7d0983d742e9cce38	NEMESIS Source/manager/res/drawable/ic_home_engineering.png
+100644 blob 9da6511c095b039d62a5b75eb9d1ca2418854c87	NEMESIS Source/manager/res/drawable/ic_home_logs.png
+100644 blob ffe2b4929b44b35ea25e4c2efc3f73051d1e8c58	NEMESIS Source/manager/res/drawable/ic_home_services.png
+100644 blob babc999de11fe1c6069084d0cb65074d1eb0cac7	NEMESIS Source/manager/res/drawable/ic_home_settings.png
+100644 blob e011af2e975271d4db2a1202c7679d94f97ddfaa	NEMESIS Source/manager/res/drawable/ic_home_store.png
+100644 blob c03dbe1a8de59cf3615dfe48c049cd0ab08673b1	NEMESIS Source/manager/res/drawable/ic_home_wifi.png
+100644 blob 9be6a80dd87a3d3de5846cb4a9644ca493707e4b	NEMESIS Source/manager/res/drawable/ic_launcher.png
+100644 blob ebebe120511f1e1be4a908bdb81ef95f94061f86	NEMESIS Source/manager/res/drawable/ic_update.png
+100644 blob ffca3a25c1fe26a29756a1cde2177c3aed2f9daf	NEMESIS Source/manager/res/drawable/pop_bg_btnbg.png
+100644 blob c853f1f6df2ec47bdf4815516f8f77aad4215030	NEMESIS Source/manager/res/drawable/pop_icon_i.png
+100644 blob a90bcbe19c968e25949683748bac090afa449477	NEMESIS Source/manager/res/drawable/search_bg.xml
+100644 blob aabdbe0e1f4923a217d9cfc1223b85d0b44b594c	NEMESIS Source/manager/res/drawable/title_bar_below_shadow_image.xml
+100644 blob 5f3870859942f977e68d964a5742da605c4b687e	NEMESIS Source/manager/res/layout/activity_list.xml
+100644 blob 996bcd8f3c8f482352907e60b4c837f3c6bf7c6c	NEMESIS Source/manager/res/layout/activity_log.xml
+100644 blob 7385ad23dd20d0bd9a533a5ccb319d1940aa1d49	NEMESIS Source/manager/res/layout/activity_main.xml
+100644 blob 79d1df09cb7eddc8d11c296b2ef6ac6332ddc8e2	NEMESIS Source/manager/res/layout/activity_package.xml
+100644 blob 5d6445f5541f2c78140e2d622c9223e79a0184aa	NEMESIS Source/manager/res/layout/activity_store.xml
+100644 blob ec8f184c42ded85ce0a8fc32059b5b68c0e09878	NEMESIS Source/manager/res/layout/check_row.xml
+100644 blob 23afc3dcf51133d7bceed46611decdd6bfe1b2a7	NEMESIS Source/manager/res/layout/dialog_alert.xml
+100644 blob 173d3c7a2c2db3004a3db503457f9ea232c928cc	NEMESIS Source/manager/res/layout/list_row.xml
+100644 blob d6d7dc0a94f1a419c1d96cc2f7e61cfc1d0955b3	NEMESIS Source/manager/res/layout/pm_header.xml
+100644 blob 89bf21e341ac4926fb907408f036341ac53583a5	NEMESIS Source/manager/res/layout/pm_row.xml
+100644 blob 4a505bd9cdc85c6210013c3cc6630c1aad3a8afe	NEMESIS Source/manager/res/layout/store_row.xml
+100644 blob 3f1ac9d059a2d706e712fe9541d59d219896a830	NEMESIS Source/manager/res/layout/title_bar.xml
+100644 blob d0beda1273c9236f09d4721e9b323a0aec829159	NEMESIS Source/manager/res/raw/nemesis_roots.pem
+100644 blob bffc5709566ff41904afcf52a54c65845fc29ad6	NEMESIS Source/manager/res/values/colors.xml
+100644 blob 9157110deb8ee0094b3b8baed0b9df35adff2f17	NEMESIS Source/manager/res/values/strings.xml
+100644 blob 07957eafdedae9e79c34257b1d93f45a8befee1b	NEMESIS Source/manager/res/values/styles.xml
+100644 blob bd7ba647df2691f0906b106f89e109d667c6d703	NEMESIS Source/manager/src/com/nemesis/manager/AdbActivity.java
+100644 blob 5f83a3626b480377772897b272b1c6a029425594	NEMESIS Source/manager/src/com/nemesis/manager/AppList.java
+100644 blob f7d19ecc923dffe80c399c05de141f38eebd17ac	NEMESIS Source/manager/src/com/nemesis/manager/AppsActivity.java
+100644 blob fae6eab555b7755163aae1e388ee401e4fb965be	NEMESIS Source/manager/src/com/nemesis/manager/AutoLaunch.java
+100644 blob f99fea083564f075f671bddb4119a16f6e20d2df	NEMESIS Source/manager/src/com/nemesis/manager/BootReceiver.java
+100644 blob 3fd667ecbfbd0e553aee50d91a619cefc948c916	NEMESIS Source/manager/src/com/nemesis/manager/ButtonOpen.java
+100644 blob 6fb2e26fff6c3248d59339b4626b82536b732c64	NEMESIS Source/manager/src/com/nemesis/manager/CheckAdapter.java
+100644 blob 478a76d149f29fef8dac60b9c0681a29d69739fe	NEMESIS Source/manager/src/com/nemesis/manager/Cli.java
+100644 blob 8ccd3acfcbf28f1bbdb3014e612d3693485ef137	NEMESIS Source/manager/src/com/nemesis/manager/CrashLog.java
+100644 blob fb7c9bff5efec7b07421f510c1bd0dfb58e58ef3	NEMESIS Source/manager/src/com/nemesis/manager/DepPlan.java
+100644 blob a88072a10436920d2b4c9e9ded52bda11ca1a52d	NEMESIS Source/manager/src/com/nemesis/manager/DialogActivity.java
+100644 blob 0a9b396b4846a4ef8383f15df824a33d5948b33b	NEMESIS Source/manager/src/com/nemesis/manager/Downloads.java
+100644 blob bb5b114c89f4b3a689df385c29f799b78a57afe6	NEMESIS Source/manager/src/com/nemesis/manager/EventReceiver.java
+100644 blob 2ecdab0c83713e57c0b1437b2eeb4ce2703c61ec	NEMESIS Source/manager/src/com/nemesis/manager/FirstRun.java
+100644 blob a518e904a603c3feb71ab78d391114b6cdf1e9a2	NEMESIS Source/manager/src/com/nemesis/manager/IconPager.java
+100644 blob 677bc64bafe15bf23c47bef5f6a2927ac82b5be5	NEMESIS Source/manager/src/com/nemesis/manager/Icons.java
+100644 blob 67b58fe182d1af2b9e3deeca34bb95ee8dd95859	NEMESIS Source/manager/src/com/nemesis/manager/LauncherItemsActivity.java
+100644 blob dd2fa3e712ab3ed1f157fe356787c51c632b6abd	NEMESIS Source/manager/src/com/nemesis/manager/LogActivity.java
+100644 blob 088f9e3a96750b40ce333c312a8f2649a2ced218	NEMESIS Source/manager/src/com/nemesis/manager/MainActivity.java
+100644 blob a89e1b30fafce9631945c3730535dec7332498b6	NEMESIS Source/manager/src/com/nemesis/manager/PackageActivity.java
+100644 blob 45e00ecc87398e23cb2a967b411c884bf56d2afc	NEMESIS Source/manager/src/com/nemesis/manager/PackageManagerActivity.java
+100644 blob 862e9c1770521da20859a9a037c6dc4e3d3430f1	NEMESIS Source/manager/src/com/nemesis/manager/PkgUpdates.java
+100644 blob c2f47643cadda6c6acf5eaa75d9a0f275568501a	NEMESIS Source/manager/src/com/nemesis/manager/Portal.java
+100644 blob bdecd74f8c30afc472493d053261b76758d7b60d	NEMESIS Source/manager/src/com/nemesis/manager/Queue.java
+100644 blob 8ccfb676d6db2d2efe8b6e5ad098222100856f66	NEMESIS Source/manager/src/com/nemesis/manager/ServiceActivity.java
+100644 blob 3bc84660cfb92d284f0f6a28163a639dad6b8d5a	NEMESIS Source/manager/src/com/nemesis/manager/SettingsActivity.java
+100644 blob 55ed4d7ab5ca9b94498ce1cf9085cbb112f31307	NEMESIS Source/manager/src/com/nemesis/manager/SetupPress.java
+100644 blob 1779774ada16943e5f8ddd057cd732955b3967c4	NEMESIS Source/manager/src/com/nemesis/manager/SetupReceiver.java
+100644 blob fbfc3250d7f20fd6237a7b44a1603ed0f1bea67a	NEMESIS Source/manager/src/com/nemesis/manager/StoreActivity.java
+100644 blob 5fd364a6752aafaf8e52d6491889f9b6f7327af8	NEMESIS Source/manager/src/com/nemesis/manager/StoreDetailActivity.java
+100644 blob 3808f1fca180e3ba760780a67b481d85d8f3b899	NEMESIS Source/manager/src/com/nemesis/manager/StoreList.java
+100644 blob ddde85b5aff1510bae9a962a75ae7e084b905818	NEMESIS Source/manager/src/com/nemesis/manager/StubApk.java
+100644 blob b1d90181e938d8132e96524fbee40af091dd4048	NEMESIS Source/manager/src/com/nemesis/manager/Stubs.java
+100644 blob 3f09b43b337a3f420377b0b0cd819f151970b967	NEMESIS Source/manager/src/com/nemesis/manager/SweepBar.java
+100644 blob ba9779d4c77f7055328f886ef0e344672228131b	NEMESIS Source/manager/src/com/nemesis/manager/TileActivity.java
+100644 blob 3356aaed457c50be06c72841f3d086558dfe8992	NEMESIS Source/manager/src/com/nemesis/manager/Trigger.java
+100644 blob 56ca61a6f15725555fabb320b8e604ee28569322	NEMESIS Source/manager/src/com/nemesis/manager/TwoLineAdapter.java
+100644 blob 9037a0bab89c100038d1170f6bb3fab9ac0f1a02	NEMESIS Source/manager/src/com/nemesis/manager/Ui.java
+100644 blob 6aabf6cceeb04a85e5382f1ff363a7aefbf2cbc4	NEMESIS Source/manager/src/com/nemesis/manager/UpdateRule.java
+100644 blob ea1ce97be1119a02262161fa42c8b89a9ebf2b91	NEMESIS Source/manager/src/com/nemesis/manager/UpdateService.java
+100644 blob df934a63375c542eca712eb8cbdf8a84096c0d45	NEMESIS Source/native/Makefile
+100644 blob 61f84ab02e0f1ec4e06e9caf9e368e8293eaeab3	NEMESIS Source/native/host.c
+100644 blob ea66fc6577906c0abf5bb6b4993df4889e30e94b	NEMESIS Source/native/ini.c
+100644 blob 7b91a002ec8d894fa1c8071135c9598ff60226db	NEMESIS Source/native/livepatch.c
+100644 blob fd6addc8be54f180515210f17e47cb070d9295e5	NEMESIS Source/native/main.c
+100644 blob 57fbc49d0efddbf48eb78a02188f1940630b3b52	NEMESIS Source/native/meta.c
+100644 blob eaa4ac0c16fba94d92ba4ab01427670c899d0791	NEMESIS Source/native/nemesis.h
+100644 blob 910228581513a5d3278d83225218958ffb7f251f	NEMESIS Source/native/pkg.c
+100644 blob 1889f35ea8b65f464db28b1bc0ee99891121576f	NEMESIS Source/native/prop.c
+100644 blob d69ada09e255ddde008e273e0e1aac947198120c	NEMESIS Source/native/queue.c
+100644 blob 2f0233ec3155ae592b2be8bc18f574d6ff06d324	NEMESIS Source/native/stock.c
+100644 blob 81456ddd57a1647087c802185f66f2352e7f38f3	NEMESIS Source/native/su.c
+100644 blob 15a7274eb6e2e0628ca0f294de972a205fb9b8b0	NEMESIS Source/native/svc.c
+100644 blob 78b9ce163dbb37b0dccd73845655557718910576	NEMESIS Source/native/update.c
+100644 blob a984bced0e4d13470d4d788c8bc6d2adc0341da0	NEMESIS Source/native/usb.c
+100644 blob c9a4f4716941c8180733ed0583e91c62a7bf0964	NEMESIS Source/native/util.c
+100644 blob f145b8f32a01f463721834f5c541c90ef7b1becf	NEMESIS Source/native/zip.c
+100644 blob ebca9350c436c9082b908b35168d46420f2873c9	NEMESIS Source/packages/adb-tcp/NEMESIS.data
+100755 blob f232be6b680a1f2662b073a750018fb00418c1da	NEMESIS Source/packages/adb-tcp/bin/status.sh
+100644 blob 1ba9e526a993eaef18db3dfd2edfdd55e8363617	NEMESIS Source/packages/adb-tcp/files/empty_permissions.xml
+100755 blob a135f5b22ab614efca2be86ee395430e1c369bd7	NEMESIS Source/packages/adb-tcp/scripts/post.sh
+100755 blob 4acc82a4ff3e1d7f4f9c571a135ceb1d912b3876	NEMESIS Source/packages/adb-tcp/scripts/pre.sh
+100644 blob 418d04c72259ed5c48bf17634a09e413fb7efe44	NEMESIS Source/packages/enhanced.projection/NEMESIS.data
+100755 blob b53dd81ecb535bc7b14a2cff863ef14f1785bafb	NEMESIS Source/packages/enhanced.projection/bin/livepatch
+100755 blob dcf9c6e3190a8868f383323642474a001fe4d4cd	NEMESIS Source/packages/enhanced.projection/bin/lp-lib
+100755 blob 30ffd33764dd7882c07e2b419d4e39920e873d24	NEMESIS Source/packages/enhanced.projection/bin/status.sh
+100644 blob cd7a4c454ccb056dfa49133a64b26de915f4d364	NEMESIS Source/packages/enhanced.projection/files/porter/delta/Bluetooth.delta
+100644 blob 17086405e0f439ae5a2e2f65b377d57fcf338b67	NEMESIS Source/packages/enhanced.projection/files/porter/delta/HKMC_DiPO.delta
+100644 blob 35a723555262ba6ed864cbf612e81dfe2e61f348	NEMESIS Source/packages/enhanced.projection/files/porter/delta/HKMC_GPM.delta
+100644 blob 39b9d752f73328fd8bb64c9e692134818d2cf690	NEMESIS Source/packages/enhanced.projection/files/porter/delta/HKMC_Navi_ExSL.delta
+100644 blob bb4b51aff302939cdf3df81abe9603c11918897b	NEMESIS Source/packages/enhanced.projection/files/porter/delta/Iap2ServerApp.delta
+100644 blob 194498b455f08178c01942026de1592d95267983	NEMESIS Source/packages/enhanced.projection/files/porter/delta/PhoneProjection.delta
+100644 blob 68b3cce299924b418063f38acaa4112d9410e983	NEMESIS Source/packages/enhanced.projection/files/porter/fp/Bluetooth.ids
+100644 blob c12445b6cde86f6457816d5daaebd8fb2e6786e6	NEMESIS Source/packages/enhanced.projection/files/porter/fp/Bluetooth.zip
+100644 blob de0a01c438ab8758578f68abb1a351b0044ca8ad	NEMESIS Source/packages/enhanced.projection/files/porter/fp/HKMC_DiPO.ids
+100644 blob 02e528a9e5358ce04479d4bd29872cae757d6734	NEMESIS Source/packages/enhanced.projection/files/porter/fp/HKMC_DiPO.zip
+100644 blob 176e9b939ff7085629bc6d02f25be79814cea309	NEMESIS Source/packages/enhanced.projection/files/porter/fp/HKMC_GPM.ids
+100644 blob 1928e9142bd864bde3e81f9bb9f131d7932e9a00	NEMESIS Source/packages/enhanced.projection/files/porter/fp/HKMC_GPM.zip
+100644 blob 0c5ed440c53f4c3eac01a0b5435c0b1ba7aa21b9	NEMESIS Source/packages/enhanced.projection/files/porter/fp/HKMC_Navi_ExSL.ids
+100644 blob d257eb5c7a95c1d3366b8f3b86542064e96a6700	NEMESIS Source/packages/enhanced.projection/files/porter/fp/HKMC_Navi_ExSL.zip
+100644 blob 4d7ebd3c54fb31ac14efd1fc62d9c71bd49c0869	NEMESIS Source/packages/enhanced.projection/files/porter/fp/Iap2ServerApp.ids
+100644 blob 3cbab7c75480299e6f1d2ee992efc70341da6dbe	NEMESIS Source/packages/enhanced.projection/files/porter/fp/Iap2ServerApp.zip
+100644 blob cbc92a69022076a67124bcdcd19e9f6cb8c3bced	NEMESIS Source/packages/enhanced.projection/files/porter/fp/PhoneProjection.ids
+100644 blob 0729aa1f8edc41da62c13d9e1bdf30513e59aa29	NEMESIS Source/packages/enhanced.projection/files/porter/fp/PhoneProjection.zip
+100644 blob f9bd6ab2f34ab69307319acf5c12fe3db914d11a	NEMESIS Source/packages/enhanced.projection/files/porter/overrides/Bluetooth/3804b3198242bba4.smali
+100644 blob b9786da139c4f17f138cab4645e465b0a22f1013	NEMESIS Source/packages/enhanced.projection/files/porter/overrides/HKMC_DiPO/6e68e9cf66dbafa7.smali
+100644 blob 4bc37f83a752e5d287784bb754d242929abe5116	NEMESIS Source/packages/enhanced.projection/files/porter/overrides/HKMC_Navi_ExSL/e7cd7fc28c86d8db.smali
+100644 blob 1c1e6cec7805d97e058dfc8406152f412577b570	NEMESIS Source/packages/enhanced.projection/files/porter/ref/Bluetooth.res
+100644 blob 3e0e23d01e151f949b34279923e327016043b73b	NEMESIS Source/packages/enhanced.projection/files/porter/ref/HKMC_DiPO.res
+100644 blob 7df7231f7ab2289fbeaac159082071b56df3cc7f	NEMESIS Source/packages/enhanced.projection/files/porter/ref/HKMC_GPM.res
+100644 blob e3a41dd8dd087de63455747aa3542bef0d7b2490	NEMESIS Source/packages/enhanced.projection/files/porter/ref/HKMC_Navi_ExSL.res
+100644 blob 033da3450d8cab5b1a4a50c70d2f23879b218e39	NEMESIS Source/packages/enhanced.projection/files/porter/ref/Iap2ServerApp.res
+100644 blob e31aad8c28c0b4a8d05d0b3769c01c2d40080da3	NEMESIS Source/packages/enhanced.projection/files/porter/ref/PhoneProjection.res
+100644 blob 4244e30f596703bcf4b0bcb86562f957d789b51b	NEMESIS Source/packages/enhanced.projection/native/converter.c
+100644 blob b1c55947c2a316e156749a02422cbd3381574e55	NEMESIS Source/packages/enhanced.projection/native/livepatch/README.md
+100644 blob 7b2e4a06343eede99f795ec5da1197c4b9537e88	NEMESIS Source/packages/enhanced.projection/native/livepatch/gen_nav.py
+100644 blob 93d2e1b54d6b539a3900430b84e9d128d2711e52	NEMESIS Source/packages/enhanced.projection/native/livepatch/livepatch.c
+100644 blob 1c386293c52078721ac1f824bbbd765335363ac1	NEMESIS Source/packages/enhanced.projection/native/livepatch/locate.py
+100644 blob 7517a754565363e5b7ec96dda74840bf6563927d	NEMESIS Source/packages/enhanced.projection/native/livepatch/nav_bridge.S
+100644 blob d6d9a07316357294cfea662558b1d0f10e09125d	NEMESIS Source/packages/enhanced.projection/native/livepatch/nav_bridge.c
+100644 blob bbe54022b79dfe26491064c11bf25f3e5a31642b	NEMESIS Source/packages/enhanced.projection/native/livepatch/nav_gen.h
+100644 blob 0e9e69a459a722fe46f250875a8fc47136038a1b	NEMESIS Source/packages/enhanced.projection/native/livepatch/navtest.c
+100644 blob 49a657c150a08d6af61e31c49dc5853683031a72	NEMESIS Source/packages/enhanced.projection/native/livepatch/patch_any.py
+100644 blob 0abe4213910ccb42df55f9d19d6354e008e09786	NEMESIS Source/packages/enhanced.projection/native/livepatch/patch_nav_bridge.py
+100644 blob 048032bd3a2b7b4c3db1b6297500bcaae1d9d8ee	NEMESIS Source/packages/enhanced.projection/native/livepatch/strip_gnu_dynamic.py
+100644 blob 3fbedb6bfec696224024ec3f08bcdceac900abfd	NEMESIS Source/packages/enhanced.projection/native/livepatch/test_locate.py
+100644 blob d8fddb8a5451d8df4218b6ce529876317f82b806	NEMESIS Source/packages/enhanced.projection/native/livepatch/test_recv.py
+100755 blob f09d41d094c539804a0700900c3ed30ba0635604	NEMESIS Source/packages/enhanced.projection/scripts/pre.sh
+100644 blob a3af8ec5a909f2eb423d374e6e488817bfddf4b5	NEMESIS Source/packages/projection.carplay-aa/NEMESIS.data
+100755 blob b53dd81ecb535bc7b14a2cff863ef14f1785bafb	NEMESIS Source/packages/projection.carplay-aa/bin/livepatch
+100755 blob dcf9c6e3190a8868f383323642474a001fe4d4cd	NEMESIS Source/packages/projection.carplay-aa/bin/lp-lib
+100755 blob 4ae5c6ce90fcfb6ce3dc37bd4d5af8f38db7adc2	NEMESIS Source/packages/projection.carplay-aa/bin/status.sh
+100644 blob cd7a4c454ccb056dfa49133a64b26de915f4d364	NEMESIS Source/packages/projection.carplay-aa/files/porter/delta/Bluetooth.delta
+100644 blob 03e2fe0d515155b9bfc695ed02d3c56bf365c6b6	NEMESIS Source/packages/projection.carplay-aa/files/porter/delta/HKMC_DiPO.delta
+100644 blob 05be3da955a1b78e434000488f0efa09aa2787e9	NEMESIS Source/packages/projection.carplay-aa/files/porter/delta/HKMC_GPM.delta
+100644 blob bc61c5fbff64f36f87610c4d34acfa509212e534	NEMESIS Source/packages/projection.carplay-aa/files/porter/delta/Iap2ServerApp.delta
+100644 blob 194498b455f08178c01942026de1592d95267983	NEMESIS Source/packages/projection.carplay-aa/files/porter/delta/PhoneProjection.delta
+100644 blob 68b3cce299924b418063f38acaa4112d9410e983	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/Bluetooth.ids
+100644 blob 5fd8b7c79c228a84f82212c25bc4391ceb6c32a9	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/Bluetooth.zip
+100644 blob de0a01c438ab8758578f68abb1a351b0044ca8ad	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/HKMC_DiPO.ids
+100644 blob 5e8c9b86993ce89357367c5cd04607e70e94f4c7	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/HKMC_DiPO.zip
+100644 blob 176e9b939ff7085629bc6d02f25be79814cea309	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/HKMC_GPM.ids
+100644 blob b360ad0f0655f7ac1cc10b56d679e4f17e7a8d5d	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/HKMC_GPM.zip
+100644 blob 4d7ebd3c54fb31ac14efd1fc62d9c71bd49c0869	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/Iap2ServerApp.ids
+100644 blob 48d0f26e935491f44a33045cb899d44b3c28e88c	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/Iap2ServerApp.zip
+100644 blob cbc92a69022076a67124bcdcd19e9f6cb8c3bced	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/PhoneProjection.ids
+100644 blob 529253f869e5fd0d99db2ee55389b3e2164c1182	NEMESIS Source/packages/projection.carplay-aa/files/porter/fp/PhoneProjection.zip
+100644 blob f9bd6ab2f34ab69307319acf5c12fe3db914d11a	NEMESIS Source/packages/projection.carplay-aa/files/porter/overrides/Bluetooth/3804b3198242bba4.smali
+100644 blob b9786da139c4f17f138cab4645e465b0a22f1013	NEMESIS Source/packages/projection.carplay-aa/files/porter/overrides/HKMC_DiPO/6e68e9cf66dbafa7.smali
+100644 blob 62478ea338f4544432a4ab099666f4dda5458b1b	NEMESIS Source/packages/projection.carplay-aa/files/porter/overrides/HKMC_DiPO/9dac952128a25080.smali
+100644 blob d1d1390320a20dcf599ad737fe658a1496fb1681	NEMESIS Source/packages/projection.carplay-aa/files/porter/overrides/PhoneProjection/46126db3d7bdd008.smali
+100644 blob f1a71f08ae7dc1ec0cf458608224cbb475f7d915	NEMESIS Source/packages/projection.carplay-aa/files/porter/overrides/PhoneProjection/7d08aadc5ad197d0.smali
+100644 blob 5164ed403fcc23286699f4639716e566071186d0	NEMESIS Source/packages/projection.carplay-aa/files/porter/overrides/PhoneProjection/f4e8f1e359347d65.smali
+100644 blob 1c1e6cec7805d97e058dfc8406152f412577b570	NEMESIS Source/packages/projection.carplay-aa/files/porter/ref/Bluetooth.res
+100644 blob 3e0e23d01e151f949b34279923e327016043b73b	NEMESIS Source/packages/projection.carplay-aa/files/porter/ref/HKMC_DiPO.res
+100644 blob 7df7231f7ab2289fbeaac159082071b56df3cc7f	NEMESIS Source/packages/projection.carplay-aa/files/porter/ref/HKMC_GPM.res
+100644 blob 033da3450d8cab5b1a4a50c70d2f23879b218e39	NEMESIS Source/packages/projection.carplay-aa/files/porter/ref/Iap2ServerApp.res
+100644 blob e31aad8c28c0b4a8d05d0b3769c01c2d40080da3	NEMESIS Source/packages/projection.carplay-aa/files/porter/ref/PhoneProjection.res
+100755 blob 5e1f1d05925c39203eb36ca10d06c12d5f3539c0	NEMESIS Source/packages/projection.carplay-aa/scripts/pre.sh
+100644 blob c8e680fa125017d7f0e60b2d37ba6536a8133488	NEMESIS Source/packages/projection.turn-by-turn/NEMESIS.data
+100755 blob b53dd81ecb535bc7b14a2cff863ef14f1785bafb	NEMESIS Source/packages/projection.turn-by-turn/bin/livepatch
+100755 blob dcf9c6e3190a8868f383323642474a001fe4d4cd	NEMESIS Source/packages/projection.turn-by-turn/bin/lp-lib
+100644 blob 875d06037c8ad74a4d794f19d4ef1b3659868c58	NEMESIS Source/packages/projection.turn-by-turn/files/porter/delta/HKMC_DiPO.delta
+100644 blob 9c0237c3706ac9b49f0fb13365f12ed3a8ed6ec3	NEMESIS Source/packages/projection.turn-by-turn/files/porter/delta/HKMC_GPM.delta
+100644 blob 39b9d752f73328fd8bb64c9e692134818d2cf690	NEMESIS Source/packages/projection.turn-by-turn/files/porter/delta/HKMC_Navi_ExSL.delta
+100644 blob 943abcad0cf000962d1255d0b338e150a6e62119	NEMESIS Source/packages/projection.turn-by-turn/files/porter/delta/Iap2ServerApp.delta
+100644 blob de0a01c438ab8758578f68abb1a351b0044ca8ad	NEMESIS Source/packages/projection.turn-by-turn/files/porter/fp/HKMC_DiPO.ids
+100644 blob 5e52256f8ff4613343c7f26a838e8d5b098c75cd	NEMESIS Source/packages/projection.turn-by-turn/files/porter/fp/HKMC_DiPO.zip
+100644 blob 176e9b939ff7085629bc6d02f25be79814cea309	NEMESIS Source/packages/projection.turn-by-turn/files/porter/fp/HKMC_GPM.ids
+100644 blob dea61b54fbad8d69eb84d83cc97a32d398d92738	NEMESIS Source/packages/projection.turn-by-turn/files/porter/fp/HKMC_GPM.zip
+100644 blob 0c5ed440c53f4c3eac01a0b5435c0b1ba7aa21b9	NEMESIS Source/packages/projection.turn-by-turn/files/porter/fp/HKMC_Navi_ExSL.ids
+100644 blob 3dcc4924d54b6b48c6eaa6e5f69f65f97a2da49e	NEMESIS Source/packages/projection.turn-by-turn/files/porter/fp/HKMC_Navi_ExSL.zip
+100644 blob 4d7ebd3c54fb31ac14efd1fc62d9c71bd49c0869	NEMESIS Source/packages/projection.turn-by-turn/files/porter/fp/Iap2ServerApp.ids
+100644 blob cb73894b45ef58b1546d69d0abe91d8fd4dccbb0	NEMESIS Source/packages/projection.turn-by-turn/files/porter/fp/Iap2ServerApp.zip
+100644 blob abf9eb3b7c515a67eedb45af43bdb41ad4efde43	NEMESIS Source/packages/projection.turn-by-turn/files/porter/overrides/HKMC_GPM/3b5a30921de0bcb4.smali
+100644 blob fb7a1f57cc576a979b73ee30f0da6201d384b1ef	NEMESIS Source/packages/projection.turn-by-turn/files/porter/overrides/HKMC_GPM/40c2dc4dbca30271.smali
+100644 blob 711aede98e0a95305717843f59aee9461aa7ebf8	NEMESIS Source/packages/projection.turn-by-turn/files/porter/overrides/HKMC_Navi_ExSL/7c5f6998c147cd66.smali
+100644 blob 4bc37f83a752e5d287784bb754d242929abe5116	NEMESIS Source/packages/projection.turn-by-turn/files/porter/overrides/HKMC_Navi_ExSL/e7cd7fc28c86d8db.smali
+100644 blob 3e0e23d01e151f949b34279923e327016043b73b	NEMESIS Source/packages/projection.turn-by-turn/files/porter/ref/HKMC_DiPO.res
+100644 blob 7df7231f7ab2289fbeaac159082071b56df3cc7f	NEMESIS Source/packages/projection.turn-by-turn/files/porter/ref/HKMC_GPM.res
+100644 blob e3a41dd8dd087de63455747aa3542bef0d7b2490	NEMESIS Source/packages/projection.turn-by-turn/files/porter/ref/HKMC_Navi_ExSL.res
+100644 blob 033da3450d8cab5b1a4a50c70d2f23879b218e39	NEMESIS Source/packages/projection.turn-by-turn/files/porter/ref/Iap2ServerApp.res
+100755 blob 3069d6ab646662a5955d04d8b53a9feeee01d0a6	NEMESIS Source/packages/projection.turn-by-turn/scripts/pre.sh
+100644 blob 2dda5a136bb3e88fa886d9111774e7a10fe4a801	NEMESIS Source/packages/projection.wifi-recovery/NEMESIS.data
+100644 blob 5ab802293e68f96ca57f372aae8f9f62bc823a7c	NEMESIS Source/packages/projection.wifi-recovery/files/porter/delta/PhoneProjection.delta
+100644 blob cbc92a69022076a67124bcdcd19e9f6cb8c3bced	NEMESIS Source/packages/projection.wifi-recovery/files/porter/fp/PhoneProjection.ids
+100644 blob 4c08010e73c32bda03734bfb701e5d49c299eb0b	NEMESIS Source/packages/projection.wifi-recovery/files/porter/fp/PhoneProjection.zip
+100644 blob e31aad8c28c0b4a8d05d0b3769c01c2d40080da3	NEMESIS Source/packages/projection.wifi-recovery/files/porter/ref/PhoneProjection.res
+100644 blob f739a28937ce6585cfd80273bc0171a55987a86a	NEMESIS Source/packages/projection.wifi-recovery/native/NemWifiAp.java
+100644 blob 62bf1cc30186a7ba718018d7ab3a06f51f7abb61	NEMESIS Source/packages/usb-handler/NEMESIS.data
+100644 blob abd2ec48503c3c2b7d58622dae22b8aed7166052	NEMESIS Source/packages/usb-handler/svc/usb-handler.sh
+100644 blob 8d0e365444e3fdd847136b2ae8372e63a1595d86	NEMESIS Source/packages/wireless-projection/NEMESIS.data
+100755 blob 7d926cbdfd88a4621c957086a61e1c0b1eb8199c	NEMESIS Source/packages/wireless-projection/bin/lp-edit
+100644 blob 5538138b3bd127d5026ce6ffded3dc5113414e04	NEMESIS Source/packages/wireless-projection/bin/nemap.jar
+100755 blob 630f5d0c097a34689f013b6afa0419455d542cbc	NEMESIS Source/packages/wireless-projection/bin/status.sh
+100644 blob d445a4aa9d328bc4f13fbfb09d0fe2277f46a97e	NEMESIS Source/packages/wireless-projection/files/permissions/android.hardware.wifi.xml
+100644 blob 570f75eac8c815fcbeccf21bca5c2ae46f5ec7d4	NEMESIS Source/packages/wireless-projection/files/permissions/com.hkmc.software.connectivity.androidauto_wireless.xml
+100644 blob 00b26136832478dc6a92150b92b32d5b113cd5b9	NEMESIS Source/packages/wireless-projection/files/permissions/com.hkmc.software.connectivity.carplay_wireless.xml
+100644 blob f3e832f22d3da055153d10911be32f013182252c	NEMESIS Source/packages/wireless-projection/files/permissions/com.hkmc.software.wifi.module.xml
+100644 blob 289aef297d91c00a28048bfc66b61180a947d0bd	NEMESIS Source/packages/wireless-projection/files/permissions/com.hkmc.software.wifihotspot.xml
+100644 blob f6ab7db07e8b089bc056974d95c83f7ae4d3ffc3	NEMESIS Source/packages/wireless-projection/native/NemAp.java
+100755 blob 092fb124b5917ea1c23f160df6db7e96c6e3a6ab	NEMESIS Source/packages/wireless-projection/native/build.sh
+100755 blob dfa03affcd3dc9be211d1b452e851beab294d486	NEMESIS Source/packages/wireless-projection/scripts/pre.sh
+100755 blob 54ae663c9a94c9cd15afc1e7cf1c3947f63e0d70	NEMESIS Source/packages/wireless-projection/scripts/preun.sh
+100755 blob c30c300125a3f9a2ce8c2ad107b7edbee48eb2c7	NEMESIS Source/packages/wireless-projection/svc/fw.sh
+100644 blob d8bb7ab221b48b76cdd04eadd5c15c366779c469	NEMESIS Source/porter/lib/SHA1SUMS
+100644 blob 9b56dc751c1cc7dff75ed80ccbb45f027058e8ce	NEMESIS Source/porter/lib/failureaccess-1.0.1.jar
+100644 blob 8648a6050037adf7b5eaccdf1c50f3f18d6f0740	NEMESIS Source/porter/lib/guava-27.1-android.jar
+100644 blob d00491fd7e5bb6fa28c517a0bb32b8b506539d4d	NEMESIS Source/porter/porter.out
+100644 blob f132a7d7bf086f69e6fb24a584c47105e075abc4	NEMESIS Source/porter/src/porter/Arsc.java
+100644 blob f9e71a2192436ef81fef84188be2265473423e9a	NEMESIS Source/porter/src/porter/Dex.java
+100644 blob 4c4c5469eacffd5ebe56e0068033b12b45bc33e2	NEMESIS Source/porter/src/porter/Diff.java
+100644 blob b073dae9504d5a710fa97246cb8cb8563cd71e91	NEMESIS Source/porter/src/porter/Dz.java
+100644 blob 9e27cea16a06f2342c189aec085a9f141d818ff5	NEMESIS Source/porter/src/porter/Fp.java
+100644 blob d4741c0f8503ab60dfbf50d889378e32e67e2c67	NEMESIS Source/porter/src/porter/Learn.java
+100644 blob 924a9ad9fbbfe971c0f9139d173a08ca70c9eba1	NEMESIS Source/porter/src/porter/Main.java
+100644 blob d656ad92e7c02cf34fbb1712c4153f9a85fc96e5	NEMESIS Source/porter/src/porter/Merge.java
+100644 blob 435c5fdfc2cbf6f836e58f6aaa73a21c88f95a00	NEMESIS Source/porter/src/porter/Names.java
+100644 blob 00fdf64753ca5998ad58719e4d47101fd855e04f	NEMESIS Source/porter/src/porter/Port.java
+100644 blob e7a50aec2575fa9712cee983c1d51cee51a12919	NEMESIS Source/porter/src/porter/Py.java
+100644 blob b2da77a2db4206f8720d6db4b178d00a12860bd7	NEMESIS Source/porter/src/porter/RefCheck.java
+100644 blob b953d589db70f998e4ed64475a1d89fbb85932e3	NEMESIS Source/porter/src/porter/Smali.java
+100644 blob 73701c153c475c583e4e433c5fb0dee0a0f91e89	NEMESIS Source/porter/test/RefCheckTest.java
+100644 blob 9b646a688b2451564b8c3c2d12d45883a4e3e41e	NEMESIS Source/porter/test/RenameTest.java
+100644 blob 9f96a11a03d4143988455a788a47834b69f4c0d0	NEMESIS Source/stubs/market/AndroidManifest.xml
+100755 blob 3eb0e3a6881b2d5a680971e65745e1287f7aabde	NEMESIS Source/stubs/market/build.sh
+100644 blob 9be6a80dd87a3d3de5846cb4a9644ca493707e4b	NEMESIS Source/stubs/market/res/drawable/ic_launcher.png
+100644 blob 6f7d6db0dab8b15cbf978d0a1ab7d1b813353072	NEMESIS Source/stubs/market/src/com/mobis/market/MarketMainActivity.java
+100644 blob 481e97593d5c8d7135be6a78343b78f988842e5d	NEMESIS Source/tests/README.md
+100644 blob 1a776ca3ab92bd909c87aa44495ec79f8c22367c	NEMESIS Source/tests/check_manager_apk.py
+100644 blob 3d96da4cb6c601aae2aed6c09f6e62321c7ebc66	NEMESIS Source/tests/compat_test.sh
+100755 blob 23f1738fea83f528c8dc08d38a7e2d1f19e50480	NEMESIS Source/tests/ewf_fw_test.sh
+100644 blob 787d3fb4c91a6ddf7e8640e75b560f45b87e2388	NEMESIS Source/tests/fake_iptables.py
+100644 blob 15125ae07008145a1bb068a7e23dd1f7380c2b9e	NEMESIS Source/tests/meta_host_test.c
+100755 blob 10fa8fb3adae7e9101da51b61ce7f65b1d75fe52	NEMESIS Source/tests/pkg_live_snapshot.sh
+100644 blob 04b3a824d60879549c99f5cfcd481712aec39669	NEMESIS Source/tests/pkg_livepatch_check.py
+100755 blob 96844769e359db91da39fc14bb6fe0cd612e29c9	NEMESIS Source/tests/porter_fp_test.sh
+100755 blob 34d2e78e1b4cabe81b7a72c9c1360c05f6154aa3	NEMESIS Source/tests/porter_unit_test.sh
+100644 blob c80c8d0cc9d9c638545f08684e5574662f11b7a7	NEMESIS Source/tests/setup_press_test.py
+100644 blob 97b814dc81cdd876d0d36dee0ce5305f45f01fea	NEMESIS Source/tests/src/com/nemesis/manager/SetupPressRun.java
+100644 blob 9d72c6c3522efd3226228c85a6f4c8ac75f0fa9c	NEMESIS Source/tests/src/com/nemesis/manager/StoreLogicRun.java
+100644 blob 6028153113a5589045d2db4b0e8feaf322282a8e	NEMESIS Source/tests/store_logic_test.py
+100644 blob 4ec8b4fb899f040b36994986c8a8b1377f8db862	NEMESIS Source/tests/stub_apk_check.sh
+100755 blob 93a0d996777375c15def7c7b9b33e8b408c445af	NEMESIS Source/tools/build_porter.sh
+100644 blob 078b75e84c607233553fd87d53d02f7ae388a6cd	NEMESIS Source/tools/common.py
+100644 blob be8b217805ec29b1f199e03c8ee7addae27609b6	NEMESIS Source/tools/make_cacerts.py
+100644 blob 45d868f108808dd2261ca70ec341db182a0a8279	NEMESIS Source/tools/make_manager_icons.py
+100644 blob 556ceeda8a7fb90d77e52a246bdc707a09349991	NEMESIS Source/tools/make_nemesis_package.py
+100644 blob addab3def72eef9d773bbddb081d682a95884391	NEMESIS Source/tools/make_update_zip.py
+100755 blob 615e74f88898109fe0ac1b1281e0a6e293ab34e3	NEMESIS Source/tools/porter.sh
+100755 blob a9208c4704b6895748769e9ce62da8c8538bfdad	NEMESIS Source/usb_bundle/DEVICE_TEST.md
+100755 blob 1982782fd455b5d9186fc2924cdf2443aafce880	NEMESIS Source/usb_bundle/README.md
+100755 blob 441c2afcf612289f0d0995d17e23bee68c3fa2a8	NEMESIS Source/usb_bundle/diag_nemesis.sh
+100644 blob 3f077d0d621c2b1e8a84feac86648d5c85e04dbc	NEMESIS Source/usb_bundle/open-manager/NEMESIS.data
+100755 blob 569421f5d79050b0ec75652ede395d7204bca557	NEMESIS Source/usb_bundle/uninstall_nemesis.sh
+100755 blob d74498ed3e3994716ccad5a8c52779a60cd40ad3	NEMESIS Source/usb_bundle/validate_system_tools.sh
+100644 blob 3b4ce877387721f0f24a59398e8b881096fb4db2	README.md
+100644 blob 580c91ba0157837e5f2f2f455a4b5be7152baf41	USB OTA troubleShooter path/Makefile
+100755 blob 6603ec469bb9c6dc726f8f489788ca38a92a1e1a	USB OTA troubleShooter path/make_troubleshooter_tar.py
+100755 blob d82d46f8c9ce0d46a803d3d4274534d1de1f29dd	USB OTA troubleShooter path/verify_tars.sh
+100644 blob 6bccc3253718a73af6190c0c9cb6ac7a27c870d3	USB package path/Makefile
+100644 blob 5edd3f4be7b8c777afc2a47dd3eb3aa3896918db	USB package path/installer/AndroidManifest.xml
+100644 blob 7f18f4913d026760b4a60d25d97365e197a194d3	USB package path/installer/Makefile
+100644 blob fc5bac91f5675c64b6c4605b32ec09ee04dfcae1	USB package path/installer/allow-sha1.security
+100644 blob e7a43fb6112bc20208b3c427014a8898d2e699ed	USB package path/installer/res/color/co_bt_bottom_text.xml
+100644 blob e6222e3468f019191b8d7a28e158b02cf59c595e	USB package path/installer/res/color/list_summary.xml
+100644 blob 9e4de3eaa82c036271ae5d00bc4d203240f27c86	USB package path/installer/res/color/list_title.xml
+100644 blob a65a05527bb5a7e62e79d686aaf3cf92814eda42	USB package path/installer/res/color/title_btn_text.xml
+100644 blob 975407781d4709b8d6c47cb8a25a39aa9b12fd38	USB package path/installer/res/drawable/am_flag.png
+100644 blob 7456de094d42eebe92dd0ded2dc3140020b2f491	USB package path/installer/res/drawable/badge_bg.xml
+100644 blob 29fbb36fe4468cce44e542bd199bc5880e8c7080	USB package path/installer/res/drawable/co_bg.png
+100644 blob 5b6561870d167517c834740772daaae9c3c3b493	USB package path/installer/res/drawable/co_bg_bottom.png
+100644 blob 2d36dae7bfcb28986bd2c5a42a1dd3f4030a55a9	USB package path/installer/res/drawable/co_bg_list_line.png
+100644 blob b47444133475c8f9bf11614d7635f1cadd139e82	USB package path/installer/res/drawable/co_bg_status_shadow.png
+100644 blob 7607cc468c5e7af4fa5c0d19334dffab1638d2bc	USB package path/installer/res/drawable/co_bg_title_bar.png
+100644 blob 8941adc729f3142579910bbd4e2755966020b629	USB package path/installer/res/drawable/co_bt_bottom.xml
+100644 blob 0b6b62fed22e4e0de3c2f660abb85a2a571415c1	USB package path/installer/res/drawable/co_bt_title.xml
+100644 blob 41519c18a8683b8ba34e99706426e9da3179a28b	USB package path/installer/res/drawable/co_btn_bg_bottom_disable.png
+100644 blob 94d1fdc5f38ec67cab29a9e39a69f1ceaa0355e5	USB package path/installer/res/drawable/co_btn_bg_bottom_focus.png
+100644 blob d7910a25f205faf50799197d1721e126d98fe610	USB package path/installer/res/drawable/co_btn_bg_bottom_nor.png
+100644 blob 7019bb3ab0e888146b37e70bfbc8edd702c8692e	USB package path/installer/res/drawable/co_btn_bg_bottom_push.png
+100644 blob fe19b348c3aebd1271fbc11d3218a3d300d97c8c	USB package path/installer/res/drawable/co_btn_bg_bottom_sel.png
+100644 blob adffc1c227f468b86d9db14fca48c03a54b7850a	USB package path/installer/res/drawable/co_btn_bg_list_focus.png
+100644 blob 5272bccdc563e4966a42cffe08821c71c9ebbcb1	USB package path/installer/res/drawable/co_btn_bg_list_push.png
+100644 blob d76c7be8727ecaf283df658de04a151e11d71236	USB package path/installer/res/drawable/co_btn_bg_list_sel.png
+100644 blob 6436c2a2e8c006e60b5f66d2d49f32362e55cc63	USB package path/installer/res/drawable/co_btn_close_nor.png
+100644 blob 77ebd8f404facdd2ba01b8f0fd3a3beeb4b1878b	USB package path/installer/res/drawable/co_btn_close_push.png
+100644 blob 12eda877fccba2a8b3ce8e93d0210650c3f3c94e	USB package path/installer/res/drawable/co_btn_title_bg_disable.png
+100644 blob 28d6c4db94a738da6c6ff1b8f51e2163e0dbba4f	USB package path/installer/res/drawable/co_btn_title_bg_focus.png
+100644 blob 12eda877fccba2a8b3ce8e93d0210650c3f3c94e	USB package path/installer/res/drawable/co_btn_title_bg_nor.png
+100644 blob 902dccc342e49806e3c4cc8ba9dd2a7771ffe47a	USB package path/installer/res/drawable/co_btn_title_bg_push.png
+100644 blob 85af53bb7e6ee474e13a2aa5f7fd680ad36f0f52	USB package path/installer/res/drawable/co_list_selector.xml
+100644 blob 307827344edfbacb982141dd6b95608e1d3b8889	USB package path/installer/res/drawable/home_tile.xml
+100644 blob b9cff7b6227b4d9729243c0a607b96d4bb12a5f1	USB package path/installer/res/drawable/home_tile_nor.png
+100644 blob 2472f8cf6aeee40807b2d2d35d91cc48b1d8b397	USB package path/installer/res/drawable/home_tile_push.png
+100644 blob 529db16e5317d7cbf65480797f4aea38333b5620	USB package path/installer/res/drawable/ic_check.png
+100644 blob b006d2703625235b46834ffeb4e8c22dd240390e	USB package path/installer/res/drawable/ic_checkbox_off.png
+100644 blob f3ddaa90e6e82e162a5c4f6cf6866e0c5b7f3361	USB package path/installer/res/drawable/ic_checkbox_on.png
+100644 blob 2f9dae4f98d2a53a7796372ce7f71bafa2f02417	USB package path/installer/res/drawable/ic_close.xml
+100644 blob fcfe97745cb1e74b9a81423283621a77b77d1799	USB package path/installer/res/drawable/ic_home_dealer.png
+100644 blob 176627ca4038de9aabd1f3d7d0983d742e9cce38	USB package path/installer/res/drawable/ic_home_engineering.png
+100644 blob 9da6511c095b039d62a5b75eb9d1ca2418854c87	USB package path/installer/res/drawable/ic_home_logs.png
+100644 blob ffe2b4929b44b35ea25e4c2efc3f73051d1e8c58	USB package path/installer/res/drawable/ic_home_services.png
+100644 blob babc999de11fe1c6069084d0cb65074d1eb0cac7	USB package path/installer/res/drawable/ic_home_settings.png
+100644 blob e011af2e975271d4db2a1202c7679d94f97ddfaa	USB package path/installer/res/drawable/ic_home_store.png
+100644 blob c03dbe1a8de59cf3615dfe48c049cd0ab08673b1	USB package path/installer/res/drawable/ic_home_wifi.png
+100644 blob 9be6a80dd87a3d3de5846cb4a9644ca493707e4b	USB package path/installer/res/drawable/ic_launcher.png
+100644 blob ebebe120511f1e1be4a908bdb81ef95f94061f86	USB package path/installer/res/drawable/ic_update.png
+100644 blob ffca3a25c1fe26a29756a1cde2177c3aed2f9daf	USB package path/installer/res/drawable/pop_bg_btnbg.png
+100644 blob c853f1f6df2ec47bdf4815516f8f77aad4215030	USB package path/installer/res/drawable/pop_icon_i.png
+100644 blob ec24c5a4f85ba71c6b8d1f6049cf6d2a7063c3d2	USB package path/installer/res/drawable/qr_nemesis.png
+100644 blob a90bcbe19c968e25949683748bac090afa449477	USB package path/installer/res/drawable/search_bg.xml
+100644 blob aabdbe0e1f4923a217d9cfc1223b85d0b44b594c	USB package path/installer/res/drawable/title_bar_below_shadow_image.xml
+100644 blob e28b909a59da9d34fed81188f4125427ce944838	USB package path/installer/res/drawable/ua_flag.png
+100644 blob d0beda1273c9236f09d4721e9b323a0aec829159	USB package path/installer/res/raw/nemesis_roots.pem
+100644 blob bffc5709566ff41904afcf52a54c65845fc29ad6	USB package path/installer/res/values/colors.xml
+100644 blob 041fa6ba6de0e613bdf402a9d0bd08772e534eba	USB package path/installer/res/values/strings.xml
+100644 blob 07957eafdedae9e79c34257b1d93f45a8befee1b	USB package path/installer/res/values/styles.xml
+100644 blob 857252cd1fe6f13bb279854f5a20ae6c908461c2	USB package path/installer/src/com/nemesis/installer/BootReceiver.java
+100644 blob a990525995821d1f77c098278f2f7bbaf0775de8	USB package path/installer/src/com/nemesis/installer/InstallerActivity.java
+100755 blob 3d3fdbc6d843b13631d2739a8158eec2379566e3	USB package path/installer/stick_extras/NEW_TarList.txt_encrypted
+100755 blob 382f24952d832651461e41aebca353b48afd7063	USB package path/installer/stick_extras/NEW_TarList.txt_encrypted.rsa
+100644 blob 51193dd9960b229b40278fc259df05c1442422b9	USB package path/make_nemesis_installer.py

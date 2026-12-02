@@ -1,0 +1,19 @@
+out/
+*.pyc
+__pycache__/
+.DS_Store
+tools/map-trees.local
+HANDOFF.md
+tools/hook-trees.local
+# never in the repo: signing keys, stock firmware, reports from cars
+*.p12
+*.jks
+*.keystore
+*.key
+*.pass
+*.odex
+*.apk
+*.img
+car-report-*.json
+# a local clone of the GitHub wiki (the wiki's source is wiki/, published by .github/workflows/wiki.yml)
+HMG-API.wiki/
