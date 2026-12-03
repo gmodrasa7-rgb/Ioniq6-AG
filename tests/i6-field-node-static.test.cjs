@@ -1,0 +1,22 @@
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const app = fs.readFileSync("field-node/app.js", "utf8");
+const html = fs.readFileSync("field-node/index.html", "utf8");
+const manifest = JSON.parse(fs.readFileSync("field-node/manifest.webmanifest", "utf8"));
+const sw = fs.readFileSync("field-node/sw.js", "utf8");
+const spec = fs.readFileSync("I6_PHYSICAL_AGENT_SMARTPHONE_ONLY_v1.md", "utf8");
+
+assert.equal(manifest.name, "I6 Field Node");
+assert.match(html, /capture="environment"/);
+assert.match(app, /indexedDB\.open/);
+assert.match(app, /getCurrentPosition/);
+assert.match(app, /getUserMedia/);
+assert.match(app, /integrity_sha256/);
+assert.match(app, /phone_media_picker/);
+assert.match(app, /i6-field-node\.v1\.1/);
+assert.match(app, /URL\.createObjectURL/);
+assert.match(sw, /addAll\(FILES\)/);
+assert.match(spec, /GPT must not generate steering, braking, propulsion/);
+assert.doesNotMatch(app, /client_secret|refresh_token|access_token/i);
+assert.doesNotMatch(app, /\b(?:steer|brake|accelerate|throttle|gear_command)\b/i);
+console.log("I6 Field Node static invariants: PASS (not a browser/device runtime test)");
