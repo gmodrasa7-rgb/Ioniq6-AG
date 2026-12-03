@@ -21,6 +21,11 @@ jobs:
       - name: Checkout imported sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Verify generated import audit and SHA-256 manifests
+        run: |
+          python3 -m py_compile scripts/generate_import_status.py
+          python3 scripts/generate_import_status.py
+
       - name: Test release drift formatter
         run: bash tests/test-release-drift-format.sh
 
