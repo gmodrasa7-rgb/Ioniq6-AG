@@ -18,3 +18,7 @@ jobs:
         run: node --check field-node/app.js
       - name: Static invariants
         run: node tests/i6-field-node-static.test.cjs
+      - name: Hyundai OAuth Worker syntax
+        run: node --check worker/src/index.js
+      - name: Hyundai OAuth Worker security tests
+        run: cd worker && npm test
