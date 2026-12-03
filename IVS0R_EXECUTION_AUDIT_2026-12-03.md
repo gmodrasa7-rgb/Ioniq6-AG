@@ -152,3 +152,19 @@ Then deploy to HTTPS and execute IVS-P01–P12 on the physical phone. Preserve s
 
 ---
 This audit is not a certification of the vehicle, phone, PWA or Hyundai API. It is a source-grounded review and corrective record. Only checked boxes above represent completed work.
+
+
+## 10. Follow-up CI verification (2026-12-03)
+
+A GitHub Actions workflow and static invariant test were added:
+- `.github/workflows/i6-field-node-ivs.yml`
+- `tests/i6-field-node-static.test.cjs`
+
+Commits:
+- Static test: `ed938cbd056e2d89eb02df2e66912a48b571b5ea`
+- Workflow: `c3601a3559d64697b6b11a441310df900643ba9a`
+
+Observed workflow run: `47045508790`.
+Observed job `static`: checkout, Node setup, `node --check field-node/app.js`, and `node tests/i6-field-node-static.test.cjs` all reported `completed / success`. At the time of this audit update, the workflow's final post-job cleanup was still `in_progress`; do not state the entire workflow run has reached a terminal success conclusion until GitHub reports it.
+
+This establishes source-level syntax and static-invariant checks in GitHub Actions. It does not establish browser runtime behavior, PWA installation, storage durability, media capture, GPS accuracy, Hyundai API access, or vehicle integration.
