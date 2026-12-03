@@ -267,3 +267,44 @@ Decision:
 - Do NOT assume S20 Ultra supports UWB proximity Digital Key functions or phone-based remote RSPA.
 - Use the physical smart key for documented RSPA remote movement unless Hyundai explicitly confirms another supported path for this exact vehicle/device pair.
 - S20 Ultra remains suitable as the camera/GPS/audio field node independently of Digital Key.
+
+
+## 14. IVS-0R remediation pass — Field Node v1.2 and connector boundary (2026-12-03)
+
+### Implemented source changes
+- `field-node/app.js`: IndexedDB schema upgraded from v1 to v2; existing event store preserved; new missions store; migration of legacy active mission from localStorage; mission writes wait for transaction completion; stronger random ID generation; SHA-256 calculated once per media save; storage-quota failure is reported as failed rather than success; full backup/restore includes media as base64; restore validates schema, record shapes, media byte cap, SHA-256, storage estimate and uses one atomic read-write transaction across event/mission stores.
+- `field-node/index.html`: explicit full-backup and restore controls; warns that archive is local and bounded.
+- Provenance preserved: photo picker records remain `phone_media_picker`, not a false `phone_camera_direct`.
+- Limits: maximum 100 MiB combined media per backup/restore; JSON expansion means archive size cap is 150 MiB. Large archives should be split. Restore merges by IDs and overwrites same-ID records. This is not encrypted backup; user must store exported archive securely.
+- Media digest absence remains INDETERMINATE. Hash mismatch aborts restore before database transaction. Browser/device runtime and S20 Ultra restore test remain NOT_RUN.
+
+### New design documents
+- `docs/HYUNDAI_READONLY_CONNECTOR_SECURITY_v1.md`: OAuth state/session, backend-only client secret and tokens, encrypted token custody, allowlisted read APIs, consent/revocation, no PWA secret storage, no vehicle actuator calls. Design only; no backend or OAuth live test.
+- `docs/I6_AUREN_EVENT_PROTOCOL_v1.md`: vendor-neutral evidence event schema and adapter contract for AUREN ingestion. Proposal only; not yet connected to a running AUREN service.
+
+### CI execution and failure preservation
+- First v1.2 CI run ID `47046084597` failed at `node --check field-node/app.js`.
+- Exact cause from job log: an escaped literal `\\n` was inserted between `allMissions` and `putMission`, producing SyntaxError at line 11. Static test was skipped. This failure is preserved; it is not reported as a pass.
+- Corrected in commit `b4cb1146fc10b064659d302901cbfeeb8123da51`.
+- Follow-up CI run ID `47046164023`, job `144046340169`: completed SUCCESS. `node --check field-node/app.js` SUCCESS; `node tests/i6-field-node-static.test.cjs` SUCCESS. Log prints: `I6 Field Node v1.2 static invariants: PASS (not a browser/device runtime test)`.
+- This proves syntax and static source invariants only; it does not prove browser execution, IndexedDB behavior on Android, backup/restore roundtrip, camera/microphone/GPS permissions, PWA installation, or vehicle/API connectivity.
+
+### Current official evidence re-check
+- Hyundai Developers API guide documents OAuth login, registered redirect URI, authorization code, access/refresh tokens and vehicle-level access consent. Console docs distinguish account/data API redirect and revocation callback. Data API catalog lists specification, driving, mileage, vehicle status and driving-habit categories; some endpoints are still in development.
+- Official CE1 2024 Korean Ioniq 6 manual documents RSPA: smart-key forward/backward buttons, approximately 4 m operation range, hold-to-move / release-to-pause, cabin empty, doors/trunk closed, obstacles pause operation, 7 m maximum per activation, timeout and automatic P/EPB on completion/cancel. Use only direct human operation with visibility; no key automation or RF replay.
+- Current commaai/openpilot CARS table explicitly lists Ioniq 6 HDA II 2023-24 as ACC `Stock`, connector Hyundai P; without HDA II as ACC `Stock`, connector Hyundai L. This means stock ACC remains; it does not establish openpilot lateral/longitudinal control for Ioniq 6. No Comma 4 purchase or installation is justified by the row.
+- Hyundai 2025 Digital Key 2 smartphone compatibility list marks Galaxy S20 Ultra NFC (not UWB). This supports NFC touch-key compatibility category only; not UWB proximity or phone-operated RSPA.
+
+Sources:
+- https://developers.hyundai.com/web/v1/hyundai/guide_api
+- https://developers.hyundai.com/web/v1/hyundai/guide_console
+- https://developers.hyundai.com/web/v1/hyundai/data_api
+- https://ownersmanual.hyundai.com/full_webhelp/CE1/2024/ko_KR/idc25ea14ed1f.html
+- https://ownersmanual.hyundai.com/full_webhelp/CE1/2024/ko_KR/idc25ea14ed1f.html
+- https://github.com/commaai/openpilot/blob/master/docs/CARS.md
+- https://www.hyundai.com/content/dam/hyundai/kr/ko/images/customer-service/bluelink/bluelink-service/digital-key-2/digital-key-2-dkc-smartphone-list-250228.pdf
+
+### Superseding state corrections
+- User explicitly confirmed all previously queried vehicle equipment / Bluelink / remote parking capability is present. Treat these as user-confirmed configuration for design; do not ask again. This is not independent inspection.
+- Earlier generic status text saying trim, RSPS equipment and Bluelink entitlement UNKNOWN is superseded by user confirmation. Live Hyundai API project permission, vehicle OAuth consent and endpoint availability remain NOT_RUN.
+- Actual phone SKU/Android version, deployed PWA, real browser storage, live API connection and physical vehicle operation remain NOT_RUN.
