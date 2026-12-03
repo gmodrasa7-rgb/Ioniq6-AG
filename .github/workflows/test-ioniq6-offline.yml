@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - IMPORT_REQUEST.md
       - vendor/**
       - tests/**
+      - scripts/**
       - .github/workflows/test-ioniq6-offline.yml
   workflow_dispatch:
 
@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Checkout imported sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test release drift formatter
+        run: bash tests/test-release-drift-format.sh
 
       - name: Install Java runtime and archive tools
         run: |
