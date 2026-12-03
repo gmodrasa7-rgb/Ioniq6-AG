@@ -386,3 +386,111 @@ This section supersedes earlier ambiguous statements about Ioniq 6 compatibility
 - https://developer.android.com/privacy-and-security/risks/android-exported
 - https://source.android.com/docs/security/features/selinux
 - https://source.android.com/docs/core/runtime/zygote
+
+
+## 13. Deep audit round 3 — ZIP extraction, exported confirmation UI, daemon resource limits (2026-12-03)
+
+Scope: additional source inspection of upstream main plus Android official security guidance. Static source review only. No exploit, package, binary, or vehicle test was run.
+
+### 13.1 ZIP extraction is a new high-priority supply-chain review item
+
+Source: NEMESIS Source/native/zip.c.
+
+Confirmed defensive checks:
+- Rejects absolute paths beginning with slash or backslash.
+- Rejects any entry name containing two consecutive dots.
+- Rejects encrypted entries and unsupported compression methods.
+- Supports stored and deflate entries; ignores __MACOSX and .DS_Store.
+- Manifest paths for hooks/apps/services separately reject a '..' path component.
+
+Unresolved parser/resource limits visible in inspected implementation:
+- Compressed and uncompressed sizes are allocated directly with malloc; no per-entry uncompressed-size cap, total extraction cap, entry-count cap, or compression-ratio cap is visible in this path.
+- No CRC-32 verification is visible after inflate/copy.
+- Central-directory/local-header consistency and full file-bound checks require further audit; this code reads central-directory sizes and then seeks to local header data.
+- Every extracted file is chmod 0755, not only declared executable scripts.
+- The name check is a simple substring check rather than canonical path resolution; although it blocks common traversal strings, a hardened extractor should normalize components and validate the resolved destination remains under the staging root.
+- No symlink extraction was observed; entries are written as regular files by write_all.
+
+Classification: untrusted ZIP input can plausibly cause resource exhaustion or integrity ambiguity if package parsing is reachable with attacker-controlled archives. Exploitability is NOT established. Package installation runs hooks as root, so package provenance and review are essential.
+
+Recommended upstream remediation:
+1. Enforce maximum archive bytes, entries, per-file uncompressed bytes, aggregate uncompressed bytes and compression ratio before allocation.
+2. Verify CRC-32 and local-header/central-directory agreement.
+3. Reject duplicate normalized paths and all non-regular file types.
+4. Canonicalize every output path and enforce containment beneath a pre-created staging directory using directory-relative safe file operations.
+5. Extract to a fresh private staging directory, then validate metadata and content hashes before running any hook.
+6. Add malformed-archive, zip-bomb, duplicate-path, traversal, truncated-header and CRC-failure regression tests.
+
+### 13.2 Exported DialogActivity: user-confirmation spoofing risk
+
+- AndroidManifest.xml sets DialogActivity exported=true and has no component-level permission on that declaration.
+- DialogActivity.bind() accepts nemesis_mode and message/name/path extras from the incoming Intent.
+- onYes() dispatches sensitive operations for modes including wipe, confirm_uninstall, confirm_stop, confirm_clear_log, confirm_ota_block, confirm_selinux_off, confirm_adb_usb and confirm_adb_tcp.
+- The inspected path does not demonstrate that the launching caller is authenticated or that all sensitive modes can only be created by trusted internal callers.
+- The operations still require the user to press the displayed confirmation button in the normal UI path; no automatic silent wipe or SELinux change was demonstrated.
+- A malicious local app may potentially launch a forged confirmation screen or mislead the user into approving a privileged action. This is a UI/intent trust-boundary risk, not a proven privilege-escalation exploit.
+
+Recommended remediation:
+1. Make DialogActivity non-exported and route legitimate cross-process events through a private receiver/service.
+2. If external entry is required, protect it with a signature-level permission and validate caller UID/signature.
+3. Replace string mode dispatch from untrusted extras with an allowlisted internal enum/session token.
+4. Never accept destructive target IDs, paths, or operation mode from arbitrary external intents.
+5. Add instrumentation tests proving an untrusted app cannot open privileged confirmation modes or change the active session.
+
+Android guidance recommends non-exported components for internal flows and signature permissions for trusted cross-app communication; exported sensitive components need manifest or code-level authorization. Sources: Android Intent security guide and permission-based access control guidance.
+
+### 13.3 Root daemon: denial-of-service surface
+
+- su.c forks a worker for each accepted AF_UNIX connection.
+- serve_client performs blocking reads of the magic, flags, argc and length-prefixed arguments; no per-client read deadline or active-worker cap was visible in the inspected path.
+- SO_PEERCRED UID is logged but not used for an allowlist in the inspected path.
+- A client that can reach the socket may therefore hold a worker while sending an incomplete request; repeated connections could consume process slots/resources. This is a source-level risk hypothesis, not a demonstrated attack on the vehicle.
+- Reachability remains conditional on socket DAC permissions, SELinux labels/policy, and app process domain on the exact head unit.
+
+Recommended remediation:
+- Authenticate/authorize peer UID and SELinux domain before request parsing/dispatch.
+- Set strict read/write deadlines, maximum concurrent workers, and per-UID connection quotas.
+- Use a bounded worker pool rather than unbounded fork-per-connection.
+- Close malformed/slow clients and log rate-limited denials.
+- Add negative tests for partial frames, oversized argc/strings, slow clients and concurrent connection floods.
+
+### 13.4 Queue lock regression and 1.17.2 mitigation
+
+- Issue #123 documented a package hook starting a background daemon that inherited job.lock, keeping the queue locked until that daemon stopped.
+- Current queue.c opens job.lock with O_CLOEXEC; current README 1.17.2 changelog describes the queue no longer hanging after a package hook starts a background program.
+- This is a source-level fix and maintainer-reported regression closure; a fresh host fault-injection test was not run here.
+- Preserve this as a known fixed regression, not a current confirmed defect.
+
+### 13.5 app_process power-loss mitigation
+
+- Current README 1.17.2 changelog says LivePatch writes app_process.real fully to storage before installing its startup wrapper, installs only over stock app_process, and leaves already-modified pairs untouched.
+- This directly addresses the power-loss window reported around #117/#120.
+- It reduces a specific interruption hazard; it does not prove that all boot failures are eliminated or that recovery is possible after arbitrary system modification.
+
+### 13.6 Updated IVS-0R decision
+
+| Area | Finding | Status |
+|---|---|---|
+| ZIP path traversal | common absolute and '..' patterns rejected | PARTIAL PASS; hardened canonicalization still needed |
+| ZIP resource bounds | no visible caps on sizes/count/ratio | FLAGGED; exploitability not tested |
+| ZIP integrity | no CRC check visible | FLAGGED |
+| Package hooks | run as root | CONFIRMED; package provenance critical |
+| DialogActivity | exported, mode/extras drive privileged confirmation UI | FLAGGED; no caller auth observed in inspected path |
+| Root daemon slow clients | blocking protocol and fork per client | FLAGGED; socket reachability unknown |
+| Queue lock FD leak | O_CLOEXEC fix in current source / 1.17.2 notes | FIX PRESENT; test not run |
+| app_process power-loss ordering | 1.17.2 changelog mitigation | FIX CLAIMED IN RELEASE NOTES; no target HU test |
+| Exact vehicle dynamic proof | no NEMESIS installed | NOT_RUN |
+
+### 13.7 Sources
+
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/zip.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/su.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/queue.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/pkg.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/manager/AndroidManifest.xml
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/manager/src/com/nemesis/manager/DialogActivity.java
+- https://github.com/xwtk/hmg_nemesis/issues/123
+- https://github.com/xwtk/hmg_nemesis/issues/117
+- https://developer.android.com/agents/skills/security/android-intent-security/skill
+- https://developer.android.com/privacy-and-security/risks/access-control-to-exported-components
+- https://source.android.com/docs/security/features/selinux/concepts
