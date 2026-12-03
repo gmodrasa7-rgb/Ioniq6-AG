@@ -494,3 +494,106 @@ Recommended remediation:
 - https://developer.android.com/agents/skills/security/android-intent-security/skill
 - https://developer.android.com/privacy-and-security/risks/access-control-to-exported-components
 - https://source.android.com/docs/security/features/selinux/concepts
+
+
+## 14. 4th audit — current upstream reconciliation and actionable remediation (2026-12-03)
+
+### 14.1 Version state: distinguish main-branch source from published release
+
+Freshly fetched upstream default-branch README now contains a 1.17.3 changelog, and AndroidManifest.xml reports versionName 1.17.3. The changelog includes:
+- Porter override-reference and constructor/invoke-direct checks, including issue #142.
+- Porter unit-test script: tests/porter_unit_test.sh.
+- Other package/LivePatch fixes and daemon routing for adb shell.
+
+However, GitHub Releases/latest still resolves to published v1.17.2 (release commit 96fb4fd, 28 Nov 2026). Therefore 1.17.3 is present in main source, but is NOT a published stable release in the checked release endpoint. Do not install a main-branch build or treat the changelog as proof of a released binary. Porter #142 is source-level fix-present; test execution and release-asset inclusion remain NOT_VERIFIED.
+
+### 14.2 Correction: HMG-API coexistence status is nuanced, not simply "already prohibited"
+
+HMG-API maintainers' 28 Nov announcement says coexistence will soon no longer be supported, and says users with HMG-API should stay on NEMESIS 1.16.x for now. If already on NEMESIS 1.17, they advise HMG-API 1.1.0-rc.10 and explicitly warn not to uninstall older HMG-API before updating it. NEMESIS v1.17.2 release notes also state HMG-API >=1.1.0-rc.10 can coexist under the current compatibility check.
+Decision for this vehicle: since NEMESIS/HMG-API are not confirmed installed, install neither as a combined stack. Do not install HMG-API just to satisfy the compatibility gate. Revisit only after both projects publish a stable, jointly tested migration path and the exact Korean CEEV software is covered.
+
+### 14.3 DialogActivity finding is confirmed at manifest level
+
+Fresh default-branch AndroidManifest.xml confirms:
+- DialogActivity is android:exported=true.
+- No android:permission is declared on that activity.
+- It uses singleTask.
+DialogActivity.bind() reads mode and operation-related extras; onNewIntent() calls bind() for incoming intents except one special pkg_updates case. The previously inspected onYes() dispatches privileged operations for selected modes.
+This confirms an externally addressable activity that accepts mode data. It does NOT alone prove a privilege escalation: actual operation paths, session checks, and OS caller restrictions still require full call-graph/runtime verification. Nevertheless, the correct upstream fix is to make internal confirmation flows non-exported, or use a signature permission and validate caller/session for legitimate external callers. A safer architecture is private internal Activity plus a narrow exported trampoline that accepts only a fixed, non-privileged allowlist and never accepts destructive operation modes or paths.
+
+### 14.4 Root Daemon authorization finding strengthened
+
+Fresh source confirms:
+- AF_UNIX listener sockets are chmod 0666.
+- NEMESIS root directory is chmod 0755.
+- SO_PEERCRED is read only after the request magic, flags, argc and all argument strings have been received.
+- The peer UID is logged but no allowlist decision is made in the inspected request path.
+- Each accepted client is handled by fork_worker(), which forks one process per connection.
+- The worker reads synchronously; no per-client deadline or concurrency cap was visible in the inspected functions.
+This is stronger evidence of a missing application-layer authorization check than the prior report. Whether an ordinary Android app can reach the socket on the exact HU still depends on SELinux domain policy and socket labels. Classify as HIGH-PRIORITY LOCAL PRIVILEGE-BOUNDARY RISK, not as a proven remote vulnerability or demonstrated exploit.
+
+Required upstream fix order:
+1. Restrict socket DAC permissions and assign explicit SELinux labels/policy.
+2. Obtain peer credentials immediately after accept, before parsing payload.
+3. Enforce explicit UID plus signing-identity/SELinux-domain authorization; reject unknown peers.
+4. Bound connection count and use poll/select deadlines for complete frames.
+5. Bound argument lengths/output and avoid unbounded fork-per-client.
+6. Add tests that verify unauthorised UID is rejected before any request is parsed or dispatched.
+
+### 14.5 ZIP parser: precise remaining gaps and proposed acceptance criteria
+
+Current upstream zip.c still:
+- Reads the central directory entry's CRC field but does not compare it with a computed CRC after decompression.
+- Allocates csize and usize from archive metadata without explicit per-file or aggregate extraction limits in zip_iter().
+- Does not visibly cap entry count or compression ratio.
+- Uses local header name/extra lengths to seek to data but does not visibly compare local filename, method, flags and CRC/sizes against central directory values.
+- Uses a substring check for '..' rather than component-aware canonical path validation.
+- Extracts all regular members with mode 0755.
+- Ignores some ZIP64 sentinel values but does not implement ZIP64.
+Acceptance criteria for an upstream patch:
+A. Reject archive larger than configured maximum; reject excess entries; cap per-member and aggregate expanded bytes and compression ratio before allocation.
+B. Check arithmetic overflow and ensure every central-directory/local-header/data span is inside the archive.
+C. Require local and central names/method/flags to match; support data descriptor only with strict validation.
+D. Verify CRC-32 and exact decompressed byte count.
+E. Reject duplicate normalized paths and every non-regular entry; use directory-relative extraction that cannot escape staging.
+F. Use 0644 for data by default; mark only explicitly declared hook/script files executable.
+G. Run tests for malformed EOCD, truncated local header, mismatch fields, CRC corruption, zip bomb, duplicate paths, traversal, long names and empty files.
+No patch has been applied to upstream NEMESIS, and none of these tests has been run in this audit.
+
+### 14.6 Vehicle-specific decision
+
+Vehicle software reported by user: CEEV.KOR.S5W_M.V039.001.260902.
+Issue #82 is closed and records that exact string; prior maintainer response indicated Option 2. This is model/software-family support evidence, not an independent successful install receipt.
+The upstream repository remains clear that Option 1 is a distinct DSP OTA route and Option 2 is the USB update-package route. For this Ioniq 6, retain Option 1 = DO NOT USE and Option 2 = maintainer-confirmed compatibility, but HOLD actual installation until security/recovery criteria are satisfied.
+
+### 14.7 Execution and validation status
+
+- Current upstream main README, zip.c, su.c, pkg.c, queue.c, AndroidManifest.xml and DialogActivity.java were fetched.
+- GitHub Releases/latest was opened and resolves to v1.17.2.
+- Android official exported-component guidance and HMG-API maintainers' separation announcement were checked.
+- No upstream source was changed.
+- No vehicle install, USB package preparation, firmware modification, ADB access, exploit, package execution or head-unit test was performed.
+- No Porter unit test or ZIP regression test was executed.
+- No vulnerability is claimed as confirmed exploitable.
+
+### 14.8 Remediation deliverables
+
+Before any installation, request upstream maintainer answers or code changes for:
+1. Root daemon UID/SELinux authorization and bounded protocol handling.
+2. DialogActivity export/permission and intent-mode trust boundary.
+3. ZIP size/CRC/local-header/path hardening.
+4. Published v1.17.3 release with Porter tests and reproducible asset checksums.
+5. A tested recovery procedure for the exact CEEV.KOR software and a proof that stock app_process can be restored without Android boot.
+
+Sources:
+- https://github.com/xwtk/hmg_nemesis/blob/main/README.md
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/zip.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/su.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/manager/AndroidManifest.xml
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/manager/src/com/nemesis/manager/DialogActivity.java
+- https://github.com/xwtk/hmg_nemesis/issues/82
+- https://github.com/xwtk/hmg_nemesis/releases/latest
+- https://github.com/Open-HMG/HMG-API/discussions/444
+- https://github.com/Open-HMG/HMG-API/blob/main/CHANGELOG.md
+- https://developer.android.com/privacy-and-security/risks/access-control-to-exported-components
+- https://developer.android.com/agents/skills/security/android-intent-security/skill
