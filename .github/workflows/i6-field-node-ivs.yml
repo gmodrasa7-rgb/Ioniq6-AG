@@ -1,0 +1,20 @@
+name: I6 Field Node IVS-0R checks
+on:
+  push:
+    branches:
+      - feature/hyundai-oauth-readonly-bridge-20261203
+  pull_request:
+    branches:
+      - feature/hyundai-oauth-readonly-bridge-20261203
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check
+        run: node --check field-node/app.js
+      - name: Static invariants
+        run: node tests/i6-field-node-static.test.cjs
