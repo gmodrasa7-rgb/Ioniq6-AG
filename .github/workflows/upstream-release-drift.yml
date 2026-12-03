@@ -1,0 +1,74 @@
+name: Upstream release drift monitor
+
+on:
+  schedule:
+    - cron: "17 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-release-drift
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned inventory
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare published releases with pinned commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          declare -a repos=(
+            "xwtk/hmg_nemesis"
+            "Open-HMG/HMG-API"
+            "Open-HMG/hmgapi-wireless-cp-aa"
+            "Open-HMG/hmgapi-adb"
+          )
+          drift_file="$RUNNER_TEMP/upstream-drift.md"
+          : > "$drift_file"
+          for repo in "${repos[@]}"; do
+            release_json="$(gh api "repos/$repo/releases/latest")"
+            tag="$(jq -r '.tag_name' <<<"$release_json")"
+            published="$(jq -r '.published_at // "unknown"' <<<"$release_json")"
+            refs="$(git ls-remote "https://github.com/$repo.git" "refs/tags/$tag" "refs/tags/$tag^{}")"
+            latest_sha="$(awk '$2 ~ /\^\{\}$/ {print $1; found=1} END {if (!found) exit 1}' <<<"$refs" || true)"
+            if [[ -z "$latest_sha" ]]; then
+              latest_sha="$(awk -v ref="refs/tags/$tag" '$2==ref {print $1}' <<<"$refs")"
+            fi
+            pinned_sha="$(awk -F '\t' -v r="$repo" '$2==r {print $3}' IMPORT_AUDIT/UPSTREAM_COMMITS.tsv)"
+            if [[ -z "$latest_sha" || -z "$pinned_sha" ]]; then
+              echo "::error::Could not resolve release or pinned SHA for $repo"
+              exit 1
+            fi
+            if [[ "$latest_sha" != "$pinned_sha" ]]; then
+              {
+                echo "### $repo"
+                echo "- Latest release: $tag ($published)"
+                echo "- Latest release commit: `$latest_sha`"
+                echo "- Pinned commit: `$pinned_sha`"
+                echo
+              } >> "$drift_file"
+            fi
+          done
+
+          if [[ -s "$drift_file" ]]; then
+            title="Upstream release drift detected"
+            existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+            body="$(printf 'The weekly monitor found published releases newer than the exact snapshots pinned in `IMPORT_AUDIT/UPSTREAM_COMMITS.tsv`. This is an alert only: no upstream code is auto-imported or installed. Review source diffs, licenses, compatibility and offline tests before changing pins.\n\n%s' "$(cat "$drift_file")")"
+            if [[ -n "$existing" ]]; then
+              gh issue comment "$existing" --body "$body"
+            else
+              gh issue create --title "$title" --body "$body"
+            fi
+          else
+            echo "All monitored upstream release tags match the pinned commits."
+          fi
