@@ -206,3 +206,23 @@ Add Comma 4, Chestnut, external sensors or robots only through versioned adapter
 
 ---
 This document is a design and implementation specification. It does not claim that an app has been built, an API connected, or a vehicle action executed.
+
+
+## 14. Prototype implementation record (2026-12-03)
+
+A smartphone-first PWA source prototype has now been added under `field-node/`:
+- `index.html`: Korean mobile-first interface
+- `app.js`: mission state, IndexedDB records, explicit GPS capture, photo selection/capture, explicit audio recording, JSON manifest export and per-item media download
+- `manifest.webmanifest`: installable web-app metadata
+- `sw.js`: offline app-shell cache
+- `README.md`: GitHub Pages deployment instructions and limitations
+
+GitHub branch: `feature/hyundai-oauth-readonly-bridge-20261203`
+Prototype source commit: `a5456ec89b318ae25f8159f60ed99ca88585775d`
+README commit: `26b275536f1738c4ff0bc37766fa84269953755c`
+
+Verification boundary:
+- GitHub create operations succeeded and all five prototype source files plus this specification were fetched back successfully.
+- This is source persistence verification only. GitHub Pages deployment, browser execution, IndexedDB persistence, camera/microphone permissions, GPS accuracy, offline behavior and Galaxy S20 Ultra runtime have NOT been tested.
+- No Hyundai OAuth credentials or vehicle data were accessed.
+- No vehicle firmware, head unit, CAN bus or ECU was changed.
