@@ -73,16 +73,66 @@ jobs:
           are compatible or should be installed together on a vehicle.
           EOF
 
+      - name: Generate current import status
+        run: python3 scripts/generate_import_status.py
+
       - name: Commit imported snapshots
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vendor IMPORT_AUDIT
+          git add vendor IMPORT_AUDIT UPSTREAM_IMPORT_AUDIT.md
           if git diff --cached --quiet; then
             echo "No import changes."
             exit 0
           fi
           git commit -m "Import pinned NEMESIS and HMG-API source snapshots"
           git push origin HEAD:main
+
+  verify-import:
+    needs: import
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout committed imported tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Install Java runtime and archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jre-headless unzip curl
+
+      - name: Test release drift formatter
+        run: bash tests/test-release-drift-format.sh
+
+      - name: Download and verify official HMG-API 1.1.0 mod SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ZIP="$RUNNER_TEMP/hmgapi-mod-sdk-1.1.0.zip"
+          curl -fL --retry 3 --retry-delay 2 \
+            https://github.com/Open-HMG/HMG-API/releases/download/v1.1.0/hmgapi-mod-sdk-1.1.0.zip \
+            -o "$SDK_ZIP"
+          echo "2e4eba9f370b5536d1e38bdf12cba5436fdb2c784505842e1ccd6660e9d5ef8f  $SDK_ZIP" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/hmgapi-sdk"
+          unzip -q "$SDK_ZIP" -d "$RUNNER_TEMP/hmgapi-sdk"
+          JAR="$(find "$RUNNER_TEMP/hmgapi-sdk" -type f -name hmgapi-engine.jar -print -quit)"
+          test -n "$JAR"
+          SDK_ROOT="$(dirname "$(dirname "$JAR")")"
+          test -f "$SDK_ROOT/lib/hmgapi-engine.jar"
+          test -x "$SDK_ROOT/bin/lpatch-host"
+          echo "HMGAPI_SDK=$SDK_ROOT" >> "$GITHUB_ENV"
+          java -version
+          python3 --version
+
+      - name: Run integration suite against committed imported tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 vendor/hmgapi-wireless-cp-aa/wireless-carplay-aa/tools/ioniq6/integration.py
