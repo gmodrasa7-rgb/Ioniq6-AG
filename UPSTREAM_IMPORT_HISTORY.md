@@ -1,3 +1,9 @@
+# Historical upstream import audit — superseded records
+
+This file preserves the former append-only audit, including old counts, historical pin states, failed approaches and superseded conclusions. It is intentionally retained as provenance and is not the current state of the repository. For current file counts, exact upstream pins, checksum parity and compatibility boundaries, use [UPSTREAM_IMPORT_AUDIT.md](UPSTREAM_IMPORT_AUDIT.md).
+
+---
+
 # Upstream Source Inventory and Import Audit
 
 Audit date: 2026-12-03
