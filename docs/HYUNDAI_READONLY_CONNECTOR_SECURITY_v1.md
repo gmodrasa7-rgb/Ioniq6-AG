@@ -95,3 +95,21 @@ A Cloudflare Worker bootstrap now exists under `worker/`:
 - No vehicle data read endpoint, token refresh route, Bluelink action route or actuator route is enabled.
 - Cloudflare Worker Secrets hold client credentials and encryption key. No secrets are committed.
 - Deployment, D1 creation, Hyundai console registration, account authorization and live tests are NOT_RUN.
+
+
+## 10. Hyundai data API prerequisites confirmed from official guide
+- Account OAuth is only the first stage. Hyundai's guide requires a separate third-party personal-data sharing consent step before data API responses are enabled.
+- The developer console distinguishes Account API Redirect URL from Data API Redirect URL and a Data API Callback URL. The current Worker implements only the Account API OAuth callback; it does not yet implement the data-consent redirect/callback.
+- After data consent, the official guide says to call the vehicle list API and use the returned `carId` for vehicle-data requests.
+- Official Hyundai guide example uses `GET https://dev.kr-ccapi.hyundai.com/api/v1/car/profile/carlist` and `GET https://dev.kr-ccapi.hyundai.com/api/v1/car/status/{carId}/dte`.
+- Official Hyundai specification lists odometer at `GET https://dev.kr-ccapi.hyundai.com/api/v1/car/status/{carId}/odometer`; odometer and DTE are updated based on vehicle ignition-off and must not be represented as live real-time values.
+- Location APIs are excluded from the first data scope. Hyundai's commercial guide states that use of vehicle location data requires location-based service operator status and related legal duties. Do not request or store vehicle location data until legal eligibility and consent are independently verified.
+- Do not ingest raw Hyundai personal/vehicle data into AUREN's persistent knowledge base until retention, purpose limitation, deletion and consent terms are confirmed for the actual development project. Until then, store only minimum operational metadata and non-reversible integrity evidence where permitted.
+
+Sources:
+- https://developers.hyundai.com/web/v1/hyundai/guide_api
+- https://developers.hyundai.com/web/v1/hyundai/guide_console
+- https://developers.hyundai.com/web/v1/hyundai/specification/data/carprofile_carlist
+- https://developers.hyundai.com/web/v1/hyundai/specification/data/status_odometer
+- https://developers.hyundai.com/web/v1/hyundai/guide_launch
+- https://developers.hyundai.com/web/v1/hyundai/terms_of_use
