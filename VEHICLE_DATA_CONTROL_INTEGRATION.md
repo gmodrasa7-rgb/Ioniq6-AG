@@ -186,3 +186,97 @@ Official evidence:
 - Privacy policy and same-project member data sharing: https://developers.hyundai.com/web/v1/hyundai/privacy_policy
 
 State after this observation: vehicle found = YES (owner-provided evidence); activation = NO; live data collection = NOT RUN.
+
+
+## 13. Console authorization and vehicle activation update (2026-12-03)
+
+Supersedes the earlier pending-activation state in Section 12.
+
+Owner-provided API Management screenshot shows all 19 listed API operations in the project as "승인" (approved), including:
+- Account API: login authorization request, user token issue/refresh/delete, user profile.
+- Personal-data provision: consent request and withdrawal request.
+- Vehicle data: vehicle list, connected-service subscription/free-period lookup.
+- Vehicle status: driving range, odometer, EV charging status, EV battery remaining range/level.
+- Warning status: fuel, tire pressure, lamp wire, smart-key battery, washer fluid, brake-oil and engine-oil warning indicators.
+- Service: data-query-unavailable status notification.
+
+This is project API permission approval, not proof that the user OAuth flow, vehicle access authorization, third-party data consent, or live API calls have completed.
+
+Owner subsequently stated that the Ioniq 6 activation was completed. Therefore:
+- Vehicle listed in console: CONFIRMED by owner-provided screenshot.
+- Vehicle activation: OWNER-REPORTED COMPLETE; current active indicator not independently re-read.
+- API permissions: 19 entries shown as approved in owner-provided screenshot.
+- OAuth / vehicle access consent: NOT CONFIRMED.
+- Third-party data-provision consent: NOT CONFIRMED.
+- carId retrieval: NOT RUN.
+- First live data API request: NOT RUN.
+
+## 14. Verified OAuth and first-read sequence
+
+Official Hyundai Developers guide confirms this order:
+1. Register a real Redirect URL in Console > Project Settings for Account API.
+2. Start Hyundai integrated-account OAuth authorization at the documented authorize endpoint, passing Client ID, the exact registered Redirect URI, response_type=code and a cryptographically random state.
+3. User signs in with the Hyundai integrated account that is the CCS/Bluelink contract holder and explicitly grants access to the activated vehicle.
+4. Receive the authorization code at the exact Redirect URI and validate state before exchanging it.
+5. Exchange the authorization code at the documented token endpoint using the project's Client ID and Client Secret over HTTPS; store access and refresh tokens only in a private secret store.
+6. Use the access token to initiate Hyundai's third-party personal-data provision consent flow. Register the Data API Redirect URL and handle the returned user identifier/state.
+7. Call the vehicle-list endpoint and obtain carId. Do not infer carId from VIN or console display.
+8. Call one read-only data endpoint, initially DTE or odometer. Verify HTTP status, Hyundai error code, returned vehicle, units, provider timestamp and retrieval timestamp.
+
+Official guide:
+- https://developers.hyundai.com/web/v1/hyundai/guide_api
+- https://developers.hyundai.com/web/v1/hyundai/guide_console
+- https://developers.hyundai.com/web/v1/hyundai/specification/data/carprofile_carlist
+- https://developers.hyundai.com/web/v1/hyundai/specification/data/status_odometer
+
+The official guide's examples use the production OAuth host prd.kr-ccapi.hyundai.com and show a dev.kr-ccapi.hyundai.com data endpoint. Follow the environment and host specified by the current console/project documentation; do not mix production credentials with development endpoints without Hyundai's explicit instruction.
+
+## 15. Error handling and falsification checks
+
+The official vehicle-list specification documents these relevant error codes:
+- 4011 / 4012: authorization header or session invalid.
+- 4014: service terms not registered; contact developers@hyundai.com.
+- 4016: unauthorized client / service authentication problem.
+- 4043: CCS-unregistered user.
+- 4045: no data; can reflect long period without driving or telematics upload failure.
+- 4046: no registered vehicles.
+- 4120: prerequisite API operation not performed.
+- 5005: no third-party data-provision agreement.
+- 5006: API permission missing.
+- 5031: remote control unavailable due to vehicle state.
+- 5032: vehicle/service does not support data retrieval.
+- 5041: gateway timeout.
+
+Never treat 4045 as proof of a broken integration without checking vehicle activity and telematics state. Never retry 401/consent errors blindly. Preserve errCode, errMsg, errId and msgId (redacted where needed) for support diagnostics.
+
+## 16. Immediate blocker and safe implementation boundary
+
+The API Management screenshot resolves the project permission question: all 19 visible operations are approved. The owner's activation statement resolves activation as owner-reported complete. The remaining blockers are the real OAuth callback configuration, account/vehicle authorization, third-party consent, carId acquisition and an executable private callback service.
+
+No real callback URL, project Client ID, Client Secret, token, authorization code or carId was supplied to this assistant. No Hyundai request was made and no live vehicle data was retrieved. Do not fabricate a callback URL or ask the owner to paste secrets into chat.
+
+The next required console inspection is Project Settings:
+- Is Account API Redirect URL configured?
+- Is Data API Redirect URL configured?
+- Is Data API Callback URL configured?
+- Does the console show Client ID issued?
+
+Only share the field labels and whether each is configured; redact all IDs/secrets. If the URLs are blank, first deploy a private HTTPS callback service (or use a secure owner-controlled local tunnel for a temporary test) and register its exact URL. A callback URL must be a real reachable endpoint, not a placeholder. Keep the first integration read-only and use a narrow endpoint allowlist.
+
+## 17. Current evidence state
+
+| Gate | State |
+|---|---|
+| Ioniq 6 listed in console | CONFIRMED by owner screenshot |
+| Vehicle activation | OWNER-REPORTED COMPLETE |
+| 19 API permissions | CONFIRMED by owner screenshot |
+| Redirect/callback endpoint | UNKNOWN |
+| OAuth and vehicle access authorization | NOT RUN |
+| Third-party data consent | NOT RUN |
+| carId retrieval | NOT RUN |
+| First live DTE/odometer request | NOT RUN |
+| AUREN connector | NOT IMPLEMENTED |
+| ChatGPT live bridge | NOT CONFIGURED |
+| Developer remote-command API | NOT ESTABLISHED; data permissions do not imply command permission |
+
+No credentials, VIN or carId are stored in this document.
