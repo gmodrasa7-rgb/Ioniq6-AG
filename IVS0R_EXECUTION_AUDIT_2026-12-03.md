@@ -216,3 +216,36 @@ GPT is **not a direct vehicle controller** in the current setup. It can act as a
 - Hyundai API actuation endpoint absence: NOT_PROVEN as universal absence; only no authorized actuation endpoint found in the reviewed documentation. Treat direct control as unsupported until Hyundai provides explicit official documentation.
 - User's trim, RSPS equipment, Korean Bluelink service entitlement and actual vehicle API access: NOT_RUN / UNKNOWN.
 - GPT direct vehicle control: NOT_AVAILABLE in current integration.
+
+
+## 12. Owner confirmation and Ioniq 6 Korean manual alignment (2026-12-03)
+
+User explicitly confirmed that the previously asked vehicle equipment / connected-service / remote-parking capabilities are all present ("다잇어"). Treat the vehicle as equipped for architecture planning; do not ask again for trim or package confirmation. This is user-provided configuration context, not independent physical inspection.
+
+Official Korean Hyundai owner manual page for CE1 (2024 Ioniq 6 generation) documents remote forward/backward operation using the smart key:
+- infotainment consent must be accepted and infotainment system operating normally;
+- user exits with smart key and closes all doors/trunk;
+- holding forward/backward button causes RSPS to control steering, gear and speed;
+- releasing the button stops and pauses the function;
+- remote operation completion selects P and engages EPB;
+- all smart keys must be outside the vehicle; operation is within approximately 4 m;
+- remote reverse aligns steering and then moves straight; remote forward behavior depends on whether vehicle is off/on and surrounding environment.
+Source: https://ownersmanual.hyundai.com/full_webhelp/CE1/2024/ko_KR/idc25ea14ed1f.html
+
+Hyundai Developers official API documentation identifies vehicle specification, driving, mileage, vehicle status and location APIs; account OAuth and third-party personal-data sharing consent are required. The official documented data API is not evidence of arbitrary actuator control.
+Sources:
+- https://developers.hyundai.com/web/v1/hyundai/data_api
+- https://developers.hyundai.com/web/v1/hyundai/guide_api
+- https://developers.hyundai.com/web/v1/hyundai/faqs
+
+Bluelink owner-manual feature listing includes remote climate, remote door lock/unlock, parking location, destination transfer and vehicle condition. Actual command availability is app/account/vehicle entitlement-dependent.
+Source: https://ownersmanual.hyundai.com/ivi/PREM_GEN5/AVNT/FE/KOR/English/bluelink002.html
+
+### Updated execution plan
+1. Treat all user-confirmed Ioniq 6 equipment as present for design; no repeat questions about trim/RSPA/Bluelink.
+2. Build a read-only Hyundai vehicle data connector design with OAuth authorization-code flow, server-side token custody, consent state, scope allowlist, audit log, rate limit, stale-data timestamps and revocation.
+3. Keep the connector disabled until an approved secure backend and project credentials exist; never store client secret/refresh token in PWA or GitHub.
+4. Build a separate Bluelink action catalog for official app-mediated actions; no unofficial API scraping or token replay.
+5. Add a supervised RSPA mission workflow: GPT creates a checklist and interprets user-provided observations; human physically inspects surroundings and operates the smart key; no automated key presses, relay, RF replay or unattended actuation.
+6. Do not equate openpilot camera/vehicle data access with supported Ioniq 6 actuation. Official comma CARS table still marks Ioniq 6 HDA II 2023-24 as ACC "Stock".
+7. Comma 4 and Chestnut remain absent; keep mock adapters only.
