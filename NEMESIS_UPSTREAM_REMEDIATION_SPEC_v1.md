@@ -159,3 +159,16 @@ Decision: HOLD installation. The correct next step is upstream patch review and 
 - NOT ESTABLISHED: arbitrary-app socket reachability on exact HU, exploitability, privilege escalation, silent destructive operation, successful malicious ZIP execution.
 - NOT RUN: host tests, sanitizers, Android instrumentation, exact-vehicle installation, recovery drill, firmware operation.
 - CHANGE MADE: this proposal document only; upstream xwtk/hmg_nemesis is unchanged.
+
+
+## 8. Recovery-path correction — no-PC emergency USB is not proven recovery
+
+The HMG-API #397 report documents a NEMESIS emergency-USB recovery route that does not require a PC, but explicitly says that the recovery stick had not worked on a car at the time of the report. It also says that if Android/zygote does not start, the emergency stick may not be mounted by Android's storage service; pre-enabled ADB or dealer service are described as dependable routes in that failure state. This is a maintainer issue report, not a validated recovery drill for the user's CEEV.KOR.S5W_M.V039.001.260902 unit.
+
+Decision:
+- A smartphone + OTG USB preparation route may be investigated as a no-PC logistics option, but it is NOT evidence that the installer or recovery package is valid for this vehicle.
+- Do not treat emergency USB as a safety net or permission to install.
+- Before installation, require an independently verified stock-recovery route for the exact head-unit build and a non-destructive confirmation that the required USB media is recognized.
+- If a future failure leaves Android down and ADB was not already enabled, do not improvise file replacement or firmware procedures; use Hyundai/dealer recovery.
+
+Source: https://github.com/Open-HMG/HMG-API/issues/397
