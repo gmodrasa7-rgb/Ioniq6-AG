@@ -249,3 +249,21 @@ Source: https://ownersmanual.hyundai.com/ivi/PREM_GEN5/AVNT/FE/KOR/English/bluel
 5. Add a supervised RSPA mission workflow: GPT creates a checklist and interprets user-provided observations; human physically inspects surroundings and operates the smart key; no automated key presses, relay, RF replay or unattended actuation.
 6. Do not equate openpilot camera/vehicle data access with supported Ioniq 6 actuation. Official comma CARS table still marks Ioniq 6 HDA II 2023-24 as ACC "Stock".
 7. Comma 4 and Chestnut remain absent; keep mock adapters only.
+
+
+## 13. Galaxy S20 Ultra digital-key capability boundary (2026-12-03)
+
+Official Hyundai/Genesis Digital Key 2 smartphone compatibility PDF lists Galaxy S20 Ultra SM-G988N as NFC-only, not NFC+UWB:
+https://www.genesis.com/content/dam/genesis-p2/kr/assets/members/digital-services/genesis-digital-key/documents/Digital-key2-Compatible-Smartphone-List-EN_240131.pdf
+
+Hyundai's 2023/2024 Ioniq 6 Korean manual describes RSPA remote forward/backward operation through the smart key:
+https://ownersmanual.hyundai.com/full_webhelp/CE1/2024/ko_KR/idc25ea14ed1f.html
+
+Later Hyundai manuals describe digital-key remote RSPA operation specifically for UWB-compatible vehicles and smartphones:
+https://ownersmanual.hyundai.com/full_webhelp/NH2/2026/ko_KR/ida23e5f7bd1e.html
+
+Decision:
+- Galaxy S20 Ultra can be considered a candidate for NFC-touch Digital Key 2, subject to Korean vehicle trim/software and Hyundai registration eligibility.
+- Do NOT assume S20 Ultra supports UWB proximity Digital Key functions or phone-based remote RSPA.
+- Use the physical smart key for documented RSPA remote movement unless Hyundai explicitly confirms another supported path for this exact vehicle/device pair.
+- S20 Ultra remains suitable as the camera/GPS/audio field node independently of Digital Key.
