@@ -80,3 +80,49 @@ Use these projects as research and development inputs, not as an installation in
 - Physical Korean Ioniq 6 validation: NOT VERIFIED.
 - Safe NEMESIS + HMG-API combined installation: NOT APPROVED; upstream separation and boot failure history make blind co-installation unacceptable.
 - Vehicle-side change: NOT PERFORMED.
+
+
+## 2026-12-03 upstream re-audit — critical corrections
+
+This addendum supersedes any earlier implication that a hook map or a passing offline suite is enough to install.
+
+### HMG-API current release and separation
+
+- The latest stable HMG-API release found is 1.1.0 (2026-11-28), built from rc.10. It is explicitly the last release checked with NEMESIS; later HMG-API releases will not be checked against NEMESIS, and NEMESIS releases after 1.17.1 were not checked with it.
+- The HMG-API maintainers' 2.0 checklist (opened 2026-12-01) says HMG-API 2.0 is the release that removes the NEMESIS dependency. Its release gate includes a tested, non-Android recovery path and tested guided migration. The checklist is still open/incomplete; do not treat 2.0 or its migration/recovery path as released.
+- PR #464 (opened 2026-12-01) adds installer map-check and Car Report generation for unverified maps. It targets release/2.0, remains open, and its test evidence is off-car only. A test build is not a production release or a recommendation to install on this owner's vehicle.
+- A test build named test-install-map-check-1 was published as a test build only, not a release; the PR later states a newer test build would follow. Do not install test builds merely to generate a report.
+
+### Exact Korean Ioniq 6 map and stock-binary boundary
+
+- Current upstream hook-point catalogue: Hyundai Ioniq 6 KOR 260902 = 335/393 points, status "mapped on cars by HMG-API's own mapper", not "checked on a car".
+- The older CHANGELOG's 333/351 figure is the map when first created from a 1.0.2 Car Report. The current 335/393 figure is the newer catalogue count. These are different catalogue generations, not evidence of two different cars.
+- Current install/common/stock.txt explicitly says KMC and ECOHMC KOR 260902 were checked for stock app_process, but HMC KOR 260902 and ECOKMC KOR 260902 were not checked. The installer must refuse an unrecognised app_process without changing anything; never bypass this gate.
+- The owner-supplied string CEEV.KOR.S5W_M.V039.001.260902 identifies the model/region/software family, but does not by itself prove whether the vehicle's installed system image matches a stock.txt-accepted binary. The actual Car Report and installer result are required. No owner-side binary hash has been obtained.
+- HMG-API 2.0 checklist records a further protection rule: an unverified map may run only where the stock files match; a failed on-car verify-map must disable it. PR #464's described behavior remains under review and off-car testing at the time checked.
+
+### NEMESIS current release
+
+- GitHub Releases lists NEMESIS 1.17.2 as Latest (2026-11-28). The 1.17.3 section in the main README is a changelog section, not proof that 1.17.3 is a published release.
+- NEMESIS 1.17.2 improves LivePatch handling of app_process and emergency USB behavior, but does not resolve the upstream project governance/ownership conflict or establish compatibility with this Korean Ioniq 6.
+- NEMESIS 1.17+ and HMG-API 1.1.0 are not a recommended new combined installation path: HMG-API 1.1.0 is the last release checked with NEMESIS; maintainers are preparing a standalone 2.0 path.
+
+### Updated decision and executable next step
+
+Decision: NO INSTALL / NO UPDATE / NO UNINSTALL / NO FORCE on this car at present.
+
+Safe next step is evidence collection without changing the vehicle:
+1. Owner confirms the exact product code and firmware from the head unit's System Information screen (photo may be redacted for VIN/account/serial).
+2. Wait for HMG-API 2.0 stable release and the maintainers' documented standalone recovery path, or obtain a maintainer-confirmed procedure for this exact Korean Ioniq 6 build.
+3. Require a published on-car report for the exact CEEV.KOR.S5W_M.V039.001.260902 image, including stock-file identity, app_process identity, map verification, and boot/recovery result.
+4. Require official release assets/checksums, reviewed code, green required CI, and a demonstrated non-Android recovery method before considering installation.
+5. If a future installer refuses an unknown app_process or map, stop and submit only a redacted Car Report to upstream after the owner explicitly approves external disclosure. Never force through.
+
+### Current status (re-audited)
+
+- NEMESIS platform prerequisite match: plausible (S5W_M and recent firmware), not vehicle-validated.
+- HMG-API hook map: present, 335/393, mapper-derived, not checked on a Korean Ioniq 6.
+- app_process stock image match: unknown for this vehicle; upstream explicitly lists HMC KOR 260902 and ECOKMC KOR 260902 as not checked.
+- HMG-API standalone 2.0 and tested recovery: not released/verified in the reviewed checklist.
+- Vehicle install, Car Report, physical test, and recovery test: not performed.
+- ChatGPT live bridge: separate project; still blocked by owner Hyundai project/OAuth, backend deployment, and account/client eligibility.
