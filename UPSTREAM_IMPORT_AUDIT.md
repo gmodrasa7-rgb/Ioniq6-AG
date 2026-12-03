@@ -328,6 +328,48 @@ The offline integration workflow for the new release-pinned snapshot was still r
 - HMG-API hook catalogue: https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
 - Wireless confirmed cars: https://github.com/Open-HMG/hmgapi-wireless-cp-aa#confirmed-cars
 
+
+## Evidence correction and permanent drift controls (2026-12-03)
+
+### Later exact-vehicle report located
+The prior audit wording "the later 393/393 JSON is not attached" was too broad and is corrected here:
+- Issue #310 contains the original 1.0.2 report: 338 found / 5 not found.
+- The same exact product `CEEV.KOR.0000.V039.001.260902` has a later HMG-API 1.1.0-rc.8 report in issue #374: 393 points found / 0 not found; map status `probed (hooks on)`.
+- The JSON attachment is publicly linked from issue #374, but the bot directed it to the canonical per-build tracker #310. The current catalogue still labels the map "mapped on cars by HMG-API's own mapper", 335/393. The report and catalogue are therefore not yet reconciled in the public evidence. 393/393 means the rc.8 report found all then-current points; it does not itself certify maintainer-reviewed map signatures, prove current catalogue status, establish app_process allowlist eligibility, or prove Wireless dependencies.
+- Issue #310 maintainer comment says the 18 stock files match the Korean Ioniq 6 map and asks for a 1.1.0-rc.5-or-later report to check the map on the car. The rc.8 report was later generated; its JSON should be consumed by the maintainer from #374 or reattached to #310.
+
+### Latest upstream status rechecked
+- Latest published HMG-API release remains 1.1.0 (2026-11-28). A separate test-only build `test-install-map-check-1` was published 2026-12-01 for PR #464; it is explicitly not a release and is intended only for contributors testing it.
+- PR #464 proposes read-only install-time map checking and a Car Report for unverified maps, without bypassing the stock `app_process` gate. Its own tests are off-car only; the USB install duration, tile visibility and first-launch behavior remain untested on a car. It targets `release/2.0`, not 1.1.x.
+- Latest releases checked: NEMESIS v1.17.2 (2026-11-28), HMG-API v1.1.0 (2026-11-28), Wireless CP/AA v2.2.0 (2026-11-28), HMG-API ADB v1.0.1 (2026-11-28).
+- ADB was advanced to its published v1.0.1 commit `d10daa67b65400ce26283b8b49a65d836581452c`. The other three main pins remain at their exact release commits. ADB daemon and NEMESIS shortcut extensions have no latest GitHub Release, so their pinned commits remain unchanged.
+
+### Persistent prevention added
+- Added `.github/workflows/upstream-release-drift.yml`: weekly Monday check of latest published releases for NEMESIS, HMG-API, Wireless CP/AA and HMG-API ADB against `IMPORT_AUDIT/UPSTREAM_COMMITS.tsv`.
+- The monitor opens or comments on one deduplicated GitHub issue when a release tag advances. It deliberately does NOT auto-import, auto-update pins, build a vehicle package, or install anything. Human review of diffs, license, compatibility and tests is required.
+- Updated the ADB source pin to its published v1.0.1 release. A new import is requested so vendor tree, checksums, symlink inventory and source commit ledger match this release.
+- The weekly monitor is a drift detector, not proof of vehicle compatibility. It cannot close the vehicle-specific blockers below.
+
+### Upstream maintainer follow-up
+A comment was prepared to ask maintainers to reconcile #374's 393/0 report with #310's map status, confirm actual hook gaps, and verify the exact Korean HMC/CEEV app_process hash. The GitHub integration rejected posting to the upstream issue with HTTP 403 (resource not accessible by integration); no upstream comment was posted.
+
+### Remaining vehicle-only conditions (not solvable from public repository data)
+1. The actual stock `app_process` bytes/hash from this unit are not exposed in the report summary and cannot be inferred from the shared MD5 used by other builds.
+2. HMG-API `stock.txt` still lists HMC KOR 260902 as not checked. Do not force installation.
+3. Current hook catalogue still lists Wi-Fi AP/network-management points missing for Korean Ioniq 6. The rc.8 393/0 report needs maintainer-level reconciliation before treating the map as verified.
+4. Wireless 2.2.0 still has no `CEEV.KOR 260902` entry. Do not locally add it: the missing dependencies and firmware-specific behavior are not proven.
+5. PR #464 test build is not a production fix and is not on-car validated for this vehicle.
+6. No vehicle-side install, flash, root, or system-file modification was performed.
+
+### Primary records
+- #310 canonical build tracker: https://github.com/Open-HMG/HMG-API/issues/310
+- #374 later 393/0 report: https://github.com/Open-HMG/HMG-API/issues/374
+- #464 unverified-map install-check PR: https://github.com/Open-HMG/HMG-API/pull/464
+- HMG-API test-only build: https://github.com/Open-HMG/HMG-API/releases/tag/test-install-map-check-1
+- Current stock allowlist: https://github.com/Open-HMG/HMG-API/blob/main/install/common/stock.txt
+- Current hook catalogue: https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
+- Wireless compatibility list: https://github.com/Open-HMG/hmgapi-wireless-cp-aa#confirmed-cars
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
