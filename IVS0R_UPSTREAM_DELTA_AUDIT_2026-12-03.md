@@ -1,0 +1,187 @@
+# IVS-0R Upstream Delta Audit — Ioniq 6 Korea CEEV
+
+Audit date: 2026-12-03 (KST)  
+Repository base: `main` @ `6418eb75069451e2dd6989701f24f4fff5a16bd8`  
+Audit branch: `research/ivs0r-upstream-correction-20261203`  
+Vehicle profile: 2023 Hyundai Ioniq 6, Korea, owner-supplied `CEEV.KOR.S5W_M.V039.001.260902`; built-in camera fitment and exact HDA II trim are not independently established.  
+Scope: public upstream evidence, owner-supplied records already in this repository, and safe implementation decisions. No vehicle-side action or live API request was performed.
+
+## Executive decision
+
+**Do not install or update NEMESIS/HMG-API/Korea Projection on the physical vehicle as an exploratory combined stack.** This is not a claim that the projects cannot work together in every configuration. It reflects a documented HMG-API/NEMESIS startup-file ownership conflict, an incomplete HMG-API 2.0 migration/recovery path, and the lack of an exact-car end-to-end test for the proposed combination.
+
+**The Korean CEEV 260902 car is not wholly unsupported.** New evidence was found:
+- HMG-API issue #374 reports the exact CEEV.KOR 260902 product on HMG-API 1.1.0-rc.8, with the map probed, hooks on, and 393/393 points found. The issue was folded into #310; the maintainer requested the JSON report in the tracker.
+- HMG-API issue #310 contains an earlier 1.0.2 report (338 found, 5 not found); the maintainer said its 18 stock files matched the new CEEV KOR 260902 map.
+- Korea Projection's current README lists 2023 Ioniq 6 (CEEV) among supported vehicles. Its exact CEEV tracker #522 remains open and contains mixed reports, including wireless connection failures and HUD/TBT defects.
+
+This corrects the previous overly broad statement that the Korean Ioniq 6 had no physical HMG-API report. It does **not** prove the owner's current head-unit binary identity, complete stock-map verification, stable wireless projection, or a safe install/recovery path.
+
+## 1. Upstream release state
+
+### NEMESIS
+
+- Current latest stable release page reviewed: **1.17.2**.
+- The 1.17.3 heading in a README changelog is not evidence of a published 1.17.3 release.
+- 1.17.2 improves the LivePatch `app_process.real` write sequence and emergency USB handling. This is a software improvement, not proof of compatibility with this exact CEEV head unit.
+- Option 2 is a USB update-package path that avoids the Engineering Mode DSP OTA menu. It still requires exact package preparation, owner interaction with the installer, and compatible system state. It is not an automatic guarantee of root installation or rollback.
+
+Sources:
+- https://github.com/xwtk/hmg_nemesis/releases
+- https://github.com/xwtk/hmg_nemesis/blob/main/README.md
+
+### HMG-API
+
+- Latest stable release page reviewed: **1.1.0**, commit prefix `03e6f25`, released 2026-11-28.
+- HMG-API 1.1.0 explicitly says it is the last release checked with NEMESIS. It was tested with NEMESIS 1.17.1 on a car; NEMESIS releases after 1.17.1 have not been checked with this HMG-API release.
+- The maintainers announced separation on 2026-11-28. The reason is conflicting ownership of startup files, including `app_process` and `install-recovery.sh`; they reported real head units that failed to start Android after NEMESIS 1.17 / HMG-API interactions.
+- HMG-API 2.0 is **not released** in the release page reviewed. Issue #468 is an incomplete release checklist. Important unchecked work includes the guided migration, non-Android recovery tested on a car, standalone install path, install/uninstall serialization, map verification, and further boot/recovery tests.
+- The test build `test-install-map-check-1` is explicitly a test build, off-car only unless separately stated. It is not a stable release and must not be installed as a workaround.
+
+Sources:
+- https://github.com/Open-HMG/HMG-API/releases
+- https://github.com/Open-HMG/HMG-API/discussions/444
+- https://github.com/Open-HMG/HMG-API/issues/468
+- https://github.com/Open-HMG/HMG-API/issues/397
+
+### Korea Projection
+
+- Latest stable release page reviewed: **1.8.2**, tag `v1.8.2`, commit prefix `8ac5bee`, published 2026-11-30.
+- Release asset `korea-projection-1.8.2-usb.zip` published SHA-256: `b4202a56936e44a0d1f349ede55af5ac8f88c9f34b6ada4c4932d3569a0a1110`.
+- The release includes Korean wireless mode 2.4.11 and its own Korea-specific HMG-API wireless package. The release explicitly says to update HMG-API only and **not** update the wireless mode separately, because the Korea build is different.
+- Declared requirements: NEMESIS 1.17.2 or later and HMG-API 1.1.0 or later. The release's listed vehicle checks include Niro, K8, Sorento, Staria and Avante; those checks do not establish an exact CEEV Ioniq 6 regression pass.
+- README currently lists 2023 Ioniq 6 (CEEV) as confirmed for wireless Android Auto, but the dedicated CEEV tracker #522 remains open and contains mixed results. The tracker includes an owner report of no built-in Wi-Fi, a dongle test that did not initially bring up the AP, a later wireless CarPlay connection with intermittent disconnects, and HUD/TBT issues. Treat the README support label as feature/variant evidence, not a guarantee for every unit or phone.
+- Korea Projection 1.8.2's NEMESIS 1.17.2 + HMG-API 1.1.0 combination was reported working on a Niro, not demonstrated as a full stable stack on this exact CEEV Ioniq 6.
+
+Sources:
+- https://github.com/StopDragon/korea-projection/releases/tag/v1.8.2
+- https://github.com/StopDragon/korea-projection
+- https://github.com/StopDragon/korea-projection/issues/522
+
+## 2. Exact CEEV KOR evidence — correction to prior map status
+
+### HMG-API Car Reports
+
+- Issue #310: `CEEV.KOR.0000.V039.001.260902`, HMG-API 1.0.2, 338 found / 5 not found. Maintainer response: the 18 stock files in the report match the `hyundai/ceev/kor/260902` map; 1.1.0-rc.5 contained the newer map.
+- Issue #374: same exact product, HMG-API 1.1.0-rc.8, build `939484e`, status `probed (hooks on)`, 393 found / 0 not found. This issue was closed as a duplicate of #310; its JSON attachment was linked in a comment.
+- The current HMG-API hook-point catalogue's mapper-derived count (335/393) and a car report's probe result (393/393) are different evidence types. Do not collapse them. The report's `probed` state is not the same as a maintainer-marked stock-derived `verified` map.
+- The 393/393 report establishes that the 1.1.0-rc.8 probe found the 393 points on a CEEV KOR 260902 head unit. It does not establish the exact stock `app_process` hash for the owner's current car, nor validate every mod or wireless projection feature.
+- Upstream `install/common/stock.txt` still has product-variant-specific caveats. The supplied firmware string alone does not prove that the installed binary matches an accepted stock hash. Never bypass a refusal or force an unknown binary.
+
+Sources:
+- https://github.com/Open-HMG/HMG-API/issues/310
+- https://github.com/Open-HMG/HMG-API/issues/374
+- https://github.com/Open-HMG/HMG-API/blob/main/install/common/stock.txt
+- https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
+
+### Korea Projection CEEV reports
+
+- Dedicated tracker: https://github.com/StopDragon/korea-projection/issues/522
+- The tracker's reports show the CEEV 260902 family is recognized and can launch the package, but internal Wi-Fi availability and projection success vary. Some reports use an external USB Wi-Fi dongle.
+- A report with `pkgver 1.8.1` recorded wireless CarPlay as connected but frequently disconnecting; the maintainer attributed the observed disconnect to a weak Wi-Fi/dongle link and asked for a fresh report after 1.8.2.
+- A separate 1.8.2 CEEV report recorded wireless CarPlay connected but incomplete/stale HUD/cluster TBT. This is evidence of a working subset and a remaining defect, not a blanket success.
+- The owner's older CEEV report in this tracker records wired CarPlay/TBT via a Carlinkit-type dongle and no built-in Wi-Fi message. This does not prove the current state after later software updates.
+
+## 3. Harness and CAN-FD claim correction
+
+Current commaai/opendbc `opendbc/car/hyundai/values.py` maps:
+- Ioniq 6 2023-24 **without HDA II** → `hyundai_l`.
+- Ioniq 6 2023-24 **with HDA II** → `hyundai_p`.
+
+Therefore the proposed `HDA II = Hyundai K` mapping is not supported by current opendbc. Do not select a harness until the exact trim/HDA II status and physical connector are verified. Built-in camera fitment is not itself a harness selector in this opendbc entry.
+
+The `hmgapi-adbd` project is a key-checking ADB daemon replacement for Gen5W Android 4.4.2; it is not a CAN-FD bridge or USB CAN driver. Its README says it is not released and is for testing only.
+
+The existence of a Hyundai CAN-FD DBC, `gs_usb`, or a harness pinout does not prove that:
+- the Ioniq 6 head unit has a usable Linux/Android driver for a given USB CAN-FD adapter;
+- the selected port exposes the required bus;
+- a 100Hz command stream is accepted or safe;
+- MDPS, VCU or IEB commands are authorized.
+
+**Implementation boundary:** this repository will not add code that generates or transmits steering, propulsion or braking commands, nor a 100Hz CAN control daemon. A safe future telemetry experiment may use a physically transmit-disabled/passive observer on an isolated bench, with no vehicle actuation and no modification of safety-critical wiring. No hardware purchase is assumed.
+
+Sources:
+- https://github.com/commaai/opendbc/blob/master/opendbc/car/hyundai/values.py
+- https://github.com/Open-HMG/hmgapi-adbd
+- https://github.com/commaai/opendbc/blob/master/opendbc/dbc/generator/hyundai/hyundai_canfd.dbc
+
+## 4. Official Hyundai Developers path — implementation boundary
+
+Existing repository evidence records:
+- The owner reported the Ioniq 6 activation completed.
+- A supplied console screenshot showed 19 API operations approved.
+- OAuth vehicle access consent, third-party data consent, carId retrieval and the first live DTE/odometer request remain NOT RUN.
+- Account Redirect URL, Data API Redirect URL and Data API Callback URL are distinct and must be actual reachable HTTPS endpoints.
+- The project Client Secret was intentionally supplied in a screenshot for this task; the value is not reproduced or stored here. Do not repeat it in chat, logs or GitHub.
+
+Official Hyundai guide confirms:
+- OAuth authorize endpoint and token endpoint.
+- Exact registered Account Redirect URL matching.
+- Separate vehicle access authorization and third-party personal-data consent.
+- Vehicle list/carId followed by permitted data API calls.
+- The Korean DTE sample uses the `dev.kr-ccapi.hyundai.com` data host, while the OAuth sample uses the `prd.kr-ccapi.hyundai.com` host; follow the current Console environment rules and never mix credentials/environments casually.
+- The Hyundai guide reviewed describes the consent step but does not publish the Hyundai-specific consent request endpoint in the visible guide text. A similarly named endpoint found in the Genesis specification is Genesis-specific and must **not** be copied into Hyundai integration.
+- Hyundai's data API catalogue describes vehicle data, not a documented general third-party steering/braking/propulsion control API.
+
+Next engineering gate:
+1. Obtain the exact Hyundai-branded consent-request API specification from the project's API Management/specification page or Hyundai Developers support.
+2. Confirm the exact Account Redirect URL, Data API Redirect URL and Callback URL in Console.
+3. Implement the callback and consent flow only from that official Hyundai spec.
+4. Use a narrow read-only endpoint allowlist, beginning with DTE or odometer.
+5. Keep Client Secret and tokens in an owner-controlled secret store; redact VIN, carId, location and trip data.
+6. Implement consent withdrawal/callback handling and immediate deletion/stop-polling as required by Hyundai.
+7. Do not persist raw personal or location data until the project's applicable retention terms are confirmed.
+
+Sources:
+- https://developers.hyundai.com/web/v1/hyundai/guide_api
+- https://developers.hyundai.com/web/v1/hyundai/guide_console
+- https://developers.hyundai.com/web/v1/hyundai/data_api
+- https://developers.hyundai.com/web/v1/hyundai/privacy_policy
+- https://developers.hyundai.com/web/v1/genesis/specification/data (Genesis-only; explicitly not used as Hyundai endpoint)
+
+## 5. Corrected decision matrix
+
+| Component | Current evidence | Decision for this car |
+|---|---|---|
+| NEMESIS 1.17.2 | Latest stable reviewed; CEEV platform family plausible; exact install not proven | No install/update until independent recovery + exact binary gate |
+| HMG-API 1.1.0 | Latest stable; CEEV KOR 260902 has a 1.1.0-rc.8 393/393 probe report; 1.1.0 itself not re-tested on this exact car in the cited report | Do not install as a new exploratory stack |
+| HMG-API 2.0 | Incomplete checklist; no stable release or proven non-Android recovery | No test build on vehicle |
+| Korea Projection 1.8.2 | Latest stable; CEEV listed, mixed exact-car results, dongle dependency likely for this unit | Do not install until the HMG-API/NEMESIS stack is resolved; do not separately update its bundled Korea wireless mod |
+| opendbc harness | HDA II maps to P; without HDA II maps to L | Identification only; no purchase/connection until trim and connector verified |
+| CAN command daemon | No safe proof of interface or authority | Excluded; no steering/throttle/brake transmission |
+| Hyundai Developers API | Owner-reported project activation + 19 approved APIs; OAuth/consent/carId/live read not run | Preferred next implementation, read-only |
+| Galaxy S20 Ultra | Available user device; no Comma 4 or Chestnut | Use for owner-operated consent, USB preparation and passive data capture only where supported; no unsupported live vehicle-control claim |
+
+## 6. Concrete work completed in this audit
+
+- Rechecked current upstream release pages and the HMG-API 2.0 checklist.
+- Retrieved the exact HMG-API CEEV KOR 260902 issue tracker and the 393/393 rc.8 probe report.
+- Retrieved the Korea Projection 1.8.2 release details and exact CEEV issue tracker, including the mixed connection/TBT reports.
+- Rechecked current opendbc Ioniq 6 harness assignments.
+- Corrected the earlier overstatement that the Korean CEEV car had no physical HMG-API probe report.
+- Preserved the unresolved binary identity, recovery, wireless stability, OAuth consent endpoint and live data-call boundaries.
+- No vehicle settings, firmware, root state, wiring, account permissions, credentials or API state were changed.
+
+## 7. Falsification checklist / next evidence
+
+- [ ] Exact built-in camera and trim/HDA II status from vehicle specification; do not infer from firmware string.
+- [ ] Exact installed `app_process` identity/hash from a redacted Car Report, if a supported safe report path becomes available.
+- [ ] Determine whether the 393/393 rc.8 report JSON contains a verified stock-map state or only probe state; do not upgrade `probed` to `verified`.
+- [ ] Check whether Korea Projection 1.8.2 has a later CEEV report with stable AA and CarPlay after the earlier intermittent reports.
+- [ ] Obtain Hyundai's official Hyundai-specific third-party consent endpoint specification.
+- [ ] Configure real HTTPS redirect/callback endpoints and run OAuth only after the user stores secrets privately.
+- [ ] First live read-only DTE/odometer request, with redacted receipt and provider timestamp.
+- [ ] Run CI on this branch and preserve the exact workflow receipt before proposing a merge.
+
+## Evidence references
+
+- NEMESIS 1.17.2: https://github.com/xwtk/hmg_nemesis/releases
+- HMG-API 1.1.0 release: https://github.com/Open-HMG/HMG-API/releases
+- HMG-API separation: https://github.com/Open-HMG/HMG-API/discussions/444
+- HMG-API 2.0 checklist: https://github.com/Open-HMG/HMG-API/issues/468
+- HMG-API CEEV KOR tracker: https://github.com/Open-HMG/HMG-API/issues/310
+- HMG-API CEEV KOR 393/393 report: https://github.com/Open-HMG/HMG-API/issues/374
+- Korea Projection 1.8.2: https://github.com/StopDragon/korea-projection/releases/tag/v1.8.2
+- Korea Projection CEEV tracker: https://github.com/StopDragon/korea-projection/issues/522
+- opendbc Ioniq 6 harness mapping: https://github.com/commaai/opendbc/blob/master/opendbc/car/hyundai/values.py
+- Hyundai API guide: https://developers.hyundai.com/web/v1/hyundai/guide_api
