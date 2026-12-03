@@ -24,6 +24,7 @@ This Worker is a server-side OAuth bootstrap for Hyundai Developers. It does not
 
 ## Commands
 ```sh
+cd worker
 npm test
 npm run check
 npx wrangler d1 create i6-hyundai-bridge
