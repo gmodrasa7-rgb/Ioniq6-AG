@@ -126,3 +126,33 @@ Safe next step is evidence collection without changing the vehicle:
 - HMG-API standalone 2.0 and tested recovery: not released/verified in the reviewed checklist.
 - Vehicle install, Car Report, physical test, and recovery test: not performed.
 - ChatGPT live bridge: separate project; still blocked by owner Hyundai project/OAuth, backend deployment, and account/client eligibility.
+
+
+## Read-only HMG-API telemetry bridge — feasible design, not yet implemented
+
+Upstream mod documentation provides a native read interface:
+- A mod declares `"vehicle": {"read": [...]}`.
+- The mod or its service reads through `hmgapid vehicle <name>` or the Java client API.
+- Reads are shared and cached briefly; values are obtained through named methods mapped for each car.
+- Candidate values documented upstream include `gear.park`, `speed`, `moving`, `hv.soc`, `hv.health`, `hv.ready`, `charging`, `odometer`, `outside_temp`, `doors.closed`, and 12V battery status. Availability and correctness on this exact Korean Ioniq 6 are NOT established by the generic list.
+
+Proposed phases after a stable standalone HMG-API 2.0 and exact-car validation:
+1. Build a read-only mod with a minimal allowlist (initially gear/P state, speed, odometer, HV SOC/charging only if the map exposes them).
+2. Add timestamp, source, units, freshness, null/error reason, and per-field validation. Never silently reuse stale values.
+3. Keep the head-unit service local by default. If remote export is later needed, use a separate owner-controlled HTTPS bridge with pinned destination, TLS, narrow schema, rate limit, explicit opt-in, and no inbound command channel.
+4. ChatGPT receives only normalized, redacted data via a separately authorized MCP/dashboard route. No Hyundai credentials, tokens, VIN, exact location, or trip history are sent to the head unit mod or public repository.
+5. No write commands in the first release.
+
+Important limitation: upstream `docs/vehicle-commands.md` says its command set was built and fake-car guard-tested off-car, but none of those commands had been sent from HMG-API on a real car at the time of review. Do not enable remote climate, charge door, seat, steering-wheel, conditioning, ambient-light or guide-line commands from this project until each is independently reviewed and physically tested on this exact car.
+
+## Direct upstream evidence links
+
+- HMG-API hook map: https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
+- HMG-API stock app_process allowlist: https://github.com/Open-HMG/HMG-API/blob/main/install/common/stock.txt
+- HMG-API vehicle readings/mod interface: https://github.com/Open-HMG/HMG-API/blob/main/docs/mod-reference.md
+- HMG-API vehicle command review: https://github.com/Open-HMG/HMG-API/blob/main/docs/vehicle-commands.md
+- HMG-API 2.0 standalone/safety checklist: https://github.com/Open-HMG/HMG-API/issues/468
+- HMG-API unverified-map install/Car Report PR: https://github.com/Open-HMG/HMG-API/pull/464
+- HMG-API release 1.1.0: https://github.com/Open-HMG/HMG-API/releases/tag/v1.1.0
+- NEMESIS latest release 1.17.2: https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.2
+- HMG-API/NEMESIS separation announcement: https://github.com/Open-HMG/HMG-API/discussions/444
