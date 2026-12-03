@@ -1,0 +1,154 @@
+# IVS-0R Execution Audit — I6 Physical Agent
+Date: 2026-12-03
+Target: `I6_PHYSICAL_AGENT_SMARTPHONE_ONLY_v1.md`, `field-node/*`
+Repository: `gmodrasa7-rgb/Ioniq6-AG`
+Branch: `feature/hyundai-oauth-readonly-bridge-20261203`
+
+## 0. Audit result
+
+Decision: **MODIFY / HOLD runtime claims**.
+
+This audit applies the AUREN evidence discipline: recover canonical state; distinguish observation, source-backed fact, inference and unknown; independently test failure paths; preserve negative results; do not promote an untested design to a working system.
+
+The AUREN-9 default-branch README currently describes schema v3 and explicitly lists hosted synchronization, scheduled discovery, automatic GPT/NLI verification, MCP integration and autonomous claim promotion as unimplemented. A separate AUREN branch `feature/web-research-reliability-v1-20261203` has a README describing schema v7 and additional research-ledger/cache/evaluation features. These are branch-specific states, not proof that the default branch or a live synchronized database has those capabilities. Do not conflate them.
+
+## 1. Recovered baseline
+
+The I6 specification states:
+- Vehicle: Korean 2023 Ioniq 6; reported HU software `CEEV.KOR.S5W_M.V039.001.260902`.
+- Available physical node: one Galaxy S20 Ultra.
+- Comma 4 and Chestnut are not owned and are optional future adapters.
+- No vehicle-side code, CAN, ECU, head-unit or firmware changes are part of v1.
+- PWA source exists under `field-node/`; deployment and real-device tests are explicitly unverified.
+
+The PWA source currently uses IndexedDB for event/media blobs, localStorage for the current mission, user-triggered geolocation, file-picker media selection, MediaRecorder audio, JSON manifest export, and a service-worker shell cache.
+
+## 2. Independent code inspection — defects and limits
+
+### Confirmed from source
+1. The media picker accepted both camera capture and existing gallery files, but the event source was hard-coded as `phone_camera`. This overstated provenance.
+2. JSON export excluded media blobs. The user had to download each media file separately; the JSON manifest alone was not a complete evidence backup.
+3. Records did not contain a content-integrity digest.
+4. The app had no Hyundai OAuth, vehicle connector, GPT API, cloud backup, Comma connector or Chestnut connector.
+5. The current mission is stored in localStorage; observations are stored in IndexedDB. There is no atomic transaction spanning mission metadata and event creation.
+6. No schema migration or explicit export/import round-trip implementation was present in the inspected app.js.
+7. A fallback event ID uses timestamp plus Math.random when crypto.randomUUID is unavailable. This is a collision-resistance limitation, not a demonstrated exploit.
+8. The app does not implement a durable synchronization queue or retry/ack protocol. The service worker caches the app shell only.
+
+### Corrective patch committed
+Commit: `36cc1de5e06b5de1a2bde8be886ca6ba302c305f`
+File: `field-node/app.js`
+- Add SHA-256 digest for media blobs where Web Crypto is available.
+- Include `integrity_sha256` in the exported manifest and UI.
+- Rename media provenance to `phone_media_picker`, avoiding false assertion that every selected file was freshly captured by camera.
+- Version exported manifest as `i6-field-node.v1.1`.
+- If digest calculation is unavailable or fails, store null rather than inventing a digest.
+
+This is a source-level change only. It is not a successful runtime test.
+
+## 3. Evidence and external constraints
+
+### Hyundai Developers
+Official Hyundai guidance requires project registration, configured redirect URLs, Hyundai account authorization, vehicle selection/activation, access token acquisition and separate third-party data-sharing consent before data API access. The console says real-car development access is limited to a vehicle for which the user is the CCS/Bluelink contract holder and which is activated in the project. API availability and rate limits vary by project and endpoint. Therefore:
+- No client secret or refresh token may be embedded in browser JavaScript, PWA source, GitHub or a prompt.
+- No direct vehicle API call is claimed.
+- A server-side token broker is required for a production-grade integration; if a genuinely free and secure backend is unavailable, leave the connector disabled and use user-mediated official exports/observations.
+
+Primary references:
+- https://developers.hyundai.com/web/v1/hyundai/guide_api
+- https://developers.hyundai.com/web/v1/hyundai/guide_console
+- https://developers.hyundai.com/web/v1/hyundai/data_api
+- https://developers.hyundai.com/web/v1/hyundai/faqs
+
+### Android
+Android foreground service and while-in-use permission restrictions mean continuous background camera/microphone/location capture cannot be promised by a browser PWA. Keep capture user-initiated and foreground-first. A native Android service would require explicit foreground-service types and runtime permissions appropriate to the exact OS version.
+
+Primary references:
+- https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start
+- https://developer.android.com/about/versions/14/changes/fgs-types-required
+
+### Offline storage
+IndexedDB is an appropriate browser store for structured records and binary media, but local browser storage is not a durable backup. Export integrity, storage quota handling, backup restore and device-loss recovery must be tested. Service-worker caching alone does not provide evidence backup.
+
+Reference:
+- https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/offline
+
+## 4. Revised evidence protocol
+
+Each observation must preserve:
+- immutable event ID;
+- UTC capture timestamp;
+- mission ID;
+- source and payload type;
+- exact media provenance (camera capture vs file picker vs audio recorder);
+- location and accuracy, or explicit unavailable state;
+- media byte length and SHA-256 when supported;
+- consent and sharing scope;
+- integrity verification state;
+- export/import lineage.
+
+Never infer a camera capture from a file-picker event. Never infer vehicle telemetry from a phone sensor. Never infer live vehicle location from last-parked-location data. Never treat GPT descriptions as direct observations.
+
+## 5. Acceptance tests — not yet run on the phone
+
+| Test | Procedure | Pass condition |
+|---|---|---|
+| IVS-P01 | Airplane mode; create mission, note, photo | records persist after reload |
+| IVS-P02 | Deny GPS permission | event remains valid with location null and explicit failure |
+| IVS-P03 | Compare media SHA-256 before/after download | exact digest match |
+| IVS-P04 | Choose gallery image | source is phone_media_picker, not phone_camera |
+| IVS-P05 | Record and stop audio | blob saved; digest present when Web Crypto works |
+| IVS-P06 | Kill browser / reopen | committed records recover; interrupted capture is not marked complete |
+| IVS-P07 | Fill or simulate storage failure | prior records remain; new write failure is visible |
+| IVS-P08 | Export manifest and all media | manifest references every media event and digest; files match |
+| IVS-P09 | Remove location permission after first use | no fabricated coordinates; error is explicit |
+| IVS-P10 | Attempt any vehicle actuation path | no such path exists in v1 |
+| IVS-P11 | Search source bundle for OAuth secrets | no credentials present |
+| IVS-P12 | Inspect network requests | no media/vehicle data leaves device without an explicit sharing action |
+
+## 6. Current status
+
+- [x] Recover I6 design spec and actual PWA source from GitHub.
+- [x] Inspect current app.js, index.html and README.
+- [x] Identify provenance and integrity gaps.
+- [x] Commit source-level remediation.
+- [ ] Fetch-back verify corrective commit and blob SHA.
+- [ ] Run JavaScript syntax and static security checks in CI.
+- [ ] Deploy GitHub Pages.
+- [ ] Execute IVS-P01–P12 on Galaxy S20 Ultra.
+- [ ] Verify exact phone SKU / Android / One UI / security patch / battery state.
+- [ ] Verify Hyundai Developers project permissions and exact Ioniq 6 endpoint coverage.
+- [ ] Implement secure OAuth broker only after the permission and cost/security design is established.
+
+## 7. Decision ledger
+
+| ID | Decision | Rationale |
+|---|---|---|
+| IVS-D01 | KEEP smartphone-first design | available hardware; no extra purchase required |
+| IVS-D02 | MODIFY media provenance | prior label could misrepresent gallery media as camera capture |
+| IVS-D03 | MODIFY evidence integrity | add SHA-256 for selected media when browser crypto is available |
+| IVS-D04 | HOLD Hyundai integration | OAuth and consent not yet configured; no secrets in client |
+| IVS-D05 | HOLD GPT automation | no safe authenticated bidirectional channel exists in current PWA |
+| IVS-D06 | HOLD Comma/Chestnut adapters | hardware absent; design interfaces only |
+| IVS-D07 | REJECT GPT vehicle actuation | outside safe v1 boundary; no steering/braking/propulsion commands |
+
+## 8. Explicit unknowns and negative results
+- No Galaxy S20 Ultra runtime test has been performed.
+- No GitHub Pages deployment has been confirmed.
+- No Hyundai OAuth/token/API call has been executed.
+- No actual vehicle telemetry has been received.
+- No physical action has been executed by GPT.
+- No Comma 4 or Chestnut hardware is available.
+- SHA-256 support depends on a secure browser context with Web Crypto; a null digest must remain visibly unverified.
+- JSON manifest export still does not package media blobs into one archive; media must be downloaded separately. This is a known limitation retained rather than misrepresented as solved.
+
+## 9. Reproduction / verification commands
+After cloning the exact branch:
+```bash
+node --check field-node/app.js
+python -m unittest discover -s tests -v
+```
+Then deploy to HTTPS and execute IVS-P01–P12 on the physical phone. Preserve screenshots, browser console output, exported manifest, media files and digest comparisons as test artifacts.
+
+---
+This audit is not a certification of the vehicle, phone, PWA or Hyundai API. It is a source-grounded review and corrective record. Only checked boxes above represent completed work.
