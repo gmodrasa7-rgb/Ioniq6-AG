@@ -7,7 +7,9 @@ This Worker is a server-side OAuth bootstrap for Hyundai Developers. It does not
 - OAuth state is random, hashed in D1, bound to a Secure/HttpOnly/SameSite=Lax cookie, expires after 10 minutes and is consumed once.
 - Authorization-code exchange occurs server-side.
 - Access/refresh tokens are encrypted with AES-256-GCM before storage in D1.
-- Only a connection-status summary is returned to the browser. Token values are never returned.\n- Owner session is hashed in D1, expires after 30 days, and is required for status, refresh and local disconnect routes.\n- `POST /api/refresh` rotates the OAuth token bundle server-side when a refresh token is available.
+- Only a connection-status summary is returned to the browser. Token values are never returned.
+- Owner session is hashed in D1, expires after 30 days, and is required for status, refresh and local disconnect routes.
+- `POST /api/refresh` rotates the OAuth token bundle server-side when a refresh token is available.
 - `POST /api/disconnect` deletes locally stored tokens; it does not claim to revoke Hyundai consent. Revoke consent using Hyundai's official account flow.
 - No data API read endpoint is enabled yet. No actuator or remote-driving endpoint exists.
 
