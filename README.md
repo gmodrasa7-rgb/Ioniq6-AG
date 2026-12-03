@@ -38,4 +38,4 @@ See workflow logs and the import audit before relying on any result.
 
 ## Current head-unit research
 
-See [HEAD_UNIT_INTEGRATION_RESEARCH.md](HEAD_UNIT_INTEGRATION_RESEARCH.md) for the 2026-12-03 NEMESIS/HMG-API compatibility review, Korean Ioniq 6 firmware evidence, upstream separation warning, and physical-installation gates. This is research only; no vehicle-side installation is authorized or claimed.
+See [HEAD_UNIT_INTEGRATION_RESEARCH.md](HEAD_UNIT_INTEGRATION_RESEARCH.md) for the 2026-12-03 NEMESIS/HMG-API compatibility review and [VEHICLE_DATA_CONTROL_INTEGRATION.md](VEHICLE_DATA_CONTROL_INTEGRATION.md) for the official Hyundai Developers data path, AUREN integration, security model and remote-command boundary. These are research/design records; no live vehicle connection or vehicle-side command is claimed.
