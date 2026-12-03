@@ -383,6 +383,11 @@ A further audit found that the earlier offline-test workflow watched only `IMPOR
 - Import workflow now pins this exact release commit. The import run for request commit `57a215241bd83ab546ba5786bfab38332b35089e` is in progress.
 - The post-import test trigger has been repaired so the next vendor commit receives its own test run.
 
+
+### ADB release import result (2026-12-03)
+- Import workflow run `47001206008`: SUCCESS. `IMPORT_AUDIT/UPSTREAM_COMMITS.tsv` now records HMG-API ADB v1.0.1 commit `d10daa67b65400ce26283b8b49a65d836581452c`; the other five exact pins remain unchanged.
+- Post-import offline integration run `47001267260` checked out the imported tree and passed SDK download/checksum setup; its synthetic integration step was still running at the last status check. Its result is pending and must not be called passed yet.
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
