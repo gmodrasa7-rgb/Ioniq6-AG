@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the current upstream import audit from the checked-out vendor tree."""
-from pathlib import Path\nimport hashlib
+from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "IMPORT_AUDIT" / "UPSTREAM_COMMITS.tsv"
