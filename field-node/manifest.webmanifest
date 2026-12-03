@@ -1,0 +1,11 @@
+{
+  "name": "I6 Field Node",
+  "short_name": "I6 Field",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#111827",
+  "description": "아이오닉 6 현장 조사 로컬 기록 도구"
+}
