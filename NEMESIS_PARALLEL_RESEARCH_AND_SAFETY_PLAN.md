@@ -87,3 +87,92 @@ Freshly re-read upstream sources:
 - HMG-API separation / real Android boot failures: https://github.com/Open-HMG/HMG-API/discussions/444
 - Hyundai Developers OAuth + consent + vehicle list + DTE example: https://developers.hyundai.com/web/v1/hyundai/guide_api
 - Hyundai Developers console vehicle activation requirements: https://developers.hyundai.com/web/v1/hyundai/guide_console
+
+
+## 10. 2026-12-03 source-code audit — version and architecture correction
+
+This section supersedes stale version statements in sections 2, 7, 8, and 9 where they conflict. Earlier entries are retained as historical research records.
+
+### 10.1 Current upstream version
+
+- Current upstream README main branch exposes the 1.17.3 changelog. Earlier references to 1.17.2 as latest are stale.
+- 1.17.3 includes Porter DEX-porting fixes, constructor/invoke-direct target checks, improved matching of numeric-constant comments, a fix for older pre-LivePatch package uninstall hooks, and routing privileged CLI work through the root daemon when invoked from adb shell.
+- The exact latest release asset/tag should still be checked immediately before any installation; README changelog alone is not an immutable release artifact.
+
+### 10.2 Confirmed program architecture from source/docs
+
+- Manager: /system/app/NEMESIS.apk; UI for packages, services, settings, logs.
+- Native CLI: /system/xbin/nemesis; package/service/log/wipe/root operations.
+- Watchdog: started through /system/etc/install-recovery.sh and QuickBoot hook.
+- Service manager: manages registered package services.
+- USB Handler: locked package; reads NEMESIS.data from supported USB mount paths.
+- Privileged channel: /dev/nemesis.sock and /data/nemesis/root.sock; documentation states Manager and other UIDs can request root CLI operations while /system is nosuid.
+- Persistent data: /data/nemesis/ (package/service DB, logs, sockets, pidfiles); package trees under /data/nemesis/apps/.
+- LivePatch engine: porter.jar / porter.out under /data/nemesis/livepatch/engine/.
+
+### 10.3 LivePatch behavior and boundaries
+
+- LivePatch is present in NEMESIS 1.17+.
+- It keeps patched copies under /data and bind-mounts them over stock /system targets; removing a package unmounts its overlay so the stock file becomes visible again.
+- It supports file replacements/additions, property changes before zygote, exec-based patches, and DEX patches.
+- It checks stock inputs and expected outputs at boot; mismatch or damaged output prevents that target from being patched and queues repair.
+- Multiple packages can form patch chains; conflicting method/property changes are refused.
+- Safe mode is implemented by wrapping /system/bin/app_process. After repeated Android startup failures it can run stock instead.
+- Important boundary: package hooks and legacy packages can still directly write /system. LivePatch rollback is not a universal undo for arbitrary root scripts or persistent settings changed outside LivePatch.
+
+### 10.4 Porter 1.17.3 regression findings
+
+- Upstream issue #142 demonstrated a silent bad DEX port in a synthetic test: an override could refer ambiguously to a target-only class, be translated to a different class, and call a constructor absent from the target; RefCheck reported no differing references.
+- 1.17.3 changelog states constructor and invoke-direct calls are now checked on the target, and the related Porter unit test suite was added.
+- This is a targeted fix, not proof that every possible DEX semantic error is impossible. Treat a successful port as a static compatibility result, not real-car functional validation.
+
+### 10.5 Korean Ioniq 6 install evidence
+
+- Exact vehicle software string remains CEEV.KOR.S5W_M.V039.001.260902.
+- NEMESIS issue #82 is explicitly titled "When will NEMESIS support the ioniq 6?" and contains this exact software string. It is a support request, not a successful installation report.
+- NEMESIS USB Option 2 documentation describes a stock extractor path that expects new_system_package_*.tar archives. Its development target is Gen5W/TCC803x, Android 4.4.2, with firmware family 260507 exercised in development.
+- NEMESIS issue #83 documents a Korean CN7NPE 260902 unit whose official updater expects a .ver manifest plus G5W_*.enc containers; the Option 2 loose TAR bundle was not recognized. The maintainer said the Option 2 package issue was fixed, but the posted report does not establish support for the different .ver + .enc lineage.
+- This is a strong reason not to infer support for the CEEV Korean Ioniq 6 merely from S5W_M and 260902. Exact CEEV update-agent/package-format compatibility remains INDETERMINATE.
+- Option 1 requires Engineering Mode > USB Copy > Update DSP > Update OTA. The existence of an Update OTA menu alone does not prove the car's OTA path will execute the package.
+
+### 10.6 Safety and coexistence
+
+- NEMESIS 1.17+ uses /system/bin/app_process for LivePatch. Its compatibility script checks for a modified app_process and HMG-API versions.
+- Upstream compatibility code requires HMG-API >= 1.1.0-rc.10 in cases where HMG-API is present; older/unknown versions are refused. This is not a blanket recommendation to install both.
+- Keep HMG-API uninstalled on this vehicle while NEMESIS compatibility is being researched. Do not manually replace app_process or uninstall an older HMG-API under an already-installed NEMESIS.
+- Emergency USB support is a recovery aid, not proof of recovery from every boot failure or corruption.
+- Do not execute undocumented OTA Test toggles, force version numbers, craft manifests, alter signed update metadata, downgrade, or use another vehicle's firmware payload.
+
+### 10.7 Revised IVS-0R decision
+
+| Gate | Status | Reason |
+|---|---|---|
+| General S5W_M prerequisite | PASS | Vehicle SW string contains S5W_M |
+| General firmware threshold | PASS | 260902 is later than 250818 |
+| Exact CEEV KOR 260902 install success | INDETERMINATE | Issue #82 is a support request, no successful exact-build receipt |
+| Option 1 execution on this vehicle | NOT VERIFIED | Requires actual Update DSP/Update OTA path |
+| Option 2 package lineage compatibility | INDETERMINATE | TAR extractor format vs possible .ver/.enc updater lineage not proven |
+| NEMESIS 1.17.3 source-level architecture | REVIEWED | README, LivePatch, CLI docs, compat.sh, install-recovery.sh, migrate.sh |
+| Porter 1.17.3 fix | SOURCE-CLAIM CONFIRMED | Changelog + issue #142; no target vehicle execution |
+| Safe rollback on this exact HU | NOT VERIFIED | No recovery drill or stock firmware recovery evidence |
+| NEMESIS + HMG-API co-install | HOLD / AVOID | Shared app_process ownership and compatibility checks |
+
+### 10.8 Next evidence required
+
+1. Non-identifying photo of the car's Engineering Mode USB Copy menu, showing whether Update DSP exists; do not share VIN or account identifiers.
+2. If available, official Hyundai update package metadata for this exact model/market/build, with serial/VIN/account details removed. Do not modify or repack it.
+3. An exact CEEV.KOR.S5W_M.V039.001.260902 successful NEMESIS install report including NEMESIS version and post-install verification, preferably maintainer-confirmed.
+4. A verified stock recovery route for this exact head-unit family before any installation.
+5. Package-by-package compatibility receipts; Porter success alone is insufficient.
+
+### 10.9 Sources
+
+- NEMESIS upstream README: https://github.com/xwtk/hmg_nemesis
+- LivePatch spec: https://github.com/xwtk/hmg_nemesis/blob/main/09-LivePatch.md
+- Debugging/CLI interface: https://github.com/xwtk/hmg_nemesis/blob/main/03-Debugging-Execution-Interface.md
+- USB package path: https://github.com/xwtk/hmg_nemesis/blob/main/02-USB-Update-Package.md
+- Compatibility script: https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/boot/compat.sh
+- Exact Ioniq 6 support request #82: https://github.com/xwtk/hmg_nemesis/issues/82
+- Korean 260902 updater-format report #83: https://github.com/xwtk/hmg_nemesis/issues/83
+- Porter regression #142: https://github.com/xwtk/hmg_nemesis/issues/142
+- Ioniq 6 USA CarPlay touch issue #130: https://github.com/xwtk/hmg_nemesis/issues/130
