@@ -251,3 +251,80 @@ Current JMK-labs/jmk-gen5w README and user docs identify a domestic Ioniq 6 in t
 - INFERENCE: selected JMK features are promising on this domestic Ioniq 6, but exact firmware/build and installed package receipts still matter.
 - NOT ESTABLISHED: successful NEMESIS installation on this exact unit, Wi-Fi dongle function on this exact HU, exact feature operation for every café-listed package, phone-only initial installation, stock recovery.
 - NOT RUN: no vehicle installation, USB test, Wi-Fi dongle test, driving test or package execution.
+
+
+## 10. Reverse-engineering findings — concrete wireless and zygote failure mechanisms (2026-12-03)
+
+This section supersedes the earlier assumption that the main bottleneck was simply an incomplete CEEV hook map. The HMG-API source tree's maintainer engineering notes and changelog document several independent, concrete failure mechanisms. These are source/documentation findings; they are not yet reproduced on the owner's Korean Ioniq 6.
+
+### 10.1 Wireless projection is a multi-stage path, not a dongle toggle
+
+Observed in Open-HMG/HMG-API:
+1. Korean Gen5W builds have the Wi-Fi chip, driver and hostapd, but some Korean builds lack the stock `wifihotspot` feature file / enabled feature switch. HMG-API's feature-flag path can supply the feature file or enable the commented stock feature line when a mod requests hotspot support. This means hardware presence alone does not prove that the stock projection AP is enabled.
+2. HMG-API's `ProjectionAp.java` hooks `NetworkManagementService.startAccessPoint`. The documented defect was that the projection AP could inherit the owner's hotspot SSID/key/channel, so the phone did not discover or join the expected projection network. The hook supplies a projection-specific configuration copy without overwriting saved hotspot settings.
+3. HMG-API's `Network.java` compiles each mod's declared network requirements into a managed firewall/routing plan. `hmgapi net` reapplies rules after the stock firewall or Wi-Fi restart removes them. This is materially safer and more testable than a package independently issuing transient iptables commands.
+4. A documented Ioniq 6 CEEV case had a whitelist firewall where wlan0 allowed DNS, DHCP and Bonjour but projection ports were allowed only on wired ncm0. Discovery could therefore succeed while the projection session was dropped. The documented repair path was a declarative network request handled by the network keeper.
+5. A separate ADB-over-TCP defect can make a phone join the hotspot but fail to obtain an address: the engineering-mode ADB switch configures eth0 (192.168.0.123), while the stock hotspot is wlan0 (192.168.0.1/24), causing DHCP replies to leave the wrong interface. HMG-API's adb mod disables that switch while wireless projection is used.
+6. A USB device attachment can trigger the stock GPM wired-AA start path. The stock GalConnectionManager can remain in an "Already AA Starting/connecting" state and reject a subsequent wireless attempt until timeout or a head-unit restart. HMG-API documents a source patch that skips wired start for mass-storage-only/hub USB devices.
+
+Implication: diagnose these separately: (A) radio/feature power-up, (B) projection AP config, (C) DHCP/interface routing, (D) firewall policy, (E) GPM wired-session state, (F) Phone Projection service/session hooks. A Wi-Fi association screenshot alone cannot identify which stage failed.
+
+### 10.2 Korean CEEV 260902 map status — corrected evidence
+
+The HMG-API changelog currently says the Korean Ioniq 6 map `CEEV.KOR 260902` has 333 of 351 hook points from a 1.0.2 Car Report and is waiting for a check on a car. Do not conflate this with:
+- the separate US Ioniq 6 `CEEV.USA 260507` map, whose 351/351 verification is documented;
+- the US/Canada Ioniq 6 260903 maps, whose 351-point verification is documented;
+- a 393/393 raw Car Report discovery count, which is not the same denominator or acceptance test as the catalogue's 351 hook points.
+
+The changelog also lists Phone Projection service hooks (connect/disconnect/cancel, Bluetooth-originated connect, wireless connected/disconnected, AA/CarPlay connected address). These are directly relevant to tracing session establishment, but their presence in the hook catalogue does not prove every point is mapped or active on Korean 260902.
+
+### 10.3 NEMESIS ↔ HMG-API zygote ownership is a real file-chain problem
+
+Observed:
+- HMG-API has a native ARM `app_process` wrapper and a preload loader. Its wrapper retains a stock binary copy and arranges `LD_PRELOAD` for zygote; the loader interposes `JNI_CreateJavaVM` and loads the Dalvik hook runtime before `ZygoteInit.main`.
+- NEMESIS 1.17 LivePatch places a shell wrapper at `/system/bin/app_process` and executes `app_process.real`. Its watchdog can rewrite that wrapper on boot.
+- HMG-API's changelog records an actual failure sequence in which an older installer/uninstaller modified the wrong layer, lost the stock backup, and left the next boot without a working zygote. It now detects the NEMESIS wrapper and operates on `app_process.real`, preserving the NEMESIS script and stock copy.
+- HMG-API added `tools/zygote-orders.py`, a state/order simulator covering HMG-API install/update/uninstall, NEMESIS 1.17 install/uninstall, reboot, firmware update, factory reset and interrupted writes. This is an important reusable regression-testing pattern for any fork or replacement wrapper.
+- NEMESIS 1.17+ now has explicit compatibility checks for HMG-API older than 1.1.0-rc.10 / unknown versions and refuses incompatible combinations. Do not bypass these guards.
+
+Engineering conclusion: the correct improvement is not to stack another wrapper. Define one explicit owner/chain for `app_process`, model every install/update/uninstall/reboot ordering, and test crash/power-loss cut points. Preserve exact stock bytes and prove the final zygote chain resolves to a stock binary.
+
+### 10.4 Boot integration has a second overwrite boundary
+
+HMG-API engineering notes document that NEMESIS DSP OTA install/update writes `/system/etc/install-recovery.sh` as a complete replacement, which can remove HMG-API's boot block. HMG-API compensates with `hook-check.sh` and a short `hmgapid boot` invocation. The boot call must return immediately; a blocking boot hook delays NEMESIS watchdog startup and can leave its daemon unavailable during package startup.
+
+Improvement target: replace blind whole-file replacement with an idempotent, ownership-aware boot-hook registry or a transactional merge that preserves independently owned blocks. At minimum, test install → reboot → NEMESIS update → reboot → HMG-API update → reboot and verify both services start exactly once.
+
+### 10.5 JMK package conflict is explicit
+
+JMK's current FAQ says not to install its Wireless AutoPlay/HUD when Leafia, 단풍 or HMG-API wireless projection packages are present; remove the competing package and reboot first. This confirms that mixing these projection stacks is an explicit conflict, not merely a speculative concern. Choose one projection owner and inspect its package manifest before enabling another.
+
+### 10.6 Concrete engineering work items
+
+| ID | Work item | Testable output |
+|---|---|---|
+| RE-01 | Build a projection state machine from Bluetooth pairing through AP config, DHCP, firewall, Phone Projection Binder service and session result | State-transition diagram + log-tag/event matrix |
+| RE-02 | Diff Korean CEEV 260902's 333/351 map against the 351-point catalogue; isolate projection-related missing points | Machine-readable missing-point report, grouped by service |
+| RE-03 | Audit `ProjectionAp.java`, `Network.java`, `state/net.sh`, wireless mod manifest and ADB mod together | Exact config/rule ownership and rollback tests |
+| RE-04 | Port/adapt the `zygote-orders.py` approach for the selected NEMESIS/HMG-API versions | Exhaustive bounded event-order test; every terminal state must retain a valid stock zygote chain |
+| RE-05 | Test NEMESIS install/update against HMG-API boot-block preservation | Byte-level before/after fixture tests for `install-recovery.sh` |
+| RE-06 | Reproduce GPM wired-AA lock in a mock event sequence; test mass-storage/hub filtering | Regression test proving USB storage does not start wired-AA |
+| RE-07 | Test network keeper against stock firewall reload and Wi-Fi restart | Rules restored within bounded interval; exact teardown restores original rules |
+
+### 10.7 Evidence boundaries and next implementation target
+
+- OBSERVED IN UPSTREAM DEVELOPMENT NOTES / CHANGELOG: the mechanisms and fixes described above, including the CEEV 260902 333/351 map status and the separate 260903/US map verification.
+- NOT YET REPRODUCED: any of these failures on the owner's exact Korean CEEV.KOR 260902 unit.
+- NOT ESTABLISHED: that a single one of these mechanisms explains the café user's residual Android Auto icon or the owner's own target issue.
+- NOT RUN HERE: source build, unit tests, emulator/mock-head-unit tests, vehicle logs, hardware tests.
+- NEXT IMPLEMENTATION TARGET: create an offline/mock projection test harness and zygote-order model before proposing any vehicle-side change. No firmware writes, OTA bypass, or live system modification.
+
+### 10.8 Source files
+
+- HMG-API engineering notes: https://github.com/Open-HMG/HMG-API/blob/main/CLAUDE.md
+- HMG-API changelog: https://github.com/Open-HMG/HMG-API/blob/main/CHANGELOG.md
+- Projection AP hook: https://github.com/Open-HMG/HMG-API/blob/main/core/runtime/java/hmgapi/hook/ProjectionAp.java
+- Network rule planner/keeper: https://github.com/Open-HMG/HMG-API/blob/main/core/runtime/java/hmgapi/engine/Network.java
+- Zygote ordering simulator: https://github.com/Open-HMG/HMG-API/blob/main/tools/zygote-orders.py
+- NEMESIS LivePatch compatibility: https://github.com/xwtk/hmg_nemesis/blob/main/04-Install-and-Uninstall.md
+- JMK projection conflict FAQ: https://github.com/JMK-labs/jmk-gen5w/blob/main/docs/faq.md
