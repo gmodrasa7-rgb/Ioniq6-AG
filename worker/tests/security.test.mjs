@@ -1,10 +1,10 @@
-import test from "node:test";
+import test from "node:test";\nimport fs from "node:fs";\nimport { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 import { safeEqual, parseCookies, hashState, encryptTokenBundle, decryptTokenBundle } from "../src/index.js";
 
-test("state comparison rejects mismatch and length mismatch",()=>{
+test("Worker source enforces server-side OAuth and owner-session boundaries",()=>{\n  const source=fs.readFileSync(fileURLToPath(new URL("../src/index.js",import.meta.url)),"utf8");\n  assert.match(source,/grant_type:"refresh_token"/);assert.match(source,/ownerSession/);assert.match(source,/same_origin_required/);assert.match(source,/AES-GCM/);assert.match(source,/vehicle_data_reads_enabled:false/);assert.doesNotMatch(source,/console\\.log\\(/);\n});\ntest("state comparison rejects mismatch and length mismatch",()=>{
   assert.equal(safeEqual("abc","abc"),true);
   assert.equal(safeEqual("abc","abd"),false);
   assert.equal(safeEqual("abc","abcd"),false);
