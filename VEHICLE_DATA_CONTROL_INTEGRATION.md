@@ -138,3 +138,26 @@ Only revisit if Hyundai confirms in writing or publishes an official developer c
 - HMG-API stock app_process list: https://github.com/Open-HMG/HMG-API/blob/main/install/common/stock.txt
 
 This document is an implementation plan and evidence record, not proof of a live connection or command execution.
+
+
+## 11. Owner onboarding — verified official steps (2026-12-03)
+
+Registration:
+1. If the owner already has a Hyundai integrated account used for Bluelink, use that account. Otherwise create the Hyundai integrated account first.
+2. Open the official Hyundai Developers registration guide: https://developers.hyundai.com/web/v1/hyundai/guide_regist
+3. Use the top menu "서비스 콘솔로 이동" (Go to Service Console), sign in with the Hyundai integrated-account email/password, and complete the separate Hyundai Developers membership application, terms and required contact information.
+4. In Service Console, create a new development project. The console guide says a new development project receives the available API permissions by default and issues a project Client ID and Client Secret.
+5. Configure the required account API Redirect URL and data API Redirect URL / Callback URL in project settings. Do not invent a URL; it must point to a real HTTPS callback owned and operated by the project.
+6. In "내 차량 등록" (Register My Vehicle), activate the vehicle only if the logged-in Hyundai account is the CCS/Bluelink contract holder for that vehicle. Vehicle ownership alone is not sufficient. Accept the project-member data-sharing terms deliberately.
+7. Follow the official OAuth and API guide: user login/vehicle access authorization -> Authorization Code -> token issuance -> third-party personal-data provision consent -> vehicle list/carId -> permitted data API request.
+8. Start with one low-risk read-only endpoint such as driving range or odometer. Validate response, timestamps, units, vehicle match and quota before collecting more.
+
+Official references:
+- Registration: https://developers.hyundai.com/web/v1/hyundai/guide_regist
+- Console and vehicle activation: https://developers.hyundai.com/web/v1/hyundai/guide_console
+- OAuth and data API sequence: https://developers.hyundai.com/web/v1/hyundai/guide_api
+- FAQ: https://developers.hyundai.com/web/v1/hyundai/faqs
+
+Security: never paste Client Secret, Authorization Code, access/refresh tokens, VIN, carId, password or OTP into chat or public repository. If the project asks for redirect/callback URLs before a connector exists, stop at that screen and record the field labels only; do not enter a guessed URL. No API calls can be executed until a valid project, callback endpoint, consent and authorized tokens exist.
+
+Important eligibility correction: "owner's vehicle" activation is limited to a vehicle for which the logged-in user is registered as the CCS (Bluelink) contract holder. This is not determined merely by vehicle title/ownership. If the Bluelink contract is registered to another household member, that contract holder's own Hyundai account must perform the activation and consent.
