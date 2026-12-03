@@ -161,3 +161,28 @@ Official references:
 Security: never paste Client Secret, Authorization Code, access/refresh tokens, VIN, carId, password or OTP into chat or public repository. If the project asks for redirect/callback URLs before a connector exists, stop at that screen and record the field labels only; do not enter a guessed URL. No API calls can be executed until a valid project, callback endpoint, consent and authorized tokens exist.
 
 Important eligibility correction: "owner's vehicle" activation is limited to a vehicle for which the logged-in user is registered as the CCS (Bluelink) contract holder. This is not determined merely by vehicle title/ownership. If the Bluelink contract is registered to another household member, that contract holder's own Hyundai account must perform the activation and consent.
+
+
+## 12. Owner console observation — vehicle discovered, activation pending (2026-12-03)
+
+Owner supplied a screenshot/text from Hyundai Developers > My Vehicle Registration. The console lists one Hyundai Ioniq 6, CCS opening date 2023-11-24, and an inactive/disabled activation state. The VIN was visible in the supplied material and is intentionally not reproduced or stored in this repository.
+
+Evidence interpretation:
+- The vehicle appearing in this page is consistent with Hyundai's rule that only a vehicle for which the logged-in Hyundai account is the CCS/Bluelink contract holder is listed.
+- Vehicle discovery is confirmed by owner-provided console evidence.
+- Activation and project linking are NOT complete: status still reads disabled/deactivated.
+- No OAuth account link, third-party data consent, carId retrieval or data API call has yet been performed.
+
+Next owner action:
+1. In the listed Ioniq 6 row, change the activation state from disabled/off to enabled/on.
+2. Read the activation and project-member data sharing terms before accepting. Hyundai's console guide says this agreement is mandatory to start project-to-vehicle linking.
+3. Confirm the activation dialog and wait for the row to show active/enabled.
+4. Then follow the API guide: Hyundai integrated account linking, access token, separate third-party personal-data consent, vehicle list/carId, then read-only data endpoint.
+5. Do not add other project members until the owner understands that the official privacy policy allows activated vehicle data and some connected-account personal data to be shared with members of the same Hyundai Developers project. Keep project membership restricted to the owner.
+
+Official evidence:
+- Console vehicle activation, project-member sharing consent and post-activation sequence: https://developers.hyundai.com/web/v1/hyundai/guide_console
+- OAuth, personal-data third-party consent and data API sequence: https://developers.hyundai.com/web/v1/hyundai/guide_api
+- Privacy policy and same-project member data sharing: https://developers.hyundai.com/web/v1/hyundai/privacy_policy
+
+State after this observation: vehicle found = YES (owner-provided evidence); activation = NO; live data collection = NOT RUN.
