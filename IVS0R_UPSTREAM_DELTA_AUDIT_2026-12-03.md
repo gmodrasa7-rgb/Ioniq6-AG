@@ -222,3 +222,29 @@ Current OpenAI Help Center documentation says custom MCP server setup is web-onl
 - https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
 
 No vehicle settings, firmware, root state, wiring, account permissions, credentials or API state were changed.
+
+
+## 9. 2026-12-04 CI failure RCA and recovery evidence
+
+A review of the GitHub notification stream found repeated Ioniq 6 offline-integration failures. The exact failed run 47047810018 was inspected rather than treated as a vehicle failure.
+
+### Failure classification
+
+- Failed run: 47047810018, commit 73a77bb6204bd5da88fe90973c0a453053461cb4, workflow Ioniq 6 offline integration tests.
+- Failure point: tests/test-release-drift-format.sh line 4 could not source scripts/release-drift-format.sh.
+- Root cause: the test's repository-root calculation contained an escaped Bash parameter expansion for BASH_SOURCE, so the expression was treated literally and resolved the parent workspace instead of the repository root.
+- This was a test-harness path-resolution defect. It was not evidence of a head-unit failure, CAN failure, vehicle compatibility failure, or live API failure.
+- The negative run remains preserved; it is not reclassified as a pass.
+
+### Subsequent successful receipts
+
+- Run 47047832827, head 22d674a1f111e45250073bfe7112a0b3f81d774c: SUCCESS. The release formatter regression passed; generated audit reported 1,125 files / 68,254,258 bytes; synthetic Ioniq 6 suite reported 78 passed, 0 failed, 1 skipped.
+- Run 47047880281: import job and dependent verify-import job both SUCCESS. Six pinned upstream snapshots were imported and their SHA-256 manifests verified; the dependent job checked out the committed main tree and reran the formatter and synthetic integration suite (78 passed, 0 failed, 1 skipped).
+- The one skipped assertion is the private stock-hash check because the exact owner's Korean head-unit stock image was not supplied. It remains NOT_RUN, not PASS.
+- These successful runs close the specific formatter-test harness failure and verify repository import integrity / synthetic behavior. They do not validate physical Korean CEEV 260902 compatibility, the private app_process hash, wireless projection, live vehicle data, or vehicle actuation.
+
+Sources:
+- https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/47047810018
+- https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/47047832827
+- https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/47047880281
+- https://github.com/gmodrasa7-rgb/Ioniq6-AG/blob/main/IMPORT_AUDIT/VERIFICATION_RUNS.md
