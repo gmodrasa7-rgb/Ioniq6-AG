@@ -4,6 +4,19 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
 const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const randomHex = (n=32) => [...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function signState(payload, keyB64) {
+  const key=await crypto.subtle.importKey("raw",unb64(keyB64),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  return b64(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(payload)));
+}
+async function verifyState(state,keyB64) {
+  const parts=state.split(".");
+  if(parts.length!==3) return false;
+  const [issued,nonce,signature]=parts;
+  const ts=Number(issued);
+  if(!Number.isSafeInteger(ts)||Date.now()-ts>300000||ts>Date.now()+30000||!/^[a-f0-9]{64}$/.test(nonce)) return false;
+  const expected=await signState(issued+"."+nonce,keyB64);
+  return signature===expected;
+}
 
 async function encrypt(text, keyB64) {
   const key = await crypto.subtle.importKey("raw", unb64(keyB64), "AES-GCM", false, ["encrypt"]);
@@ -32,8 +45,8 @@ export default {
   try { requireEnv(env); } catch(e) { return json({ok:false,error:e.message},503); }
   const base=env.HYUNDAI_OAUTH_BASE || "https://prd.kr-ccapi.hyundai.com";
   if (url.pathname==="/login") {
-    const state=randomHex(32);
-    await env.TOKENS.put("oauth-state:"+state,"1",{expirationTtl:300});
+    const payload=Date.now()+"."+randomHex(32);
+    const state=payload+"."+await signState(payload,env.TOKEN_ENCRYPTION_KEY);
     const auth=new URL("/api/v1/user/oauth2/authorize",base);
     auth.searchParams.set("client_id",env.HYUNDAI_CLIENT_ID);
     auth.searchParams.set("redirect_uri",env.HYUNDAI_REDIRECT_URI);
@@ -43,8 +56,7 @@ export default {
   }
   if (url.pathname==="/oauth/callback") {
     const code=url.searchParams.get("code"), state=url.searchParams.get("state");
-    if (!code || !state || !(await env.TOKENS.get("oauth-state:"+state))) return json({error:"Missing/invalid/expired OAuth state"},400);
-    await env.TOKENS.delete("oauth-state:"+state);
+    if (!code || !state || !(await verifyState(state,env.TOKEN_ENCRYPTION_KEY))) return json({error:"Missing/invalid/expired OAuth state"},400);
     const basic=btoa(env.HYUNDAI_CLIENT_ID+":"+env.HYUNDAI_CLIENT_SECRET);
     const body=new URLSearchParams({grant_type:"authorization_code",code,redirect_uri:env.HYUNDAI_REDIRECT_URI});
     const resp=await fetch(new URL("/api/v1/user/oauth2/token",base),{method:"POST",headers:{Authorization:"Basic "+basic,"Content-Type":"application/x-www-form-urlencoded"},body});
