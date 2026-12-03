@@ -13,7 +13,7 @@ All six projects are preserved independently under `vendor/`:
 - `vendor/hmgapi-adbd/` — https://github.com/Open-HMG/hmgapi-adbd
 - `vendor/hmgapi-nemesis-shortcut/` — https://github.com/Open-HMG/hmgapi-nemesis-shortcut
 
-**Import status:** 1,258 source files, approximately 79.5 MB, copied from pinned upstream commits. Original LICENSE files, source paths, executable modes, and binary assets are retained. All 1,258 SHA-256 checks passed.
+**Import status:** six independently pinned upstream snapshots. Current file counts, byte sizes, exact commit IDs and checksum-manifest parity are generated from the actual repository tree in [UPSTREAM_IMPORT_AUDIT.md](UPSTREAM_IMPORT_AUDIT.md); the full historical audit is preserved in [UPSTREAM_IMPORT_HISTORY.md](UPSTREAM_IMPORT_HISTORY.md).
 
 See [UPSTREAM_IMPORT_AUDIT.md](UPSTREAM_IMPORT_AUDIT.md) and `IMPORT_AUDIT/` for commit IDs, checksums, and Git tree inventories.
 
@@ -27,7 +27,7 @@ This repository is a source archive and research workspace, not an installation 
 
 NEMESIS, HMG-API, and their extensions have a documented compatibility boundary. Do not install or combine versions solely because they coexist here. Check exact upstream release notes, firmware/product selectors, recovery method, and file ownership before any vehicle-side change.
 
-The imported Wireless project contains Ioniq 6 offline integration tests. They are not proof of physical-car operation. Korean Ioniq 6 compatibility remains unverified until matched to the exact head-unit product and firmware.
+The imported Wireless project contains Ioniq 6 offline integration tests. Any green result is synthetic/fake-head-unit evidence only, not proof of physical-car operation. Korean Ioniq 6 compatibility remains unverified until matched to the exact head-unit product, firmware and private stock binary; the private-stock test is skipped when that exact stock image is unavailable.
 
 ## Automation
 
