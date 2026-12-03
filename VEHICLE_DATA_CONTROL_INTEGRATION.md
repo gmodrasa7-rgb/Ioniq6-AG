@@ -318,3 +318,18 @@ Current status:
 - Secret rotated/revoked: NOT CONFIRMED.
 - OAuth authorization: NOT RUN.
 - Live vehicle data retrieval: NOT RUN.
+
+
+## 19. Owner clarification about Client Secret sharing (2026-12-03)
+
+The owner clarified that the Project Overview screenshot, including the Client Secret, was deliberately supplied to the assistant for this authorized integration task and should not be characterized as an unauthorized security incident.
+
+Correction to Section 18:
+- No unauthorized access or misuse is known from the available evidence.
+- The owner's intentional disclosure to the assistant is not, by itself, evidence of compromise.
+- Do not claim that the credential was stolen, abused, or must be rotated solely because the owner supplied it here.
+- The secret value remains intentionally excluded from repository files, code, logs and subsequent responses.
+- For execution, enter the credential directly into the owner's local .env file on their own machine. Do not send it again in chat or commit it.
+- Rotation remains an optional precaution if the owner later decides the credential has been exposed beyond the intended private workflow, or if Hyundai support advises it.
+
+The assistant cannot use the screenshot as a secure credential vault or claim a live Hyundai API call. OAuth execution will occur on the owner's local bridge after the owner configures the actual HTTPS callback URL and local environment variables.
