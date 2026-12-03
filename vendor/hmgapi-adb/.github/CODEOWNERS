@@ -2,5 +2,5 @@
 # Everything else: one Open-HMG maintainer.
 *                   @Open-HMG/maintainers
 
-# CI and releases (the signing key): the core team.
-/.github/           @Open-HMG/core @Open-HMG/releasers
+# CI and releases (the signing key): the maintainer.
+/.github/           @VysseCodes
