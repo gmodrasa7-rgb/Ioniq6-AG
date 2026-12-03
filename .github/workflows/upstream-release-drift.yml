@@ -27,6 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          source scripts/release-drift-format.sh
           declare -a repos=(
             "xwtk/hmg_nemesis"
             "Open-HMG/HMG-API"
@@ -50,13 +51,7 @@ jobs:
               exit 1
             fi
             if [[ "$latest_sha" != "$pinned_sha" ]]; then
-              {
-                echo "### $repo"
-                echo "- Latest release: $tag ($published)"
-                echo "- Latest release commit: `$latest_sha`"
-                echo "- Pinned commit: `$pinned_sha`"
-                echo
-              } >> "$drift_file"
+              format_release_drift_entry "$repo" "$tag" "$published" "$latest_sha" "$pinned_sha" >> "$drift_file"
             fi
           done
 
