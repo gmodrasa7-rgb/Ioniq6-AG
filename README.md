@@ -35,3 +35,7 @@ The imported Wireless project contains Ioniq 6 offline integration tests. They a
 - `.github/workflows/test-ioniq6-offline.yml` runs the upstream synthetic Ioniq 6 integration tests with the official HMG-API SDK.
 
 See workflow logs and the import audit before relying on any result.
+
+## Current head-unit research
+
+See [HEAD_UNIT_INTEGRATION_RESEARCH.md](HEAD_UNIT_INTEGRATION_RESEARCH.md) for the 2026-12-03 NEMESIS/HMG-API compatibility review, Korean Ioniq 6 firmware evidence, upstream separation warning, and physical-installation gates. This is research only; no vehicle-side installation is authorized or claimed.
