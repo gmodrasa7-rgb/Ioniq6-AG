@@ -280,3 +280,41 @@ Only share the field labels and whether each is configured; redact all IDs/secre
 | Developer remote-command API | NOT ESTABLISHED; data permissions do not imply command permission |
 
 No credentials, VIN or carId are stored in this document.
+
+
+## 18. Credential exposure incident — immediate remediation required (2026-12-03)
+
+Owner supplied a screenshot of the Hyundai Developers Project Overview page. The screenshot visibly exposed the project's Client Secret. The credential value is intentionally not reproduced here or retained in this repository.
+
+Evidence and impact:
+- Client ID is visible in the supplied screenshot.
+- Client Secret is visibly readable in the supplied screenshot.
+- Treat the exposed Client Secret as compromised. This does not prove that an unauthorized party used it, but confidentiality can no longer be assumed.
+- Hyundai's official Console guide explicitly warns that Client ID and Client Secret are required for account API calls and says to contact developers@hyundai.com if exposure causes service issues. The public guide does not document a self-service secret-rotation control or exact rotation procedure.
+
+Required containment:
+1. Do not use the exposed Client Secret for any further OAuth/token request.
+2. Contact developers@hyundai.com or use Service Console > Technical Support. Request immediate invalidation/reissue/rotation of the exposed development-project Client Secret and confirmation of whether the old secret has been revoked.
+3. Do not assume that merely hiding the secret in the UI rotates it. Obtain explicit confirmation from Hyundai.
+4. After rotation, store the new secret only in an owner-controlled secret manager or encrypted local environment variable. Never send it in chat, screenshots, issue trackers, logs or GitHub.
+5. If any access/refresh tokens were already issued using the exposed secret, ask Hyundai whether they should be revoked; independently use the documented token deletion flow where appropriate after secure implementation.
+6. Review project membership and activity/support logs if Hyundai provides them. Current supplied screenshot showed one Owner member; do not invite additional members.
+7. Replace/redact the screenshot anywhere it may have been shared publicly. Do not commit the original image to GitHub.
+
+Official source:
+- Hyundai Developers Console guide, Project Overview: Client ID/Secret are sensitive; for exposure-related service issues contact developers@hyundai.com: https://developers.hyundai.com/web/v1/hyundai/guide_console
+- Hyundai Developers OAuth/token and vehicle-consent sequence: https://developers.hyundai.com/web/v1/hyundai/guide_api
+
+Important OAuth architecture clarification:
+- Account API Redirect URL receives the Authorization Code after the user logs in and grants vehicle access.
+- Data API Redirect URL receives the user identifier/state after third-party data-provision consent.
+- Data API Callback URL receives notifications when data provision can no longer continue (e.g. connected-service termination, vehicle deletion, consent withdrawal).
+- These are three distinct roles; do not enter the same guessed URL into all fields. The owner-controlled HTTPS service must implement the relevant paths before registration.
+- The official guide's OAuth example uses the production account authorization/token host, while its sample DTE data request uses the development data host. Follow the current project environment instructions and do not mix production/development credentials or endpoints.
+
+Current status:
+- Credential exposure: CONFIRMED by screenshot.
+- Unauthorized use: UNKNOWN; no evidence available.
+- Secret rotated/revoked: NOT CONFIRMED.
+- OAuth authorization: NOT RUN.
+- Live vehicle data retrieval: NOT RUN.
