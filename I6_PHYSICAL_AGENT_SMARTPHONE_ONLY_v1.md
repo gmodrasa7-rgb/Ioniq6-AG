@@ -226,3 +226,12 @@ Verification boundary:
 - This is source persistence verification only. GitHub Pages deployment, browser execution, IndexedDB persistence, camera/microphone permissions, GPS accuracy, offline behavior and Galaxy S20 Ultra runtime have NOT been tested.
 - No Hyundai OAuth credentials or vehicle data were accessed.
 - No vehicle firmware, head unit, CAN bus or ECU was changed.
+
+
+## 9. Field Node v1.3 implementation status (2026-12-03)
+- IndexedDB v3 stores events and missions separately; v1/v2 event rows are upgraded with AUREN event schema, UTC recording time and initial epistemic state OBSERVED.
+- Active mission ID persists across reloads; legacy localStorage mission metadata is migrated into IndexedDB.
+- Full JSON backup/restore includes media blobs as base64, validates SHA-256 when available, rejects mismatches before the atomic restore transaction, and reports verified vs indeterminate media separately.
+- Backup/restore is bounded to 100 MiB total media and 150 MiB archive; large data sets require split archives. Backups are not encrypted by this PWA.
+- Storage quota failures are surfaced as failures. Media picker provenance is never represented as direct camera capture.
+- CI validates JavaScript syntax and static invariants. Browser, Android device, IndexedDB migration, media round-trip, geolocation permission, and PWA install remain NOT_RUN.
