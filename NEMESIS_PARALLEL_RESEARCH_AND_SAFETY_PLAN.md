@@ -56,3 +56,34 @@ NEMESIS는 헤드유닛에서 root 명령/패키지/서비스를 실행하는 �
 - HMG-API separation announcement: https://github.com/Open-HMG/HMG-API/discussions/444
 - HMG-API critical issue #397: https://github.com/Open-HMG/HMG-API/issues/397
 - HMG-API changelog: https://github.com/Open-HMG/HMG-API/blob/main/CHANGELOG.md
+
+
+## 7. 2026-12-03 independent source re-check — important map-status correction
+
+Freshly re-read upstream sources:
+- NEMESIS README currently states Android Gen5W + S5W_M, and S5W_M firmware 250818 or later has been confirmed to work generally. It documents two installation paths: OTA update and a non-OTA path. This general compatibility statement is not an exact-car certification.
+- NEMESIS README changelog currently shows 1.17.2 as latest documented release. 1.17.2 improves the order of writing app_process.real before installing the startup wrapper and adds USB emergency-script mounting when Android is down. This is a mitigation, not a guarantee that every bricked or incompatible head unit can be recovered.
+- NEMESIS installation guidance says the OTA path needs a computer to download/prepare the USB payload. The non-OTA method also requires preparing a USB package. Smartphone-only operation does not remove the need for physical USB media and a supported installation procedure.
+- HMG-API current hook-points table uses 393 as the denominator, not 351. The Korean Ioniq 6 KOR 260902 map is 335/393 and explicitly marked "mapped on cars by HMG-API's own mapper", not "checked on a car".
+- HMG-API changelog separately records that the Korean Ioniq 6 map was initially created from a 1.0.2 Car Report with 333/351 points. That historical count must not be confused with the current 335/393 table.
+- HMG-API changelog's recent section says the map remains mapped-by-own-mapper; no direct physical-car check for this exact Korean Ioniq 6 build is evidenced by the reviewed source.
+- In contrast, Ioniq 6 Canada 260206 and USA 260903 are marked checked on a car. They are different builds/markets and cannot establish compatibility for this vehicle.
+
+## 8. Updated decisions / blockers
+
+1. Exact NEMESIS compatibility for CEEV.KOR.S5W_M.V039.001.260902: GENERAL PREREQUISITES MATCH; EXACT BUILD INSTALL SUCCESS NOT VERIFIED.
+2. HMG-API hook map for CEEV.KOR.260902: 335/393 mapper-mapped; not equivalent to 335 validated on a physical vehicle. Do not treat it as proof that HMG-API is safe to install.
+3. NEMESIS 1.17.2's emergency USB support is a recovery aid, not a verified recovery guarantee for this specific unit.
+4. Do not co-install NEMESIS and HMG-API. The maintainers explicitly report at least two real head units that failed to start Android with the 1.17 interaction.
+5. User's vehicle is not modified yet. The lowest-risk progress is to continue Hyundai Developers official data API separately while researching NEMESIS. No install should be attempted until exact-build compatibility and a recovery method are supported by evidence.
+6. NEMESIS install requires access to a computer/USB preparation in its documented flows; a no-PC preference is not yet satisfied by an official smartphone-only installer. Do not claim smartphone-only NEMESIS installation is supported.
+7. Do not request or publish VIN, Client Secret, access/refresh tokens, or full account screenshots in public issues.
+
+## 9. Source links rechecked 2026-12-03
+- NEMESIS README and 1.17.2 changelog: https://github.com/xwtk/hmg_nemesis
+- NEMESIS install/uninstall guide: https://github.com/xwtk/hmg_nemesis/blob/main/04-Install-and-Uninstall.md
+- HMG-API hook point map (393-point denominator): https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
+- HMG-API changelog (Korean Ioniq 6 333/351 historical Car Report): https://github.com/Open-HMG/HMG-API/blob/main/CHANGELOG.md
+- HMG-API separation / real Android boot failures: https://github.com/Open-HMG/HMG-API/discussions/444
+- Hyundai Developers OAuth + consent + vehicle list + DTE example: https://developers.hyundai.com/web/v1/hyundai/guide_api
+- Hyundai Developers console vehicle activation requirements: https://developers.hyundai.com/web/v1/hyundai/guide_console
