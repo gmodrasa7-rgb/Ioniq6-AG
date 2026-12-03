@@ -49,9 +49,12 @@ app.get("/oauth/callback", async (req, res) => {
     pendingState = null;
     return res.status(400).type("text").send("Hyundai authorization was not completed. Return to /login and retry after checking consent.");
   }
+  const receivedState = typeof state === "string" ? Buffer.from(state) : Buffer.alloc(0);
+  const expectedState = pendingState ? Buffer.from(pendingState) : Buffer.alloc(0);
   if (typeof code !== "string" || typeof state !== "string" ||
       !pendingState || Date.now() > pendingStateExpiresAt ||
-      !crypto.timingSafeEqual(Buffer.from(state), Buffer.from(pendingState))) {
+      receivedState.length !== expectedState.length ||
+      !crypto.timingSafeEqual(receivedState, expectedState)) {
     pendingState = null;
     return res.status(400).type("text").send("Invalid, expired, or mismatched OAuth state. Start again at /login.");
   }
