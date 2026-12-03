@@ -386,7 +386,7 @@ A further audit found that the earlier offline-test workflow watched only `IMPOR
 
 ### ADB release import result (2026-12-03)
 - Import workflow run `47001206008`: SUCCESS. `IMPORT_AUDIT/UPSTREAM_COMMITS.tsv` now records HMG-API ADB v1.0.1 commit `d10daa67b65400ce26283b8b49a65d836581452c`; the other five exact pins remain unchanged.
-- Post-import offline integration run `47001267260` checked out the imported tree and passed SDK download/checksum setup; its synthetic integration step was still running at the last status check. Its result is pending and must not be called passed yet.
+- Post-import offline integration run `47001267260` checked out the imported tree and completed SUCCESS: 78 passed, 0 failed, 1 skipped. The skipped check is the private Korean Ioniq 6 stock-binary hash (`private stock hashes`); therefore this validates synthetic package behavior and rollback logic, not the real Korean vehicle's app_process identity or live operation.
 
 ## Remaining work
 
