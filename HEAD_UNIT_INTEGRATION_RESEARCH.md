@@ -226,3 +226,21 @@ For this owner, the least risky integration order is:
 The owner wants actual Ioniq 6 data collection, analysis and control. The official Hyundai Developers API is the first path because it can activate an owner's real connected vehicle in a development project and exposes documented vehicle data APIs after OAuth and explicit third-party consent. Public documentation found in this audit does not establish a third-party remote-command API. Consumer Bluelink remote climate/charging controls are documented, but those app functions must not be confused with developer API access. Full phased design, data contract, safety gates and evidence are in [VEHICLE_DATA_CONTROL_INTEGRATION.md](VEHICLE_DATA_CONTROL_INTEGRATION.md).
 
 Live connection and actual vehicle command status remain NOT RUN. The owner must complete Hyundai's official account/project/vehicle-consent steps; credentials and tokens must never be posted to GitHub or chat.
+
+
+## 2026-12-03 IVS-0R correction — exact CEEV KOR on-car probe found
+
+This section supersedes the earlier broad statement that no physical Korean Ioniq 6 report existed. The new evidence does not change the no-install decision.
+
+- HMG-API issue #374 reports the exact product `CEEV.KOR.0000.V039.001.260902` on HMG-API 1.1.0-rc.8, build `939484e`, with status `probed (hooks on)`, 393 found / 0 not found. It was closed as a duplicate of #310; its JSON was attached in a comment.
+- HMG-API issue #310 contains the earlier 1.0.2 report (338 found / 5 not found). The maintainer said the 18 stock files in that report matched the `hyundai/ceev/kor/260902` map and that rc.5 had the newer map.
+- The 393/393 probe is genuine exact-product physical-car evidence. It is not automatically a maintainer-verified stock-derived map, a current 1.1.0 report, a stock `app_process` hash match, or proof that all mods work.
+- The current mapper-derived 335/393 catalogue count and the separate 393/393 on-car probe result are different evidence types. Preserve both; do not overwrite one with the other.
+- Korea Projection's README lists 2023 CEEV Ioniq 6 as supported, but its exact CEEV tracker #522 is still open and includes intermittent wireless CarPlay, missing Wi-Fi/dongle dependency, and HUD/TBT reports. Do not treat the support label as a guarantee of stable operation on every CEEV unit.
+- Korea Projection 1.8.2 is the latest stable release found (2026-11-30). It bundles its Korea-specific wireless mod; its release notes say to update HMG-API only and not separately update the wireless mod.
+- HMG-API 2.0 remains an incomplete checklist, not a stable release. The maintainers' separation plan and missing tested non-Android recovery remain the controlling safety boundary.
+- opendbc maps Ioniq 6 HDA II to `hyundai_p` and non-HDA II to `hyundai_l`; exact trim/HDA II and physical connector must be checked before selecting a harness.
+
+Full source-by-source audit and corrected decision matrix: [IVS0R_UPSTREAM_DELTA_AUDIT_2026-12-03.md](IVS0R_UPSTREAM_DELTA_AUDIT_2026-12-03.md).
+
+Sources: https://github.com/Open-HMG/HMG-API/issues/310 ; https://github.com/Open-HMG/HMG-API/issues/374 ; https://github.com/StopDragon/korea-projection/issues/522 ; https://github.com/StopDragon/korea-projection/releases/tag/v1.8.2 ; https://github.com/Open-HMG/HMG-API/issues/468 ; https://github.com/commaai/opendbc/blob/master/opendbc/car/hyundai/values.py
