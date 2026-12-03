@@ -308,3 +308,46 @@ Sources:
 - User explicitly confirmed all previously queried vehicle equipment / Bluelink / remote parking capability is present. Treat these as user-confirmed configuration for design; do not ask again. This is not independent inspection.
 - Earlier generic status text saying trim, RSPS equipment and Bluelink entitlement UNKNOWN is superseded by user confirmation. Live Hyundai API project permission, vehicle OAuth consent and endpoint availability remain NOT_RUN.
 - Actual phone SKU/Android version, deployed PWA, real browser storage, live API connection and physical vehicle operation remain NOT_RUN.
+
+
+## 15. IVS-0R integrated source validation — PWA v1.3 + OAuth bootstrap (2026-12-03)
+
+### Field Node v1.3
+- IndexedDB DB_VERSION=3.
+- Events carry `schema: i6.auren.event.v1`, `recorded_at_utc`, `epistemic_status: OBSERVED`, explicit provenance and local-only consent metadata.
+- Existing v1/v2 events are upgraded during IndexedDB onupgradeneeded using the event's `oldVersion`; legacy mission data is migrated and active mission ID survives reload.
+- Full backup and restore includes media bytes, bounded to 100 MiB media / 150 MiB archive; digest mismatch blocks restore before atomic write; missing digest is reported as indeterminate.
+- Source code does not implement any vehicle actuator command or token-bearing browser client.
+
+### Cloudflare Worker OAuth bootstrap
+- Files: `worker/src/index.js`, `worker/migrations/0001_init.sql`, `worker/wrangler.toml`, `worker/package.json`, `worker/tests/security.test.mjs`, `worker/README.md`.
+- Implements server-side authorization-code exchange, 10-minute hashed one-time state, Secure/HttpOnly/SameSite=Lax cookies, AES-256-GCM encrypted token bundle in D1, expiring hashed owner session, same-origin authenticated local token deletion, and status response without tokens.
+- The OAuth bootstrap does NOT yet implement Hyundai vehicle-data endpoints, token refresh, provider consent revocation, Bluelink actions, or vehicle actuation. No API response is available yet.
+- Wrangler asset directory references the existing `field-node/`; D1 ID is intentionally a placeholder.
+- No Cloudflare account was accessed, no database created, no secrets set, no redirect URI registered, and no deployment performed. These require account owner action.
+
+### Free-tier feasibility research
+Cloudflare official documentation (checked 2026-12-03):
+- Workers Free: 100,000 requests/day; 10 ms CPU/invocation.
+- D1 Free: 5 million rows read/day, 100,000 rows written/day, 5 GB aggregate storage.
+- Worker Secrets are the documented mechanism for API keys/auth tokens; plaintext vars must not hold secrets.
+- Free quotas are bounded and D1 operations fail after daily limits; this is not an unlimited availability guarantee.
+Sources:
+- https://developers.cloudflare.com/workers/platform/pricing/
+- https://developers.cloudflare.com/workers/platform/limits/
+- https://developers.cloudflare.com/workers/configuration/secrets/
+- https://developers.cloudflare.com/d1/reference/faq/
+
+### CI result
+Latest run ID `47046694337`, job `144048127732`: terminal SUCCESS.
+- Field Node v1.3 static invariants: PASS.
+- Field Node JavaScript syntax check: PASS.
+- Worker JavaScript syntax check: PASS.
+- Worker security tests: 5 passed (state comparison, cookie parser, SHA-256 state hash, AES-GCM roundtrip/wrong-key rejection, key-length enforcement).
+- CI log explicitly says PWA test is static only; no browser or phone test.
+- Prior failure run `47046084597` and its literal-newline syntax defect remain preserved in section 14.
+
+### Final evidence boundary
+Verified: source changes are committed; latest CI job is terminal SUCCESS; official Hyundai OAuth guide and Cloudflare limits/secrets docs were reviewed.
+NOT_RUN: live Hyundai OAuth, data consent, vehicle API response, Cloudflare deploy, PWA hosting, S20 Ultra install/runtime, IndexedDB migration/backup restore on device, GPS/photo/audio capture, vehicle hardware interfaces, physical RSPA action.
+NOT_SUPPORTED: GPT direct steering, propulsion, brake, gear, key/RF replay or unattended vehicle movement.
