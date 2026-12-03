@@ -176,3 +176,122 @@ This section supersedes stale version statements in sections 2, 7, 8, and 9 wher
 - Korean 260902 updater-format report #83: https://github.com/xwtk/hmg_nemesis/issues/83
 - Porter regression #142: https://github.com/xwtk/hmg_nemesis/issues/142
 - Ioniq 6 USA CarPlay touch issue #130: https://github.com/xwtk/hmg_nemesis/issues/130
+
+
+## 11. NEMESIS reverse-engineering audit — source-level pass (2026-12-03)
+
+Scope: public upstream source at current main branch, not a downloaded binary or a live head unit. Source files were inspected through GitHub contents/raw endpoints. No installer, package, firmware, exploit, or vehicle command was executed.
+
+### 11.1 Source tree map
+
+- native/: C implementation (main.c, su.c, livepatch.c, pkg.c, queue.c, host.c, prop.c, meta.c, stock.c).
+- boot/: compat.sh, install-recovery.sh, migrate.sh, qb_hook.sh, cacerts.
+- manager/: Android manifest, APK build sources and UI.
+- porter/: DEX patch engine sources and tests.
+- packages/: first-party packages.
+- tests/: host tests, compatibility tests, package and LivePatch checks.
+- tools/: build and packaging scripts.
+- USB package path/ and USB OTA troubleShooter path/: separate installer-generation paths.
+
+### 11.2 Process and privilege flow reconstructed
+
+1. /system/etc/install-recovery.sh starts /system/xbin/nemesis watchdog at boot, retries up to five times, and checks ping.
+2. watchdog starts/maintains service manager and other background processes.
+3. CLI main.c routes normal commands to root handling. When an adb-shell child lacks CAP_SYS_ADMIN, it forwards mount-dependent operations to the init-started root daemon.
+4. su.c exposes AF_UNIX stream sockets at /dev/nemesis.sock and /data/nemesis/root.sock.
+5. Client protocol begins with NEM\x01, then flags, argc, and length-prefixed arguments; responses carry return code, output length, and output bytes.
+6. Daemon forks a worker and executes the NEMESIS binary with the received arguments.
+7. Package operations are serialized through queue.c job/run locks; queue state survives interrupted work and can be resumed.
+
+### 11.3 Security observation — needs threat-model review, not yet a confirmed vulnerability
+
+- su.c bind_one() chmods each created socket path to 0666.
+- su.c reads SO_PEERCRED UID, but the inspected serve_client path only logs the UID; no per-UID allowlist/authorization check is visible in that request path.
+- daemon_op_ok() rejects only daemon lifecycle commands (watchdog, svcmgr, usb-handler); other CLI operations are forwarded.
+- This indicates a broad local privileged-command interface by design. Whether it is a vulnerability depends on the HU's local app/UID/SELinux threat model and intended trust boundary.
+- AndroidManifest.xml marks MainActivity, DialogActivity, StoreActivity, TileActivity, EventReceiver and SetupReceiver exported. Their intent handling and caller validation require separate audit.
+- Do not publish this as a confirmed exploitable CVE. Required follow-up: inspect SELinux policy and socket labeling, app UID context, exported component intent validation, and whether arbitrary installed apps can connect on the exact firmware.
+
+### 11.4 LivePatch execution model confirmed in C
+
+- livepatch.c stores metadata under /data/nemesis/livepatch and keeps the original system view in a separate lower bind mount.
+- Patched outputs are bind-mounted over targets and remounted read-only.
+- New-file support uses a directory farm overlay.
+- app_process wrapper checks for --zygote and invokes nemesis boot-apply before execing app_process.real.
+- NO_ADDR_COMPAT_LAYOUT_FIXUP prevents the second app_process invocation from reapplying boot work.
+- LivePatch table rows track target, output path, stock MD5 and output MD5.
+- The implementation uses SHA-1 for patch-chain keys and MD5 for file fingerprint fields. These are compatibility/integrity fingerprints, not modern cryptographic authenticity proofs.
+- The source includes safe-mode state, damaged-output tracking, repair/discard commands and selftest. Exact recovery coverage still needs controlled test execution.
+
+### 11.5 Package execution model confirmed
+
+- A package is a ZIP with NEMESIS.data at its root.
+- Package files are unpacked under /data/nemesis/apps/<id>/.
+- Package hooks (preinstall, postinstall, preuninstall, postuninstall) run as root; services may specify system UID.
+- The package manager checks path traversal, IDs, dependencies, version constraints, model/OS globs, locked packages and declared incompatibilities.
+- First-party locked packages include usb-handler and nemesis.update-monitor.
+- Legacy package hooks can remount /system and directly write it; LivePatch is not a universal rollback boundary for such hooks.
+
+### 11.6 Update integrity and rollback boundary
+
+- Update bundles include MD5SUMS; updater verifies listed files, checks the new binary can run, backs up current core files, stops daemons and replaces core components.
+- migrate.sh runs compatibility checks before placing Porter engine files; a nonzero result makes updater restore the prior version.
+- MD5SUMS detects accidental corruption but is not a signature/authenticity mechanism against a maliciously replaced bundle and checksum list. Release provenance/signature verification must be checked separately.
+- The update script's rollback applies to the updater's managed core replacement. It does not guarantee recovery from arbitrary package scripts, bootloader damage, storage failure or firmware update failure.
+
+### 11.7 Confirmed current version
+
+- AndroidManifest.xml on upstream main reports versionName 1.17.3 and versionCode 31.
+- This is source-tree version metadata, not independent verification that a specific release asset has the same bytes. Before use, compare tag/release asset hashes and source commit.
+
+### 11.8 IVS-0R reverse-engineering status
+
+| Gate | Result | Evidence / limitation |
+|---|---|---|
+| Source tree architecture | REVIEWED | Directory inventory |
+| CLI dispatch | REVIEWED | native/main.c |
+| Root daemon protocol | REVIEWED | native/su.c |
+| Local authorization model | FLAGGED | 0666 sockets; peer UID read but no visible allowlist in inspected path; SELinux not yet checked |
+| Boot start chain | REVIEWED | boot/install-recovery.sh, main.c |
+| LivePatch mount and wrapper | REVIEWED | native/livepatch.c |
+| Package lifecycle | REVIEWED | native/pkg.c and 05-Packages.md |
+| Job serialization/recovery | PARTIAL | native/queue.c inspected; full fault-injection not run |
+| Porter internals | PARTIAL | source tree and changelog; full algorithm and tests not executed |
+| Manager exported components | FLAGGED | manifest inventory only; intent handling not audited |
+| Binary reproducible build | NOT_RUN | no build performed |
+| Head-unit dynamic trace | NOT_RUN | no NEMESIS installation / no ADB session |
+| Exact Korean Ioniq 6 compatibility | INDETERMINATE | no exact-build successful install receipt |
+| Recovery drill on target HU | NOT_RUN | no live modification |
+
+### 11.9 Next source-analysis targets
+
+1. Audit su.c authorization and SELinux labeling as a threat-model question.
+2. Trace pkg.c hooks, path checks, archive extraction, dependency resolution and uninstall rollback.
+3. Trace queue.c crash/power-loss state transitions and lock release.
+4. Trace all LivePatch error branches, safe-mode counters, boot-apply and repair.
+5. Audit Android exported components and intent extras.
+6. Review Porter Java source and regression tests, then run tests in a host environment without connecting to a vehicle.
+7. Compare release tag, source commit, artifact hashes and build recipe for reproducibility.
+
+### 11.10 Source files and immutable blob identifiers observed
+
+- native/main.c — fd6addc8be54f180515210f17e47cb070d9295e5
+- native/su.c — 81456ddd57a1647087c802185f66f2352e7f38f3
+- native/livepatch.c — 7b91a002ec8d894fa1c8071135c9598ff60226db
+- native/pkg.c — 910228581513a5d3278d83225218958ffb7f251f
+- native/queue.c — d69ada09e255ddde008e273e0e1aac947198120c
+- boot/compat.sh — 461cae94897fe37728a7b81bea1cc5aba4dae516
+- boot/install-recovery.sh — 441411327b0f58545fccc6d0830c167d078e860d
+- boot/migrate.sh — 8b8b4ca1917a530a9256e7c145379976bc6d2993
+- manager/AndroidManifest.xml — 9e178604921882f433856e3eaee051dc7289848a
+
+### 11.11 Source links
+
+- https://github.com/xwtk/hmg_nemesis/tree/main/NEMESIS%20Source/native
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/main.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/su.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/livepatch.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/pkg.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/queue.c
+- https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/manager/AndroidManifest.xml
+- https://github.com/xwtk/hmg_nemesis/tree/main/NEMESIS%20Source/tests
