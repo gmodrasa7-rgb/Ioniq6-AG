@@ -370,6 +370,19 @@ A comment was prepared to ask maintainers to reconcile #374's 393/0 report with 
 - Current hook catalogue: https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
 - Wireless compatibility list: https://github.com/Open-HMG/hmgapi-wireless-cp-aa#confirmed-cars
 
+
+### CI ordering defect found and corrected (2026-12-03)
+A further audit found that the earlier offline-test workflow watched only `IMPORT_REQUEST.md`. The import and test jobs were triggered by the same request commit and ran in parallel, so the green test run could check out the pre-import tree rather than the newly generated vendor snapshot. Earlier wording that unconditionally called run 46998283637 a test of the refreshed imported tree was therefore too strong and is withdrawn.
+- Fixed `.github/workflows/test-ioniq6-offline.yml` to trigger on `vendor/**`, `tests/**`, and its own workflow changes, in addition to `IMPORT_REQUEST.md`.
+- This ensures the import workflow's vendor commit triggers a second integration run against the actual committed vendor tree.
+- The run caused by the current ADB 1.0.1 refresh request is still in progress; its result must be checked after the vendor commit. Do not claim it passed until the post-import run completes successfully.
+- This correction preserves the historical successful run as a successful run, but narrows its evidentiary meaning.
+
+### Current pin update in progress
+- HMG-API ADB v1.0.1 release commit: `d10daa67b65400ce26283b8b49a65d836581452c`.
+- Import workflow now pins this exact release commit. The import run for request commit `57a215241bd83ab546ba5786bfab38332b35089e` is in progress.
+- The post-import test trigger has been repaired so the next vendor commit receives its own test run.
+
 ## Remaining work
 
 - [x] Full pinned source snapshots copied, including binary assets.
