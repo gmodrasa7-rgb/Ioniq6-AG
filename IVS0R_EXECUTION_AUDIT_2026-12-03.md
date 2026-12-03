@@ -168,3 +168,51 @@ Observed workflow run: `47045508790`.
 Observed job `static`: checkout, Node setup, `node --check field-node/app.js`, and `node tests/i6-field-node-static.test.cjs` all reported `completed / success`. At the time of this audit update, the workflow's final post-job cleanup was still `in_progress`; do not state the entire workflow run has reached a terminal success conclusion until GitHub reports it.
 
 This establishes source-level syntax and static-invariant checks in GitHub Actions. It does not establish browser runtime behavior, PWA installation, storage durability, media capture, GPS accuracy, Hyundai API access, or vehicle integration.
+
+
+## 11. Vehicle intervention and control capability audit (2026-12-03)
+
+### Decision
+GPT is **not a direct vehicle controller** in the current setup. It can act as a mission planner and data analyst. Actual vehicle actuation must remain inside Hyundai's approved vehicle systems and explicit human-operated controls.
+
+### Evidence-backed capability tiers
+
+| Tier | Capability | Status / boundary |
+|---|---|---|
+| V0 | Plan missions, explain routes, create checklists, analyze user-supplied data | Available through ChatGPT interaction |
+| V1 | Collect phone camera/photo/audio/GPS observations | PWA source exists; physical Galaxy test NOT_RUN |
+| V2 | Read vehicle status/location/charging data | Hyundai Developer data APIs require OAuth, vehicle access and third-party data consent; exact Korean vehicle endpoint coverage NOT_RUN |
+| V3 | Use official Bluelink remote convenience functions | Only the functions exposed by the owner's Korean Bluelink account/app and supported vehicle; no ChatGPT direct action bridge currently |
+| V4 | Remote parking / remote forward-back movement | Vehicle's own RSPS feature can actuate steering/speed/gear/braking under documented preconditions, key proximity and continuous button hold. GPT must not synthesize or replay these commands; no supported GPT/API interface established |
+| V5 | Comma/openpilot lateral/longitudinal actuation | Not established for this vehicle by current official compatibility table: 2023–24 Ioniq 6 HDA II row reports ACC "Stock", unlike rows marked "openpilot". Treat as stock-ACC-dependent/limited integration, not proven openpilot takeover. |
+| V6 | GPT direct steering, throttle, brake, gear, unattended autonomous movement | NOT_SUPPORTED / REJECTED for this project |
+
+### Critical corrections
+1. The current official comma supported-cars table labels 2023–24 Ioniq 6 with HDA II as ACC "Stock" and specifies Hyundai P connector. The previous shorthand that this meant full openpilot control was too strong. The row must not be interpreted as proven openpilot longitudinal control. Re-check current CARS table and exact branch/firmware before any hardware purchase.
+2. Hyundai's Korean Ioniq 6 catalogue lists remote drive/reverse and remote parking types, but says equipment depends on trim/package: Exclusive requires the parking-assist package; E-Value+ and E-Lite are excluded; Prestige includes it as standard. Actual vehicle trim/package must be verified.
+3. The owner's manual for RSPS remote operation documents:
+   - smart key within about 4 m;
+   - continuous press of forward/backward key buttons;
+   - release pauses vehicle;
+   - passenger cabin must be empty;
+   - obstacle detection, doors, key distance and other conditions pause/cancel;
+   - maximum 7 m per button press and 14 m total under the described remote operation procedure;
+   - vehicle automatically stops, selects P and engages EPB on cancellation.
+4. Hyundai Developer data API requires account linking, access permission and third-party data-sharing consent. The reviewed official material establishes data access; it does not establish an authorized API for arbitrary steering, propulsion or brake commands.
+5. HMG-API/NEMESIS modifications are head-unit software customization, not an approved drive-by-wire control interface. HMG-API maintainers reported real head-unit boot failures from overlapping ownership of `/system/bin/app_process` between NEMESIS 1.17 and HMG-API. Do not use this stack as a path to vehicle actuation.
+
+### Approved architecture
+- GPT: plan, reason, summarize, propose next actions; never emit raw CAN/actuator commands.
+- Galaxy S20 Ultra: user-started sensing and evidence capture; no unattended recording claim.
+- Hyundai/Bluelink: official supported read/status and convenience actions only, mediated by the official app/account and user consent.
+- Ioniq 6 RSPS: use only through Hyundai's documented smart-key / vehicle UI interaction, with human physically present, full visibility, clear surroundings, empty cabin and all manual conditions satisfied.
+- Comma 4: future sensor/data node only until exact Ioniq 6 support and control mode are verified. Do not assume full lateral/longitudinal authority.
+- Chestnut: future compute accelerator, not a vehicle control interface.
+
+### Verification state
+- Official Hyundai catalogue trim/package conditions: SOURCE_VERIFIED.
+- Owner's manual RSPS operational constraints: SOURCE_VERIFIED from an English-market manual; exact Korean manual / local configuration remains to verify.
+- Official comma Ioniq 6 HDA II compatibility row: SOURCE_VERIFIED; interpretation corrected to ACC Stock.
+- Hyundai API actuation endpoint absence: NOT_PROVEN as universal absence; only no authorized actuation endpoint found in the reviewed documentation. Treat direct control as unsupported until Hyundai provides explicit official documentation.
+- User's trim, RSPS equipment, Korean Bluelink service entitlement and actual vehicle API access: NOT_RUN / UNKNOWN.
+- GPT direct vehicle control: NOT_AVAILABLE in current integration.
