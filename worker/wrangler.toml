@@ -1,0 +1,15 @@
+name = "i6-hyundai-bridge"
+main = "src/index.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+
+[assets]
+directory = "../field-node"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "i6-hyundai-bridge"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
