@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the current upstream import audit from the checked-out vendor tree."""
-from pathlib import Path
+from pathlib import Path\nimport hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "IMPORT_AUDIT" / "UPSTREAM_COMMITS.tsv"
@@ -48,8 +48,23 @@ for name in EXPECTED:
     if not manifest.is_file():
         raise SystemExit(f"Missing checksum manifest: {manifest}")
     manifest_rows = [line for line in manifest.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if len(manifest_rows) != count:
-        raise SystemExit(f"{name}: manifest rows {len(manifest_rows)} != vendor files {count}")
+    expected_hashes = {}
+    for row in manifest_rows:
+        digest, rel = row.split(maxsplit=1)
+        rel = rel.lstrip("*")
+        if rel.startswith("./"):
+            rel = rel[2:]
+        expected_hashes[rel] = digest
+    actual_files = {p.relative_to(root).as_posix(): p for p in files}
+    if set(expected_hashes) != set(actual_files):
+        raise SystemExit(f"{name}: checksum paths do not match vendor file paths")
+    for rel, path in actual_files.items():
+        h = hashlib.sha256()
+        with path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                h.update(chunk)
+        if h.hexdigest() != expected_hashes[rel]:
+            raise SystemExit(f"{name}: SHA-256 mismatch: {rel}")
     if not (root / "LICENSE").is_file():
         raise SystemExit(f"Missing upstream LICENSE: {name}")
     upstream, commit = pins[name]
