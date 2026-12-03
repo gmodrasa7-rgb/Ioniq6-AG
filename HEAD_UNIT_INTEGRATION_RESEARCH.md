@@ -156,3 +156,66 @@ Important limitation: upstream `docs/vehicle-commands.md` says its command set w
 - HMG-API release 1.1.0: https://github.com/Open-HMG/HMG-API/releases/tag/v1.1.0
 - NEMESIS latest release 1.17.2: https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.2
 - HMG-API/NEMESIS separation announcement: https://github.com/Open-HMG/HMG-API/discussions/444
+
+
+## 2026-12-03 second upstream delta audit — 2.0 work is progressing, still not car-validated
+
+This section records newly visible upstream work after the earlier audit. It does not change the NO-INSTALL decision.
+
+### HMG-API 2.0 safety work now visible
+
+The live #468 checklist and open PR descriptions show additional implementation work, but these items are still not a released, on-car-verified migration:
+
+- #480 — block a new HMG-API install on a unit where NEMESIS is installed, before any system change. It deliberately permits repair/update of an already co-installed HMG-API installation because that can be needed to recover an older unsafe state. Its test evidence is explicitly off-car only; the guided migration path is not yet built.
+- #479 — make a NEMESIS wipe preserve HMG-API and its mods, and restore boot steps even if `install-recovery.sh` was removed. Its fake-NEMESIS and related tests are off-car only; the required real-car test is still outstanding.
+- #478 — serialize install/uninstall operations with a lock and remove the USB route that also offers the NEMESIS package. Tests are off-car only; the power-cut recovery scenario is not fully demonstrated.
+- #464 — add map verification and Car Report generation for unverified maps. The PR explicitly says its latest test evidence is off-car and it still needs real-car confirmation of install duration, tile appearance and post-restart behavior.
+- #491 — a newer installer recovery fix addresses incomplete installs caused by LivePatch remount failures, including restoring incomplete runtime files and preserving NEMESIS's zygote script. The PR reports extensive off-car checks but says it has not yet been validated on a car.
+
+These are useful engineering improvements, not permission to install a test build. In particular, #480's guard is not a migration tool, and #479's wipe path is not yet a proven recovery route for this vehicle.
+
+### Stock app_process evidence — refined interpretation
+
+The current upstream `install/common/stock.txt` has one shared Gen5W stock app_process MD5:
+`33f798115689d1859e8d2159dc88e7dc`.
+
+The comment says this binary was checked for KMC and ECOHMC KOR 260902, among other listed builds. It explicitly says HMC KOR 260902 and ECOKMC KOR 260902 have not been checked. The owner's displayed software string `CEEV.KOR.S5W_M.V039.001.260902` does not identify which of those internal product/system-image variants is installed, nor provide the actual binary hash. Therefore the stock-binary gate remains UNKNOWN for this vehicle. Do not infer acceptance from the shared filename, the CEEV string, or the hook map.
+
+### Map status remains distinct from vehicle validation
+
+The live `docs/hook-points.md` still lists Hyundai Ioniq 6 KOR 260902 as 335/393 mapped by HMG-API's own mapper. It is not marked checked on a car. The HMG-API README's checked-on-car Ioniq 6 rows remain Canada 260206 and USA 260903. The Korean 260902 map therefore cannot be promoted to verified status.
+
+### Direct integration route that avoids head-unit modification
+
+Hyundai Developers' official documentation describes connected-car APIs for vehicle specification, driving, odometer/range, current vehicle status and driving habits. This is a separate cloud API path and does not require NEMESIS or HMG-API. It requires a developer project, an authorized connected-car account/vehicle link and the owner's consent; some API features may still be in development. The official pages currently describe free development API usage, while commercial use is subject to review and possible fee discussion.
+
+For this owner, the least risky integration order is:
+1. Explore the official Hyundai Developers data API first, with read-only scope and explicit owner consent.
+2. Keep credentials and OAuth tokens in a private backend secret store; never put them in this repository, a prompt, or a head-unit mod.
+3. Normalize only the minimum fields needed (for example odometer, range and status), with timestamp, unit, freshness and error state.
+4. Build an owner-controlled HTTPS relay/MCP endpoint only after the official API authorization path works.
+5. Do not claim direct ChatGPT custom-MCP connectivity on the current Free account. OpenAI's current Help Center says full custom MCP is available to Business and Enterprise/Edu on web; Pro has read/fetch only. Custom MCP setup is web-only, not mobile. A separate dashboard/export workflow is therefore the realistic interim path on this account.
+
+### Updated decision
+
+- NEMESIS/HMG-API physical installation: **NO-GO**.
+- HMG-API 2.0 test builds / PR builds: **NO-GO on the owner's car**.
+- Existing unknown installation state: do not uninstall or update until exact installed versions and state are known.
+- Hyundai Developers API: **preferred research/implementation route**, pending owner-side project registration, vehicle authorization and consent.
+- ChatGPT live custom MCP: **not available as a full two-way custom MCP connection on the current Free plan**, based on current OpenAI Help Center eligibility.
+- Telemetry writes/vehicle commands: **excluded** from the first integration.
+
+### New evidence links
+
+- HMG-API 2.0 checklist: https://github.com/Open-HMG/HMG-API/issues/468
+- HMG-API install guard PR #480: https://github.com/Open-HMG/HMG-API/pull/480
+- HMG-API NEMESIS wipe preservation PR #479: https://github.com/Open-HMG/HMG-API/pull/479
+- HMG-API install/uninstall lock PR #478: https://github.com/Open-HMG/HMG-API/pull/478
+- HMG-API map-check / Car Report PR #464: https://github.com/Open-HMG/HMG-API/pull/464
+- HMG-API LivePatch incomplete-install recovery PR #491: https://github.com/Open-HMG/HMG-API/pull/491
+- Current stock app_process list: https://github.com/Open-HMG/HMG-API/blob/main/install/common/stock.txt
+- Current hook-point catalogue: https://github.com/Open-HMG/HMG-API/blob/main/docs/hook-points.md
+- Hyundai Developers overview: https://developers.hyundai.com/web/v1/hyundai/guide_developers
+- Hyundai Developers data API: https://developers.hyundai.com/web/v1/hyundai/data_api
+- OpenAI custom MCP eligibility and mobile limitation: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+
