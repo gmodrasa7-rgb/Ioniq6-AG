@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - IMPORT_REQUEST.md
+      - vendor/**
+      - tests/**
+      - .github/workflows/test-ioniq6-offline.yml
   workflow_dispatch:
 
 permissions:
