@@ -3,7 +3,7 @@
 Audit date: 2026-12-03 (KST)  
 Repository base: `main` @ `6418eb75069451e2dd6989701f24f4fff5a16bd8`  
 Audit branch: `research/ivs0r-upstream-correction-20261203`  
-Vehicle profile: 2023 Hyundai Ioniq 6, Korea, owner-supplied `CEEV.KOR.S5W_M.V039.001.260902`; built-in camera fitment and exact HDA II trim are not independently established.  
+Vehicle profile: 2023 Hyundai Ioniq 6, Korea, owner-supplied `CEEV.KOR.S5W_M.V039.001.260902`; owner states Built-in Cam is installed; exact trim/HDA II status has not been independently checked.  
 Scope: public upstream evidence, owner-supplied records already in this repository, and safe implementation decisions. No vehicle-side action or live API request was performed.
 
 ## Executive decision
