@@ -200,7 +200,7 @@ For this owner, the least risky integration order is:
 
 - NEMESIS/HMG-API physical installation: **NO-GO**.
 - HMG-API 2.0 test builds / PR builds: **NO-GO on the owner's car**.
-- Existing unknown installation state: do not uninstall or update until exact installed versions and state are known.
+- Head-unit mod state: owner confirmed NEMESIS and HMG-API are not installed; no installation was performed.
 - Hyundai Developers API: **preferred research/implementation route**, pending owner-side project registration, vehicle authorization and consent.
 - ChatGPT live custom MCP: **not available as a full two-way custom MCP connection on the current Free plan**, based on current OpenAI Help Center eligibility.
 - Telemetry writes/vehicle commands: **excluded** from the first integration.
@@ -219,3 +219,10 @@ For this owner, the least risky integration order is:
 - Hyundai Developers data API: https://developers.hyundai.com/web/v1/hyundai/data_api
 - OpenAI custom MCP eligibility and mobile limitation: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
 
+
+
+## Owner's requested end-to-end vehicle use (2026-12-03)
+
+The owner wants actual Ioniq 6 data collection, analysis and control. The official Hyundai Developers API is the first path because it can activate an owner's real connected vehicle in a development project and exposes documented vehicle data APIs after OAuth and explicit third-party consent. Public documentation found in this audit does not establish a third-party remote-command API. Consumer Bluelink remote climate/charging controls are documented, but those app functions must not be confused with developer API access. Full phased design, data contract, safety gates and evidence are in [VEHICLE_DATA_CONTROL_INTEGRATION.md](VEHICLE_DATA_CONTROL_INTEGRATION.md).
+
+Live connection and actual vehicle command status remain NOT RUN. The owner must complete Hyundai's official account/project/vehicle-consent steps; credentials and tokens must never be posted to GitHub or chat.
