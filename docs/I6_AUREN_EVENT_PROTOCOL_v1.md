@@ -17,7 +17,7 @@ Portable, vendor-neutral event format for phone observations, vehicle read-only 
 - payload: type-specific data
 - media: optional MIME type, byte length, SHA-256, local archive reference
 - provenance: user initiated / provider supplied / inferred; never label picker media as direct camera capture
-- verification: `OBSERVED`, `VERIFIED`, `INDETERMINATE`, `NOT_RUN`, `FAILED`
+- epistemic_status: one of AUREN-9 accepted states `OBSERVED`, `CONFIRMED`, `INFERRED`, `HYPOTHESIS`, `UNVERIFIED`, `REFUTED`, `SUPERSEDED`; newly captured phone events start at `OBSERVED`\n- verification_state: operational quality state such as `OBSERVED`, `VERIFIED`, `INDETERMINATE`, `NOT_RUN`, `FAILED` (not an AUREN claim epistemic status)
 - consent: data categories and user authorization reference
 - integrity: SHA-256 or explicit unavailable state
 
