@@ -185,3 +185,40 @@ Sources:
 - Korea Projection CEEV tracker: https://github.com/StopDragon/korea-projection/issues/522
 - opendbc Ioniq 6 harness mapping: https://github.com/commaai/opendbc/blob/master/opendbc/car/hyundai/values.py
 - Hyundai API guide: https://developers.hyundai.com/web/v1/hyundai/guide_api
+
+
+## 8. 2026-12-04 upstream release cross-check — documentation drift correction
+
+This section is an append-only correction. It does not erase the 2026-12-03 observations or authorize a vehicle-side change.
+
+### Release-page vs README state
+
+- NEMESIS latest published release page still resolves to **v1.17.2** (published 2026-11-28). The current main README changelog now contains a **1.17.3** heading and changes, but the latest-release page does not show a published 1.17.3 release. Treat 1.17.3 as unreleased/unconfirmed until a tagged release and assets are published. Do not install from a changelog heading.
+- HMG-API's current **Releases** page lists **HMG-API 1.1.0** as the latest stable release (2026-11-28), and separately lists test-install-map-check-1 as a pre-release/test build (2026-12-01) explicitly tested off-car only. The current HMG-API README still says Status: 1.0.2; 1.1.0-rc.10 out for testing. This is a release-documentation inconsistency. For publication status, use the Releases page; for vehicle coverage, use the current README support table and exact car issues. Do not mislabel 1.1.0 stable as a test build, and do not mislabel the Dec 1 test build as a stable release.
+- HMG-API 1.1.0 release notes say its code is the 1.1.0-rc.10 code after a beta and ten release candidates. They also say it is the last HMG-API release checked with NEMESIS; the reported on-car check was with NEMESIS 1.17.1. The release explicitly does not establish testing with later NEMESIS releases.
+- NEMESIS v1.17.2 release notes state that NEMESIS 1.17+ refuses HMG-API older than 1.1.0-rc.10 and describes the LivePatch compatibility guard. This is a version-floor/install guard, not evidence of an exact Korean CEEV end-to-end test with the current full stack.
+- Korea Projection v1.8.2 remains the latest published release. Its release notes require NEMESIS 1.17.2+ and HMG-API 1.1.0+, but the release's listed on-car checks are Niro, K8, Sorento, Staria and Avante; it does not report a completed full-stack regression test on this exact Korean CEEV Ioniq 6. Its CEEV tracker remains the controlling exact-variant evidence, with mixed reports.
+
+### Corrected decision
+
+| Component | Published status as of 2026-12-04 | Exact CEEV Ioniq 6 evidence | Decision |
+|---|---|---|---|
+| NEMESIS | v1.17.2 latest release; README 1.17.3 heading is not a release | Gen5W S5W_M family plausible; exact install/recovery not proven | HOLD physical install |
+| HMG-API | v1.1.0 stable release; test-install-map-check-1 is off-car test build | rc.8 393/393 probe report exists; not a current 1.1.0 stable on-car regression | HOLD physical install |
+| Korea Projection | v1.8.2 latest release | CEEV tracker mixed; release on-car checks do not include this exact car | HOLD physical install |
+
+### OpenAI custom MCP constraint correction
+
+Current OpenAI Help Center documentation says custom MCP server setup is web-only; full custom MCP is available to Business and Enterprise/Edu, while Pro has read/fetch permissions. This user's current Free plan is not documented as eligible for custom MCP. Therefore do not promise direct two-way ChatGPT↔AUREN MCP integration on the current account. Interim path: owner-controlled HTTPS read-only relay/export or a mobile-friendly dashboard; revisit custom MCP only if the account/workspace becomes eligible. No connector or remote action was configured in this audit.
+
+### Source records checked 2026-12-04
+
+- https://github.com/xwtk/hmg_nemesis/releases/latest
+- https://github.com/xwtk/hmg_nemesis/blob/main/README.md
+- https://github.com/Open-HMG/HMG-API/releases
+- https://github.com/Open-HMG/HMG-API/blob/main/README.md
+- https://github.com/StopDragon/korea-projection/releases
+- https://github.com/StopDragon/korea-projection/issues/522
+- https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+
+No vehicle settings, firmware, root state, wiring, account permissions, credentials or API state were changed.
