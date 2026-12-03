@@ -295,3 +295,94 @@ Scope: public upstream source at current main branch, not a downloaded binary or
 - https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/native/queue.c
 - https://github.com/xwtk/hmg_nemesis/blob/main/NEMESIS%20Source/manager/AndroidManifest.xml
 - https://github.com/xwtk/hmg_nemesis/tree/main/NEMESIS%20Source/tests
+
+
+## 12. Corrective audit and current decision — 2026-12-03
+
+This section supersedes earlier ambiguous statements about Ioniq 6 compatibility and the latest 1.17.3 label.
+
+### 12.1 Exact Ioniq 6 compatibility: maintainer confirmation found
+
+- Upstream issue #82 contains the exact user vehicle software string: CEEV.KOR.S5W_M.V039.001.260902.
+- The upstream maintainer closed the issue with: "Now does, use option 2 install."
+- Official NEMESIS service guidance says Option 1 is known not to work on Ioniq 6 and recommends Option 2.
+- Decision: Option 1 = NOT SUPPORTED for this model according to maintainer guidance. Option 2 = MAINTAINER-CONFIRMED PATH for the exact software family.
+- Evidence limitation: issue #82 has no successful installation receipt or post-install verification. Therefore this is a maintainer support confirmation, not an independently reproduced installation.
+- Issue #83 records a separate Korean CN7NPE 260902 failure to recognize the Option 2 archive; maintainer replied that an Option 2 package issue was fixed. Do not generalize that failure to CEEV, but retain it as evidence that 260902 alone does not prove all model variants work.
+
+### 12.2 Release version correction
+
+- GitHub Releases API currently reports latest published release v1.17.2 (published 2026-11-28), with USB package asset nemesis-usb-update-package.7z.
+- The upstream main-branch README and AndroidManifest contain 1.17.3 changelog/version metadata, but the latest published release endpoint still returns v1.17.2. Treat 1.17.3 as source/main development state until a published release/tag and its assets are verified.
+- Release asset metadata reports SHA-256:
+  - nemesis-update-1.17.2.zip: 65e9f7333018d243142601e507ce5a6a53b8009fd3813de2127e97ccb3a8fa36
+  - nemesis-usb-update-package.7z: fa594ce91030953b4daa38f40880d2a53d3a02bdbe8c4f6192ff75ba97f753e4
+- These are GitHub asset digests, not independent source-to-binary reproducibility proofs or publisher signatures.
+
+### 12.3 Critical co-install decision: do not combine HMG-API and NEMESIS
+
+- HMG-API maintainers announced on 2026-11-28 that HMG-API is separating into a standalone manager and that co-installation with NEMESIS will no longer be supported.
+- Their incident report documents real head units that failed to start Android after NEMESIS 1.17/HMG-API interaction; at least one was reportedly being replaced by a dealer.
+- NEMESIS 1.17+ owns an app_process wrapper; HMG-API also historically modified app_process. The two projects have incompatible ownership assumptions for this critical boot component.
+- Resolution: for this vehicle's research path, leave HMG-API uninstalled. Do not install, update, or uninstall it alongside NEMESIS. Do not manually alter app_process or app_process.real.
+
+### 12.4 Boot failure incident and release boundary
+
+- Upstream issue #117 documents Hyundai-logo boot hangs after updating to NEMESIS 1.17.1. The maintainer described a possible post-install restart edge case that could leave the HU inoperable and stated it was to be fixed in 1.17.2.
+- The current published release is 1.17.2, which is later than that incident. This does not prove all boot failures are fixed; the maintainer's report itself includes cases where dealer intervention may be required.
+- Resolution: never use 1.17.1 for a new installation/update. Do not treat pinhole reset as a guaranteed recovery method. Before any future installation, obtain the current published release and its recovery instructions; preserve a dealer-service fallback.
+
+### 12.5 Porter #142: fix is present in source, not yet in latest published release
+
+- Issue #142's maintainer reply says the proposed missing-reference check was fixed in upcoming 1.17.3.
+- Current RefCheck.java contains looseRefs(): it checks override references that the reference build cannot resolve, translating them into target names and verifying constructor / invoke-direct members exist.
+- porter_unit_test.sh compiles RefCheckTest.java and exits on test failure. Source inspection confirms this test route exists; it was not executed in this audit.
+- Resolution: do not install or enable DEX/LivePatch packages that depend on cross-build override behavior until a published 1.17.3 release is available and its test suite is run. A successful build is not proof of runtime behavior.
+
+### 12.6 Root Daemon local authorization: high-priority unresolved security risk
+
+- su.c creates AF_UNIX sockets and chmods them 0666; /data/nemesis is created with mode 0755.
+- It reads SO_PEERCRED but, in the inspected request path, only logs the peer UID. The request path does not show a per-UID allowlist. It forwards most CLI operations to the root NEMESIS binary, rejecting only a small set of daemon lifecycle operations.
+- host.c implements a command to turn SELinux permissive (setenforce 0) and a restore path; the exact vehicle's kernel cmdline and live SELinux state were not available because NEMESIS is not installed.
+- Android's security model relies on SELinux mandatory access control even for root processes; whether the socket is actually reachable by arbitrary apps depends on the target's SELinux state, policy, labels and filesystem permissions. No target-HU runtime proof is available.
+- Classification: HIGH PRIORITY DESIGN RISK / POTENTIAL LOCAL PRIVILEGE BOUNDARY FAILURE, NOT a confirmed exploitable vulnerability on this vehicle.
+- Resolution before production use: upstream should enforce an explicit peer-UID policy (e.g. only Manager/system/approved shell identities), verify peer credentials before parsing/dispatching commands, use restrictive socket permissions and SELinux labels, and add negative tests from untrusted app UIDs. Do not disable SELinux as a workaround. No exploit proof-of-concept was created.
+
+### 12.7 Queue and package recovery boundary corrected
+
+- queue.c marks jobs left in queued/running states after reboot as interrupted; it records whether a hook was active and warns that hook-side effects may be partial. The CLI/Manager offers resume/delete, but this is not automatic transaction rollback.
+- Legacy package hooks (descriptor before 1.2) are intentionally allowed to remount and directly write /system. LivePatch cannot universally undo those arbitrary side effects.
+- Resolution: classify package installation as a sequence of privileged hooks, not an atomic transaction. Before accepting a package, review its complete NEMESIS.data, every hook, service, app and file entry. Prefer modern LivePatch-managed packages; reject unknown legacy hooks for this vehicle until reviewed.
+
+### 12.8 Android Manager exported components
+
+- Manifest inspection confirms several exported activities/receivers without component-level permissions. This is not by itself proof of a vulnerability: some are intentionally exposed for launcher/system integration.
+- Android's official guidance says exported components can be invoked by other apps and must validate caller/intent data or use permissions/non-exported components where appropriate.
+- Resolution: audit MainActivity, DialogActivity, StoreActivity, TileActivity, EventReceiver and SetupReceiver implementation paths and their intent extras before making a security finding. No exploit was tested.
+
+### 12.9 Actionable decision for this Ioniq 6
+
+| Item | Decision |
+|---|---|
+| Platform prerequisite S5W_M / firmware 260902 | PASS (general prerequisite) |
+| Option 1 DSP OTA | DO NOT USE; upstream says Ioniq 6 unsupported |
+| Option 2 USB package | MAINTAINER-CONFIRMED for exact CEEV software family; no independent install receipt |
+| Published installer version | v1.17.2 is latest published release observed |
+| 1.17.3 | Source/main version only in current evidence; wait for published release for Porter #142 fix |
+| HMG-API co-install | PROHIBITED / avoid |
+| Unknown packages and DEX patches | HOLD pending review and published Porter fix |
+| Root Daemon security | HOLD for security review; target SELinux/socket runtime unknown |
+| Installation performed by this audit | NO |
+
+### 12.10 Sources reviewed
+
+- https://github.com/xwtk/hmg_nemesis/issues/82
+- https://github.com/xwtk/hmg_nemesis/issues/83
+- https://github.com/xwtk/hmg_nemesis/issues/117
+- https://github.com/xwtk/hmg_nemesis/issues/142
+- https://github.com/xwtk/hmg_nemesis/releases/latest
+- https://xwtk.cloud/services/nemesis/
+- https://github.com/Open-HMG/HMG-API/discussions/444
+- https://developer.android.com/privacy-and-security/risks/android-exported
+- https://source.android.com/docs/security/features/selinux
+- https://source.android.com/docs/core/runtime/zygote
