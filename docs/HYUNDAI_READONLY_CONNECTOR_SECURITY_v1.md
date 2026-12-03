@@ -84,3 +84,14 @@ No genuinely free, secure, persistent backend with secret management has been ve
 - G6 independent security review and recovery test: NOT_RUN.
 
 Promotion rule: no live vehicle data claim until a user-authorized request succeeds, response metadata is captured, token material is excluded from logs, revocation is tested, and an independent review passes.
+
+
+## 9. Implemented bootstrap (not deployed)
+A Cloudflare Worker bootstrap now exists under `worker/`:
+- OAuth state is random, hashed in D1, bound to Secure/HttpOnly/SameSite=Lax cookie, expires after 10 minutes and is consumed once.
+- Authorization code exchange is server-side.
+- Access/refresh token bundle is AES-256-GCM encrypted before D1 storage.
+- Owner status/disconnect routes require an expiring hashed owner session; disconnect is same-origin and explicitly reports that provider consent is not revoked.
+- No vehicle data read endpoint, token refresh route, Bluelink action route or actuator route is enabled.
+- Cloudflare Worker Secrets hold client credentials and encryption key. No secrets are committed.
+- Deployment, D1 creation, Hyundai console registration, account authorization and live tests are NOT_RUN.
