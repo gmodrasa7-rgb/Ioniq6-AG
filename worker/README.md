@@ -7,7 +7,7 @@ This Worker is a server-side OAuth bootstrap for Hyundai Developers. It does not
 - OAuth state is random, hashed in D1, bound to a Secure/HttpOnly/SameSite=Lax cookie, expires after 10 minutes and is consumed once.
 - Authorization-code exchange occurs server-side.
 - Access/refresh tokens are encrypted with AES-256-GCM before storage in D1.
-- Only a connection-status summary is returned to the browser. Token values are never returned.
+- Only a connection-status summary is returned to the browser. Token values are never returned.\n- Owner session is hashed in D1, expires after 30 days, and is required for status, refresh and local disconnect routes.\n- `POST /api/refresh` rotates the OAuth token bundle server-side when a refresh token is available.
 - `POST /api/disconnect` deletes locally stored tokens; it does not claim to revoke Hyundai consent. Revoke consent using Hyundai's official account flow.
 - No data API read endpoint is enabled yet. No actuator or remote-driving endpoint exists.
 
@@ -40,3 +40,7 @@ Never paste credentials into chat, GitHub, issue comments, source files or scree
 
 ## Limits and cost boundary
 Cloudflare Workers Free currently documents 100,000 requests/day and 10 ms CPU per invocation; D1 Free documents 5 million rows read/day, 100,000 rows written/day and 5 GB total storage. Exceeding free quotas can make requests fail. The Free plan does not imply unlimited service or a durability guarantee. Do not enable paid billing or upgrade without explicit approval.
+
+
+## Hyundai data API boundary
+The Worker currently implements Account API OAuth only. Hyundai requires a second third-party personal-data consent stage and separate Data API redirect/callback configuration before data responses. The first candidate read-only endpoints are car list, DTE and odometer; these are not real-time signals. Vehicle location is intentionally excluded until location-based service legal requirements are met. No raw Hyundai data is currently stored in AUREN.
