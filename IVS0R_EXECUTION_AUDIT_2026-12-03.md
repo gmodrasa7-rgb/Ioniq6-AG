@@ -351,3 +351,37 @@ Latest run ID `47046694337`, job `144048127732`: terminal SUCCESS.
 Verified: source changes are committed; latest CI job is terminal SUCCESS; official Hyundai OAuth guide and Cloudflare limits/secrets docs were reviewed.
 NOT_RUN: live Hyundai OAuth, data consent, vehicle API response, Cloudflare deploy, PWA hosting, S20 Ultra install/runtime, IndexedDB migration/backup restore on device, GPS/photo/audio capture, vehicle hardware interfaces, physical RSPA action.
 NOT_SUPPORTED: GPT direct steering, propulsion, brake, gear, key/RF replay or unattended vehicle movement.
+
+
+## 16. Follow-up: owner-authenticated refresh and Hyundai data API boundary (2026-12-03)
+
+### Additional source changes
+- Worker now implements `POST /api/refresh` with same-origin and owner-session checks; it decrypts the stored refresh token server-side, exchanges it at Hyundai's documented token endpoint, encrypts the rotated bundle and updates expiry metadata.
+- Owner session is stored as a SHA-256 hash in D1; cookie is Secure/HttpOnly/SameSite=Lax, path-scoped to /api, and expires after 30 days.
+- PWA now has Hyundai account connect, status, token refresh and local token disconnect controls. Service worker explicitly bypasses `/api/*` and `/oauth/*`, preventing stale OAuth/API responses from being cached.
+- Local disconnect deletes stored tokens and owner sessions only; it does not claim to revoke Hyundai's provider-side data consent.
+
+### Latest CI evidence
+- Run ID `47046974354`, job `144049046368`: terminal SUCCESS.
+- Field Node v1.3 static invariants PASS.
+- PWA syntax PASS.
+- Worker syntax PASS.
+- Worker tests: 6 passed, 0 failed; includes source boundary test, state comparison, cookie parsing, SHA-256, AES-GCM roundtrip/wrong-key rejection and key-length enforcement.
+- No browser, device or live OAuth test was performed.
+
+### Newly verified Hyundai data API workflow
+- Official Hyundai guide explicitly requires third-party data-sharing consent after Account API OAuth and before Data API responses.
+- Account API Redirect URL, Data API Redirect URL and Data API Callback URL are separate console settings.
+- After consent, the car list API returns carId; official guide examples use `GET /api/v1/car/profile/carlist` and `GET /api/v1/car/status/{carId}/dte` on `dev.kr-ccapi.hyundai.com`.
+- Hyundai specification documents odometer at `GET /api/v1/car/status/{carId}/odometer`; it is updated at ignition-off, not a real-time stream.
+- Location API use is held: Hyundai's commercial guide says vehicle location usage requires location-based service operator status and related legal duties.
+- Therefore Worker remains OAuth + refresh bootstrap only. Data reads are DISABLED until the Hyundai-specific consent endpoint and callback are confirmed against Hyundai's own spec, project permissions are granted, and retention/legal conditions are verified. A Genesis-only consent spec is not treated as sufficient evidence for Hyundai Ioniq 6.
+- No raw vehicle data is added to AUREN until consent scope and retention rules are confirmed.
+
+Sources:
+- https://developers.hyundai.com/web/v1/hyundai/guide_api
+- https://developers.hyundai.com/web/v1/hyundai/guide_console
+- https://developers.hyundai.com/web/v1/hyundai/specification/data/carprofile_carlist
+- https://developers.hyundai.com/web/v1/hyundai/specification/data/status_odometer
+- https://developers.hyundai.com/web/v1/hyundai/guide_launch
+- https://developers.hyundai.com/web/v1/hyundai/terms_of_use
