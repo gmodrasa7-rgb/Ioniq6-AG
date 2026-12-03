@@ -15,7 +15,7 @@ All six projects are preserved independently under `vendor/`:
 
 **Import status:** six independently pinned upstream snapshots. Current file counts, byte sizes, exact commit IDs and checksum-manifest parity are generated from the actual repository tree in [UPSTREAM_IMPORT_AUDIT.md](UPSTREAM_IMPORT_AUDIT.md); the full historical audit is preserved in [UPSTREAM_IMPORT_HISTORY.md](UPSTREAM_IMPORT_HISTORY.md).
 
-See [UPSTREAM_IMPORT_AUDIT.md](UPSTREAM_IMPORT_AUDIT.md) and `IMPORT_AUDIT/` for commit IDs, checksums, and Git tree inventories.
+See [UPSTREAM_IMPORT_AUDIT.md](UPSTREAM_IMPORT_AUDIT.md) for current counts and pins, [UPSTREAM_IMPORT_HISTORY.md](UPSTREAM_IMPORT_HISTORY.md) for historical corrections, and [IMPORT_AUDIT/VERIFICATION_RUNS.md](IMPORT_AUDIT/VERIFICATION_RUNS.md) for exact CI run receipts.
 
 ## License and provenance
 
