@@ -285,3 +285,28 @@ Continue with off-car source inspection and the official Hyundai Developers read
 - Exact CEEV Korea Projection tracker: https://github.com/StopDragon/korea-projection/issues/522
 
 No vehicle settings, firmware, root state, wiring, credentials, account permissions, or vehicle API state were changed.
+
+
+## 11. 2026-12-07 exact Korean Ioniq 6 installation failure — new safety evidence
+
+A new upstream issue materially changes the risk assessment for the owner's exact software family.
+
+- NEMESIS issue #172 was opened 2026-12-07 for a Korean domestic Hyundai Ioniq 6, model CE1AE.S5BMC.KR, software CEEV.KOR.S5W_M.V039.001.260902, NEMESIS 1.17.2, Option 2 USB update-package installation.
+- The report says the USB is recognized and the stock head unit boots normally, but the NEMESIS installation interface never appears. The reporter tried multiple USB drives and both FAT32 and exFAT, with repeated attempts. The issue had zero maintainer comments at the time of this audit.
+- NEMESIS issue #156, opened 2026-12-05 for a US 2024 Ioniq 6 on 260903, reports a separate Option 2 re-entry problem after the owner declined the initial installer prompt. Subsequent retries did not re-show the prompt. This is a different regional software build, so it is corroborating failure-mode evidence, not an exact Korean reproduction.
+- NEMESIS 1.17.3 was released on 2026-12-07, but its release notes do not claim a fix for issue #172's Korean 260902 Option 2 entry failure. Do not infer that a version update resolves the issue.
+- The #172 software string matches the Korean CEEV KOR 260902 software family in the earlier HMG-API #374 probe report. That does not prove the two cars have identical model sub-variant, MICOM, stock binary, or installer state.
+
+### Updated decision
+
+**Option 2 installation on the owner's Korean CEEV KOR 260902 remains HOLD.** Do not try alternate package version strings, modified packages, forced installation, factory/dealer resets, or undocumented engineering-mode steps. Those are unverified workarounds and could damage recovery state. Wait for a maintainer-confirmed diagnosis and a documented fix with a tested recovery route for this exact Korean build.
+
+The new issue does not establish that NEMESIS is universally incompatible with Korean Ioniq 6 vehicles. It establishes an unresolved, directly relevant failure report that must be included in risk assessment.
+
+### Sources checked 2026-12-07
+
+- Exact Korean CEEV KOR 260902 Option 2 failure, NEMESIS 1.17.2: https://github.com/xwtk/hmg_nemesis/issues/172
+- Ioniq 6 Option 2 re-entry failure after declined prompt (US 260903): https://github.com/xwtk/hmg_nemesis/issues/156
+- NEMESIS v1.17.3 release notes: https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.3
+
+No vehicle-side action, package modification, reset, firmware/root change, or API request was performed.
