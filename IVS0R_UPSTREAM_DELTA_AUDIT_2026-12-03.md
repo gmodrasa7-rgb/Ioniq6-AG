@@ -310,3 +310,22 @@ The new issue does not establish that NEMESIS is universally incompatible with K
 - NEMESIS v1.17.3 release notes: https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.3
 
 No vehicle-side action, package modification, reset, firmware/root change, or API request was performed.
+
+
+## 12. 2026-12-07 exact build cross-check and issue status
+
+- NEMESIS issue #172 is still **open** and has **zero maintainer comments** in the GitHub API at this audit check. Its body identifies the Korean domestic CE1AE.S5BMC.KR / Standard Gen5W car and exact software `CEEV.KOR.S5W_M.V039.001.260902`; it additionally lists firmware `CEEV.KOR.302.260318.MICOM.D`, navigation app `STD5W.KOR.HMC.260901.19dc335`, map `KOR.19.47.63.000.511.0`, and vehicle system `23.7.2`. The report documents multiple USB attempts and a normal stock boot without the NEMESIS installer appearing.
+- Hyundai's official Korean infotainment software index independently lists the Ioniq 6 Standard Gen5W entry as `CEEV.KOR.S5W_M.V039.001.260902`, map `KOR.19.47.63.000.511.0`, model `CE1AE.S5BMC.KR`, update listing 2026.10. This confirms that the issue's software/model tuple is an officially listed Korean Ioniq 6 software family; it does not prove the owner's own installed binary or MICOM hash.
+- NEMESIS v1.17.3 is now the latest published release. Its release asset is published, but the release notes do not identify a fix for issue #172. Release freshness is not compatibility evidence.
+- Korea Projection #522 remains open; its current body still describes the CEEV vehicle family as under test. Its v1.8.2 minimum-version statements do not override the unresolved exact-build NEMESIS installer failure or HMG-API's separate compatibility warning.
+
+### Status decision
+
+Keep physical installation, firmware changes, root changes, and experimental USB package attempts at **HOLD**. Re-open only after maintainers publish a specific diagnosis/fix for #172, the exact vehicle tuple is explicitly covered, and a tested recovery path is documented. No additional vehicle operation is authorized by this research update.
+
+### Additional sources
+
+- Hyundai official infotainment software index: https://update.hyundai.com/KR/KO/updateNoticeView/GVgVE4
+- NEMESIS #172 live issue state and exact configuration: https://github.com/xwtk/hmg_nemesis/issues/172
+- NEMESIS v1.17.3 release and published assets: https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.3
+- Korea Projection exact CEEV tracker: https://github.com/StopDragon/korea-projection/issues/522
