@@ -248,3 +248,40 @@ Sources:
 - https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/47047832827
 - https://github.com/gmodrasa7-rgb/Ioniq6-AG/actions/runs/47047880281
 - https://github.com/gmodrasa7-rgb/Ioniq6-AG/blob/main/IMPORT_AUDIT/VERIFICATION_RUNS.md
+
+
+## 10. 2026-12-07 upstream release delta — NEMESIS 1.17.3
+
+This append-only update supersedes the 2026-12-04 statement that NEMESIS 1.17.2 was the latest published release. It does not change the physical-install HOLD.
+
+### Verified release state
+
+- **NEMESIS v1.17.3** was published on 2026-12-07. The release includes the 1.17.2 line and adds a faster package store, shortcut drawer, warning for packages that bypass LivePatch, LivePatch support for packs built on other versions, and Windows porter changes.
+- **HMG-API v1.1.0** remains the latest stable release in its Releases page. Its release notes explicitly say it is the last HMG-API release checked with NEMESIS; that on-car check used NEMESIS 1.17.1. The HMG-API project states that it is separating from NEMESIS and that later NEMESIS releases have not been checked with HMG-API 1.1.0.
+- **Korea Projection v1.8.2** remains the latest published release. It requires NEMESIS 1.17.2 or later and HMG-API 1.1.0 or later, but its published on-car verification lists Niro, K8, Sorento and Staria—not this exact Korean CEEV Ioniq 6. Its release notes instruct users to update HMG-API without separately updating the bundled Korea-specific wireless mod.
+- **Exact-car HMG-API evidence remains limited:** issue #374 reports CEEV.KOR.0000.V039.001.260902 on HMG-API 1.1.0-rc.8 with 393/393 probe points and state probed (hooks on). This is a real exact-product probe report, not proof that the owner's current binary hash is accepted, not a maintainer-verified stock map, and not a regression test of NEMESIS 1.17.3 + HMG-API 1.1.0 + Korea Projection 1.8.2.
+- Korea Projection issue #522 remains open and labels the exact CEEV variant as testing. It is the controlling exact-variant status source; the release's general requirements do not override that.
+
+### Corrected compatibility decision
+
+| Component combination | Evidence | Decision |
+|---|---|---|
+| NEMESIS 1.17.3 alone | Published release verified; exact vehicle-side installation not tested | Do not update the vehicle as an experiment |
+| NEMESIS 1.17.3 + HMG-API 1.1.0 | HMG-API 1.1.0 was last checked with NEMESIS 1.17.1; later NEMESIS compatibility not established by that release | HOLD |
+| NEMESIS 1.17.3 + HMG-API 1.1.0 + Korea Projection 1.8.2 | Korea Projection's stated minimums are met, but exact CEEV end-to-end proof is absent and HMG-API/NEMESIS separation warning remains | HOLD |
+| CEEV KOR 260902 HMG-API map | rc.8 393/393 probed (hooks on) report | Evidence of probe coverage only; no stock-hash or full-stack promotion |
+
+### Next safe action
+
+Continue with off-car source inspection and the official Hyundai Developers read-only API path. Do not perform firmware/root/mod updates, force unknown app_process, bypass installer checks, or transmit vehicle CAN commands. The owner has not supplied the exact stock image/hash or a tested recovery path, and no exact-stack end-to-end report has been found.
+
+### Sources checked 2026-12-07
+
+- NEMESIS v1.17.3 release: https://github.com/xwtk/hmg_nemesis/releases/tag/v1.17.3
+- HMG-API v1.1.0 release and compatibility note: https://github.com/Open-HMG/HMG-API/releases/tag/v1.1.0
+- HMG-API current project README / separation notice: https://github.com/Open-HMG/HMG-API
+- Korea Projection v1.8.2 release: https://github.com/StopDragon/korea-projection/releases/tag/v1.8.2
+- Exact CEEV KOR 260902 probe report: https://github.com/Open-HMG/HMG-API/issues/374
+- Exact CEEV Korea Projection tracker: https://github.com/StopDragon/korea-projection/issues/522
+
+No vehicle settings, firmware, root state, wiring, credentials, account permissions, or vehicle API state were changed.
