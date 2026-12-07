@@ -36,6 +36,11 @@ The imported Wireless project contains Ioniq 6 offline integration tests. Any gr
 
 See workflow logs and the import audit before relying on any result.
 
+
+## IVS-0R upstream delta audit (2026-12-03)
+
+See [IVS0R_UPSTREAM_DELTA_AUDIT_2026-12-03.md](IVS0R_UPSTREAM_DELTA_AUDIT_2026-12-03.md) for the latest CEEV KOR on-car probe evidence, NEMESIS/HMG-API/Korea Projection release boundary, opendbc harness correction, Hyundai consent-endpoint gap, and safe read-only implementation gates.
+
 ## Current head-unit research
 
 See [HEAD_UNIT_INTEGRATION_RESEARCH.md](HEAD_UNIT_INTEGRATION_RESEARCH.md) for the 2026-12-03 NEMESIS/HMG-API compatibility review and [VEHICLE_DATA_CONTROL_INTEGRATION.md](VEHICLE_DATA_CONTROL_INTEGRATION.md) for the official Hyundai Developers data path, AUREN integration, security model and remote-command boundary. These are research/design records; no live vehicle connection or vehicle-side command is claimed.
